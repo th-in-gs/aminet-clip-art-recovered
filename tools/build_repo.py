@@ -284,7 +284,7 @@ def details(rows, eps, pieces):
     data = {}
     for r in rows:
         d = dict(about=f"Stored in the Amiga file at {r['stored_width']}×{r['stored_height']} pixels." + (CLEAR if r['colours'] <= 2 else ''), changes=changes(r),
-                 versions=versions(r) + (['as-found'] if r['repair'] or r['repeated_pixels'] else []))
+                 versions=[[VERSION_NAMES[v] if changes(r) else 'PNG', v, 'png'] for v in versions(r) + (['as-found'] if r['repair'] or r['repeated_pixels'] else [])] + [['SVG', 'vector', 'svg']])
         f = f"{r['set']}/{r['name']}"
         if r['margins_cropped']:
             d['crop'] = [r['crop_left'], r['crop_top'], r['uncropped_width'], r['uncropped_height']]
@@ -296,12 +296,13 @@ def details(rows, eps, pieces):
         for i, p in enumerate(items, 1):
             key = f"{p['set']}/{p['piece']}"
             assert key not in data
-            data[key] = dict(about=f'Piece {i} of {len(items)} cut from the sheet {f}.' + CLEAR, changes=[], piece=f.replace('/', '-'),
+            data[key] = dict(about=f'Piece {i} of {len(items)} cut from the sheet {f}.' + CLEAR, changes=[], piece=f.replace('/', '-'), versions=[['PNG', 'pieces', 'png'], ['SVG', 'pieces', 'svg']],
                              link=['See the whole sheet', f'view.xhtml?corrected-size/{f}.png'])
     for r in eps:
         soft = r['software'].replace('(TM)', '').replace('®', '')
         about = ('Converted from EPS vector art' if r['vector'] == 'yes' else 'A photograph stored in an EPS file') + (f', made with {soft}' if soft else '')
-        data[f"{r['set']}/{r['name']}"] = dict(about=about + (f" and dated {r['created']}." if r['created'] else '.'), changes=[])
+        data[f"{r['set']}/{r['name']}"] = dict(about=about + (f" and dated {r['created']}." if r['created'] else '.'), changes=[], size=[r['preview_width'], r['preview_height']],
+                                              versions=[['PNG', 'preview', 'png']] + ([['SVG', 'vector', 'svg']] if r['vector'] == 'yes' else []))
     with open(os.path.join(REPO, 'sheets', 'details.js'), 'w', encoding='utf-8') as fh:
         fh.write('var DETAILS = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + ';\n')
 
@@ -365,12 +366,12 @@ def bitmap_figure(r):
     return (f'<li id="{r["name"]}"><figure>{img(shown[-1] + "/" + f + ".png", r["corrected_width"], r["corrected_height"], r["description"] or r["name"])}'
             f'<figcaption><strong>{r["name"]}</strong>{desc}<br/><span class="dim">{size}</span>'
             f'<span class="links">{links}'
-            f'<a href="../vector/{f}.svg">SVG</a>{more}</span></figcaption></figure></li>')
+            f'<a href="view.xhtml?vector/{f}.svg">SVG</a>{more}</span></figcaption></figure></li>')
 
 
 def eps_figure(r):
     f = f"{r['set']}/{r['name']}"
-    svg = f'<a href="../vector/{f}.svg">SVG</a>' if r['vector'] == 'yes' else 'Photograph, no vector version '
+    svg = f'<a href="view.xhtml?vector/{f}.svg">SVG</a>' if r['vector'] == 'yes' else 'Photograph, no vector version '
     soft = r['software'].replace('(TM)', '').replace('®', '')
     return (f'<li id="{r["name"]}"><figure>{img("preview/" + f + ".png", r["preview_width"], r["preview_height"], r["name"])}'
             f'<figcaption><strong>{r["name"]}</strong><br/><span class="dim">{escape(soft)}, {r["created"]}</span>'
@@ -402,7 +403,7 @@ def pieces_page(pieces):
         also = f' {same[0]} is an identical copy.' if same else ''
         body.append(f'<h2 id="{f.replace("/", "-")}">{f}</h2>\n<p><a href="view.xhtml?corrected-size/{f}.png">Whole sheet</a>, {len(items)} pieces.{also}</p>')
         body.append(grid([f'<li><figure>{tile(p)}'
-                          f'<figcaption>{p["piece"]}<br/><span class="dim">{p["width"]}×{p["height"]}</span> <a href="../pieces/{p["set"]}/{p["piece"]}.svg">SVG</a></figcaption></figure></li>'
+                          f'<figcaption>{p["piece"]}<br/><span class="dim">{p["width"]}×{p["height"]}</span> <a href="view.xhtml?pieces/{p["set"]}/{p["piece"]}.svg">SVG</a></figcaption></figure></li>'
                           for p in items], 'grid small'))
     page('sheets/pieces.xhtml', 'Pieces', '\n'.join(body), 'sheets/pieces.xhtml', 1)
 
@@ -478,7 +479,10 @@ def main():
 
 VIEWER = '''<div class="toolbar">
 <h1 id="name">Picture</h1>
-<div role="group" aria-label="Scale">
+<div role="group" aria-label="Zoom">
+<button type="button" id="out" aria-label="Zoom out">−</button>
+<span id="zoom">100%</span>
+<button type="button" id="in" aria-label="Zoom in">+</button>
 <button type="button" data-scale="fit" aria-pressed="false">Fit</button>
 <button type="button" data-scale="1" aria-pressed="true">Actual size</button>
 <button type="button" data-scale="2" aria-pressed="false">2×</button>
@@ -493,6 +497,7 @@ VIEWER = '''<div class="toolbar">
 <h2 id="changes-title">What was corrected</h2>
 <ul id="changes"></ul>
 </section>
+<p class="dim" id="help">Pinch or hold ⌘ or Ctrl and scroll to zoom, or double-click. Drag to move around. Keys: + and −, 0 to fit, 1 for actual size.</p>
 <div class="stage" tabindex="0" role="region" aria-label="Picture"><img id="picture" alt=""/></div>
 <noscript><p>This viewer needs JavaScript. The image files are in the repository folders.</p></noscript>'''
 

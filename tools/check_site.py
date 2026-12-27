@@ -1,6 +1,7 @@
 """Check the published files: pages are well-formed XML, every local link resolves, images match data/images.csv."""
 import csv
 import glob
+import json
 import os
 import sys
 import xml.etree.ElementTree as ET
@@ -44,5 +45,10 @@ for p in csv.DictReader(open(os.path.join(REPO, 'data', 'pieces.csv'), encoding=
     s = ET.parse(f + '.svg').getroot()
     if Image.open(f + '.png').size != (int(p['width']), int(p['height'])) or (s.get('width'), s.get('height')) != (p['width'], p['height']):
         bad.append((f, 'piece', 'size'))
+text = open(os.path.join(REPO, 'sheets', 'details.js'), encoding='utf-8').read()
+for f, d in json.loads(text[text.index('{'):text.rindex(';')]).items():
+    for _, folder, ext in d['versions']:
+        if not os.path.exists(os.path.join(REPO, folder, f'{f}.{ext}')):
+            bad.append((f, 'missing version', folder, ext))
 print('images', len(rows), 'links', links, 'problems', len(bad), bad[:10])
 sys.exit(bool(bad))

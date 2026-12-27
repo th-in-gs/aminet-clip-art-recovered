@@ -33,7 +33,10 @@
 <main>
 <div class="toolbar">
 <h1 id="name">Picture</h1>
-<div role="group" aria-label="Scale">
+<div role="group" aria-label="Zoom">
+<button type="button" id="out" aria-label="Zoom out">−</button>
+<span id="zoom">100%</span>
+<button type="button" id="in" aria-label="Zoom in">+</button>
 <button type="button" data-scale="fit" aria-pressed="false">Fit</button>
 <button type="button" data-scale="1" aria-pressed="true">Actual size</button>
 <button type="button" data-scale="2" aria-pressed="false">2×</button>
@@ -48,6 +51,7 @@
 <h2 id="changes-title">What was corrected</h2>
 <ul id="changes"></ul>
 </section>
+<p class="dim" id="help">Pinch or hold ⌘ or Ctrl and scroll to zoom, or double-click. Drag to move around. Keys: + and −, 0 to fit, 1 for actual size.</p>
 <div class="stage" tabindex="0" role="region" aria-label="Picture"><img id="picture" alt=""/></div>
 <noscript><p>This viewer needs JavaScript. The image files are in the repository folders.</p></noscript>
 </main>
