@@ -2,7 +2,7 @@
 
 883 pieces of 1980s and 1990s clip art from [Aminet](https://aminet.net/), the Amiga file archive: page borders, blank signs, holidays and a great deal of Christmas. Damaged files have been repaired, squashed pictures put back in shape, and the bitmaps traced to SVG.
 
-**[Browse the contact sheets](index.html)** (XHTML5: clone or download the repository and open `index.html`, or view it through GitHub Pages) · **[Before and after](sheets/repairs.xhtml)**
+**[Browse the contact sheets](index.html)** (XHTML5: clone or download the repository, run `python3 tools/serve.py` and visit <http://localhost:8017/>. Opening `index.html` straight from disk works in some browsers, but Safari may block the images and styling) · **[Before and after](sheets/repairs.xhtml)**
 
 | | As found on Aminet | Recovered |
 |---|---|---|
