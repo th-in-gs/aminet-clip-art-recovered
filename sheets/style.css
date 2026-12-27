@@ -1,13 +1,22 @@
 /* A flyer from the school office, 1995. Paper colours are the photocopier's, the borders are clip art. */
-:root { --fg: #111; --dim: #333; --line: #111; --fun: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive; --loud: Impact, Haettenschweiler, "HelveticaNeue-CondensedBlack", "Arial Narrow Bold", sans-serif; --fancy: "Brush Script MT", "Brush Script Std", "Snell Roundhand", cursive; --edge: 46px; color-scheme: light; }
+:root { --fg: #111; --dim: #333; --line: #111; --fun: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive; --loud: Impact, Haettenschweiler, "HelveticaNeue-CondensedBlack", "Arial Narrow Bold", sans-serif; --fancy: "Brush Script MT", "Brush Script Std", "Snell Roundhand", cursive; --edge: 60px; color-scheme: light; }
 * { box-sizing: border-box; }
-html { background: var(--paper); }
+html { background: var(--paper); scrollbar-gutter: stable; }
 body { --paper: #fffbe6; margin: 0; min-height: 100vh; background: var(--paper) url(specks.png); color: var(--fg); font: 16px/1.5 var(--fun); border: var(--edge) solid transparent; border-image: none 33.333% round; }
 .gold { --paper: #ffdf6b; } .cream { --paper: #fffbe6; } .blue { --paper: #bfe3f7; } .pink { --paper: #ffc9d9; }
 .green { --paper: #c3ecb4; } .lilac { --paper: #dccdf5; } .salmon { --paper: #ffcdb0; }
-.edge-star { border-image-source: url(edge-star.png); } .edge-burst { border-image-source: url(edge-burst.png); } .edge-pumpkin { border-image-source: url(edge-pumpkin.png); }
+.edge-star { border-image-source: url(edge-star.png); } .edge-pumpkin { border-image-source: url(edge-pumpkin.png); }
 .edge-heart { border-image-source: url(edge-heart.png); } .edge-shamrock { border-image-source: url(edge-shamrock.png); } .edge-tree { border-image-source: url(edge-tree.png); }
 .edge-owl { border-image-source: url(edge-owl.png); } .edge-goldstar { border-image-source: url(edge-goldstar.png); }
+/* Corners of flowers, 330 by 491 pixels, joined by hairlines. They reach further in than the space kept clear for the lines. */
+.edge-flower { border-image: url(edge-flower.png) 982 660 / calc(491 / 88 * var(--edge)) calc(330 / 88 * var(--edge)) stretch; }
+/* Frames cut to repeat. Each is drawn so many pixels deep, and scaled to fit the edge. */
+.edge-braid { --px: calc(var(--edge) / 21); border-image: url(edge-braid.png) 117 123 123 105 / calc(39 * var(--px)) calc(41 * var(--px)) calc(41 * var(--px)) calc(35 * var(--px)) round; }
+.edge-key { --px: calc(var(--edge) / 50); border-image: url(edge-key.png) 147 288 282 147 / calc(49 * var(--px)) calc(96 * var(--px)) calc(94 * var(--px)) calc(49 * var(--px)) round; }
+.edge-rose { --px: calc(var(--edge) / 76); border-image: url(edge-rose.png) 152 154 152 154 / calc(76 * var(--px)) calc(77 * var(--px)) calc(76 * var(--px)) calc(77 * var(--px)) round; }
+.edge-paws { --px: calc(var(--edge) / 107); border-image: url(edge-paws.png) 181 342 342 181 / calc(181 * var(--px)) calc(342 * var(--px)) calc(342 * var(--px)) calc(181 * var(--px)) round; }
+/* Room for the cat */
+.edge-paws { padding-bottom: calc(var(--edge) * 2); }
 header, main, footer { max-width: 78rem; margin: 0 auto; padding: .8rem 1.25rem; }
 h1 { font: 400 clamp(2.2rem, 4.2vw, 3.1rem)/1.05 var(--loud); letter-spacing: .02em; text-align: center; margin: .5rem 0; text-wrap: balance; }
 h2 { font-size: 1.5rem; line-height: 1.25; margin: 2.4rem 0 .8rem; text-decoration: underline; }
@@ -18,8 +27,8 @@ a:hover { background: var(--fg); color: var(--paper); }
 :focus-visible { outline: 3px dashed var(--fg); outline-offset: 2px; }
 nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.6rem; padding: .5rem 1rem; border: 6px double var(--line); font-size: .95rem; font-weight: 700; }
 .set { display: flex; flex-wrap: wrap; gap: 0 .6rem; }
-nav [aria-current], #forms [aria-current] { padding: 0 .4em; background: var(--fg); color: var(--paper); text-decoration: none; }
-.masthead { display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin: 1rem 0; }
+nav [aria-current], #forms [aria-current] { box-shadow: 0 0 0 .22em var(--fg); background: var(--fg); color: var(--paper); text-decoration: none; }
+.masthead { display: flex; align-items: center; justify-content: center; gap: 1.5rem; min-height: 9rem; margin: 1rem 0; }
 .masthead + p { margin-left: auto; margin-right: auto; text-align: center; }
 .masthead img { width: auto; height: auto; max-width: min(9rem, 20vw); max-height: 9rem; }
 .flip { transform: scaleX(-1); }
@@ -77,8 +86,7 @@ footer p { max-width: none; padding-top: .8rem; border-top: 6px double var(--lin
 button { font: inherit; font-size: .9rem; padding: .2rem .7rem; color: var(--fg); background: #fff; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--line); cursor: pointer; }
 button:active { transform: translate(3px, 3px); box-shadow: none; }
 button[aria-pressed="true"] { background: var(--fg); color: var(--paper); }
-.viewer { --edge: 26px; }
-.viewer header, .viewer main { max-width: none; }
+.viewer main { max-width: none; }
 .stage { overflow: auto; max-height: 82vh; background: #fff; border: 3px solid var(--line); }
 .stage img { display: block; max-width: none; }
 .stage .exact { image-rendering: pixelated; }
@@ -112,8 +120,7 @@ td:first-child code { white-space: nowrap; }
 blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 6px double var(--line); }
 
 @media (max-width: 40rem) {
-  :root { --edge: 24px; }
-  .viewer { --edge: 16px; }
+  :root { --edge: 28px; }
   header, main, footer { padding: .6rem .6rem; }
   nav { gap: .3rem 1rem; padding: .4rem; font-size: .85rem; }
   .masthead { gap: .6rem; }
