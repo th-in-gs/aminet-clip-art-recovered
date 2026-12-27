@@ -131,6 +131,7 @@ def eps_rows():
     return rows
 
 
+VERSION_NAMES = {'original-size': 'Original size', 'corrected-size': 'Corrected', 'as-found': 'As found'}
 REPAIR_TEXT = {
     'edge line removed': 'A stray solid line along the edge of the picture was removed.',
     'black and white swapped back': 'Black and white were swapped in the file. They have been swapped back.',
@@ -186,9 +187,8 @@ def details(rows, eps):
     """Data for the viewer. A script rather than JSON, so that it also loads from disk."""
     data = {}
     for r in rows:
-        d = dict(about=f"Stored in the Amiga file at {r['stored_width']}×{r['stored_height']} pixels.", changes=changes(r))
-        if r['repair'] or r['repeated_pixels']:
-            d['found'] = 1
+        d = dict(about=f"Stored in the Amiga file at {r['stored_width']}×{r['stored_height']} pixels.", changes=changes(r),
+                 versions=versions(r) + (['as-found'] if r['repair'] or r['repeated_pixels'] else []))
         data[f"{r['set']}/{r['name']}"] = d
     for r in eps:
         soft = r['software'].replace('(TM)', '').replace('®', '')
@@ -236,15 +236,26 @@ def img(src, w, h, alt):
     return f'<a class="tile" href="view.xhtml?{src}"><img src="../{src}" width="{w}" height="{h}" loading="lazy" alt="{escape(alt)}"/></a>'
 
 
+def versions(r):
+    """Folders worth linking: only versions that differ from each other."""
+    resized = (r['original_width'], r['original_height']) != (r['corrected_width'], r['corrected_height'])
+    corrected = bool(changes(r))
+    assert corrected or not resized
+    out = ['original-size'] if resized or not corrected else []
+    return out + (['corrected-size'] if corrected else [])
+
+
 def bitmap_figure(r):
     f = f"{r['set']}/{r['name']}"
     size = f"{r['original_width']}×{r['original_height']}"
     if (r['original_width'], r['original_height']) != (r['corrected_width'], r['corrected_height']):
         size += f" → {r['corrected_width']}×{r['corrected_height']}"
     desc = f" · {escape(r['description'])}" if r['description'] else ''
-    return (f'<li id="{r["name"]}"><figure>{img("corrected-size/" + f + ".png", r["corrected_width"], r["corrected_height"], r["description"] or r["name"])}'
+    shown = versions(r)
+    links = ''.join(f'<a href="view.xhtml?{v}/{f}.png">{VERSION_NAMES[v]}</a>' for v in shown)
+    return (f'<li id="{r["name"]}"><figure>{img(shown[-1] + "/" + f + ".png", r["corrected_width"], r["corrected_height"], r["description"] or r["name"])}'
             f'<figcaption><strong>{r["name"]}</strong>{desc}<br/><span class="dim">{size}</span>'
-            f'<span class="links"><a href="view.xhtml?original-size/{f}.png">Original size</a><a href="view.xhtml?corrected-size/{f}.png">Corrected</a>'
+            f'<span class="links">{links}'
             f'<a href="../vector/{f}.svg">SVG</a></span></figcaption></figure></li>')
 
 

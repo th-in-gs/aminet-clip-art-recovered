@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var fileLink = document.getElementById('file');
   fileLink.href = '../' + path;
 
-  var detail = (window.DETAILS || {})[set + '/' + name] || { about: '', changes: [] };
+  var detail = (window.DETAILS || {})[set + '/' + name] || { about: '', changes: [], versions: [] };
   document.getElementById('about').textContent = detail.about;
   var isEps = set.indexOf('eps-') === 0;
   document.getElementById('changes-title').hidden = isEps;
@@ -29,7 +29,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var forms = document.getElementById('forms');
   if (!isEps) {
-    [['original-size', 'Original size'], ['corrected-size', 'Corrected']].concat(detail.found ? [['as-found', 'As found']] : []).forEach(function (f) {
+    var labels = { 'original-size': 'Original size', 'corrected-size': 'Corrected', 'as-found': 'As found' };
+    // with a single version there is nothing to switch between
+    (detail.versions.length > 1 ? detail.versions : []).map(function (v) { return [v, labels[v]]; }).forEach(function (f) {
       var a = document.createElementNS('http://www.w3.org/1999/xhtml', 'a');
       a.textContent = f[1];
       a.href = 'view.xhtml?' + f[0] + '/' + set + '/' + name + '.png';
