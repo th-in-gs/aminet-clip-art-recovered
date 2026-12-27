@@ -17,6 +17,8 @@ for p in [os.path.join(REPO, 'index.html'), *glob.glob(os.path.join(REPO, 'sheet
         ids.add(el.get('id'))
         for a in ('href', 'src'):
             t = el.get(a)
+            if t and t.startswith('view.xhtml?'):
+                t = '../' + t.split('?', 1)[1]
             if t and '://' not in t:
                 links += 1
                 if not os.path.exists(os.path.join(os.path.dirname(p), t)):

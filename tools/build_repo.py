@@ -131,7 +131,7 @@ def eps_rows():
     return rows
 
 
-def page(path, title, body, current, depth):
+def page(path, title, body, current, depth, body_class='', script=''):
     up = '../' * depth
     links = [('index.html', 'Overview'), ('sheets/repairs.xhtml', 'Before and after')] + [(f'sheets/{s}.xhtml', s) for s in SETS]
     nav = '\n'.join(f'<a href="{up}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == current else ""}>{t}</a>' for h, t in links)
@@ -143,8 +143,8 @@ def page(path, title, body, current, depth):
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{escape(title)}</title>
 <link rel="stylesheet" href="{up}sheets/style.css"/>
-</head>
-<body>
+{script}</head>
+<body{body_class}>
 <header>
 <nav aria-label="Contact sheets">
 {nav}
@@ -166,7 +166,7 @@ def page(path, title, body, current, depth):
 
 
 def img(src, w, h, alt):
-    return f'<span class="tile"><img src="../{src}" width="{w}" height="{h}" loading="lazy" alt="{escape(alt)}"/></span>'
+    return f'<a class="tile" href="view.xhtml?{src}"><img src="../{src}" width="{w}" height="{h}" loading="lazy" alt="{escape(alt)}"/></a>'
 
 
 def bitmap_figure(r):
@@ -185,7 +185,7 @@ def bitmap_figure(r):
     note = f'<br/>{escape("; ".join(notes))}' if notes else ''
     return (f'<li id="{r["name"]}"><figure>{img("corrected-size/" + f + ".png", r["corrected_width"], r["corrected_height"], r["description"] or r["name"])}'
             f'<figcaption><strong>{r["name"]}</strong>{desc}<br/><span class="dim">{size}{note}</span>'
-            f'<span class="links"><a href="../original-size/{f}.png">Original size</a><a href="../corrected-size/{f}.png">Corrected</a>'
+            f'<span class="links"><a href="view.xhtml?original-size/{f}.png">Original size</a><a href="view.xhtml?corrected-size/{f}.png">Corrected</a>'
             f'<a href="../vector/{f}.svg">SVG</a></span></figcaption></figure></li>')
 
 
@@ -195,7 +195,7 @@ def eps_figure(r):
     soft = r['software'].replace('(TM)', '').replace('®', '')
     return (f'<li id="{r["name"]}"><figure>{img("preview/" + f + ".png", r["preview_width"], r["preview_height"], r["name"])}'
             f'<figcaption><strong>{r["name"]}</strong><br/><span class="dim">{escape(soft)}, {r["created"]}</span>'
-            f'<span class="links">{svg}<a href="../preview/{f}.png">PNG</a></span></figcaption></figure></li>')
+            f'<span class="links">{svg}<a href="view.xhtml?preview/{f}.png">PNG</a></span></figcaption></figure></li>')
 
 
 def pair_figure(r):
@@ -267,8 +267,25 @@ def main():
             'page borders, holidays and a great deal of Christmas. Damaged files have been repaired, squashed ones put back in shape, and the bitmaps traced to SVG.</p>\n'
             f'<p><a href="sheets/repairs.xhtml">See what was repaired</a>, or browse a set:</p>\n{grid(cards)}')
     page('index.html', 'Aminet clip art, recovered', body, 'index.html', 0)
+    page('sheets/view.xhtml', 'Picture', VIEWER, '', 1, ' class="viewer"', '<script src="view.js"></script>\n')
+    shutil.copyfile(os.path.join(REPO, 'tools', 'view.js'), os.path.join(REPO, 'sheets', 'view.js'))
     print('bitmaps', len(rows), 'eps', len(eps), 'proportions corrected', len(shape), 'repaired', len(fixed), 'both', len([r for r in shape if r in fixed]))
 
+
+VIEWER = '''<div class="toolbar">
+<h1 id="name">Picture</h1>
+<div role="group" aria-label="Scale">
+<button type="button" data-scale="fit" aria-pressed="false">Fit</button>
+<button type="button" data-scale="1" aria-pressed="true">Actual size</button>
+<button type="button" data-scale="2" aria-pressed="false">2×</button>
+<button type="button" data-scale="4" aria-pressed="false">4×</button>
+</div>
+<div id="forms"></div>
+<div><a id="back" href="../index.html">Back to contact sheet</a><a id="file" href="../index.html">Image file</a></div>
+<span class="dim" id="info" role="status"></span>
+</div>
+<div class="stage" tabindex="0" role="region" aria-label="Picture"><img id="picture" alt=""/></div>
+<noscript><p>This viewer needs JavaScript. The image files are in the repository folders.</p></noscript>'''
 
 COVER = {'Borders1': 'border21', 'Borders2': 'circle_flowers', 'Borders3': 'owlhoot', 'Borders4': 'teddy4', 'Holiday1': 'halloween08',
          'Holiday2': 'seasons2', 'Xmas1': 'bird', 'Xmas2': 'santa06', 'Xmas3': 'snowman6', 'ChristmasClip1': 'Rein', 'ChristmasClip2': 'Penguin',
