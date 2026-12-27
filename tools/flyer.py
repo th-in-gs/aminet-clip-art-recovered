@@ -298,12 +298,12 @@ def overview(count, pieces, sheets, cards):
 </div>
 <h1 class="wordart">{word_art('AMINET CLIP ART')}<span aria-hidden="true">~ Recovered! ~</span></h1>
 <p class="shout">Attention newsletter editors, party planners and Amiga owners!</p>
-<p class="intro"><strong>{count} pieces</strong> of 1980s and 1990s clip art from the Amiga file archive Aminet: page borders, blank signs, holidays and <em>a great deal</em> of Christmas.
+<p class="intro"><strong>{count} pieces</strong> of <strong>1980s and 1990s</strong> clip art from the Amiga file archive Aminet: page borders, blank signs, holidays and <em>a great deal</em> of Christmas.
 Every picture is a <strong>PNG</strong>, and all but one are also vector art (<strong>SVG</strong>) that stays sharp at <u>any size</u>!</p>
+<a class="sign stage-sign" href="sheets/readme.xhtml">{picture('corrected-size/Borders4/stage', '')}<span><strong>Read the Readme!</strong> Where the art came from, what was done to it, rights and technical details</span></a>
 <h2 class="pick">Pick a set! Any set!</h2>
 {cards}
 <div class="signs">
-<a class="sign teacher" href="sheets/readme.xhtml">{picture('corrected-size/Borders4/teacher', '')}<span><strong>Read the Readme!</strong> Where the art came from, what was done to it, rights and technical details</span></a>
-<a class="sign look" href="sheets/repairs.xhtml">{picture('corrected-size/Borders3/look1', '')}<span><strong>Before &amp; After!</strong> Squashed pictures put back in shape. <em>You won’t believe your eyes!</em></span></a>
 <a class="sign scissors" href="sheets/pieces.xhtml">{picture('corrected-size/Borders4/scissors', '')}<span><strong>Cut-outs!</strong> {pieces} little pictures from {sheets} crowded sheets</span></a>
+<a class="sign look" href="sheets/repairs.xhtml">{picture('corrected-size/Borders3/look1', '')}<span><strong>Before &amp; After!</strong> Squashed pictures put back in shape. <em>You won’t believe your eyes!</em></span></a>
 </div>'''
