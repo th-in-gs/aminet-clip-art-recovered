@@ -21,7 +21,7 @@ from concurrent.futures import ProcessPoolExecutor
 from html import escape
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import clear
 import crop
@@ -440,22 +440,55 @@ SHOWCASE = [['Borders2/circle_flowers', 'ChristmasClip2/Penguin', 'Borders3/owlh
             ['Xmas1/bird', 'ChristmasClip1/Rein', 'ChristmasClip1/BearBaby', 'Borders3/liner']]
 
 
+def braid_frame(w, h):
+    """A frame at least this big, and the sheet of white it lies on, which follows its outline. The braid is the one around the Borders pages."""
+    braid = Image.open(os.path.join(REPO, 'sheets', 'edge-braid.png')).getchannel('A')
+    top, right, bottom, left = (3 * n for n in flyer.CORNERS['braid'])
+    tw, th = braid.width - left - right, braid.height - top - bottom  # the stretch that repeats
+    nx, ny = -((left + right - w) // tw), -((top + bottom - h) // th)
+    xs = [(0, left)] + [(left, left + tw)] * nx + [(left + tw, braid.width)]
+    ys = [(0, top)] + [(top, top + th)] * ny + [(top + th, braid.height)]
+    margin = 14
+    ink = Image.new('L', (left + right + nx * tw + 2 * margin, top + bottom + ny * th + 2 * margin))
+    y = margin
+    for j, (y0, y1) in enumerate(ys):
+        x = margin
+        for i, (x0, x1) in enumerate(xs):
+            if i in (0, nx + 1) or j in (0, ny + 1):
+                ink.paste(braid.crop((x0, y0, x1, y1)), (x, y))
+            x += x1 - x0
+        y += y1 - y0
+    rim = ink.filter(ImageFilter.GaussianBlur(6)).point(lambda v: min(255, v * 6))
+    outside = rim.point(lambda v: 255 if v >= 128 else 0)
+    ImageDraw.floodfill(outside, (0, 0), 128)
+    return ink, ImageChops.lighter(rim, outside.point(lambda v: 0 if v == 128 else 255))
+
+
 def showcase():
-    """The picture at the top of the README, on white so that it also works in dark mode."""
-    w, gap, y, rows = 1720, 50, 50, []
+    """The picture at the top of the README: on white, so that it also works in dark mode, in a frame with nothing around it."""
+    w, gap, y, rows = 1640, 50, 0, []
     for names in SHOWCASE:
         ims = [Image.open(os.path.join(REPO, 'corrected-size', n + '.png')).convert('RGBA') for n in names]
-        h = round((w - gap * (len(ims) + 1)) / sum(i.width / i.height for i in ims))
+        h = round((w - gap * (len(ims) - 1)) / sum(i.width / i.height for i in ims))
         rows.append((y, h, ims))
         y += h + gap
-    out = Image.new('RGB', (w, y), 'white')
+    around = 2 * 125  # the braid, and space inside it
+    ink, paper = braid_frame(w + around, y - gap + around)
+    out = Image.new('RGB', ink.size, 'white')
+    out.paste('black', (0, 0), ink)
+    left, top = (out.width - w) // 2, (out.height - (y - gap)) // 2
     for y, h, ims in rows:
-        x = gap
+        x = left
         for i in ims:
             i = i.resize((round(i.width * h / i.height), h), Image.LANCZOS)
-            out.paste(i, (x, y), i)
+            out.paste(i, (x, top + y), i)
             x += i.width + gap
-    out.quantize(128, dither=Image.Dither.NONE).save(os.path.join(REPO, 'docs', 'examples', 'showcase.png'), optimize=True)
+    # 128 colours, then 16 strengths of white for the edge of the paper.
+    small = out.quantize(128, dither=Image.Dither.NONE)
+    colours = (small.getpalette() + [0] * 384)[:384]
+    small.paste(paper.point(lambda v: 128 + v // 16), (0, 0), paper.point(lambda v: 255 if v < 255 else 0))
+    small.putpalette(colours + [255] * 48)
+    small.save(os.path.join(REPO, 'docs', 'examples', 'showcase.png'), optimize=True, transparency=bytes([255] * 128 + [17 * n for n in range(16)]))
 
 
 def grid(items, cls='grid'):
