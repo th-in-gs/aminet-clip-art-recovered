@@ -12,6 +12,8 @@ Most of it was locked in Amiga picture files that few programs open today. Here 
 
 ## What was done
 
+This work was done with AI, with a lot of human feedback and direction. The AI, Anthropic's Claude, wrote the code and made the repairs. [Jamie Montgomerie](https://www.blog.montgomerie.net/) decided what to aim for, looked through the results, and sent back whatever looked wrong. The artwork itself is not AI-generated: it was all drawn decades ago, and the aim was to recover it, not reinvent it.
+
 - **Traced to vector.** All 744 bitmaps now have an SVG version. The dotted shading many of them use is kept as dots, not smeared into blobs. [More](#conversion)
 - **Given transparent backgrounds.** The Amiga files had none, so nearly everything sat on a white page. [More](#transparent-pages)
 - **Cropped and cut out.** Wide blank margins are gone from 298 pictures, and 27 crowded sheets have been cut into 346 separate pictures. [More](#cropping-and-pieces)
@@ -241,4 +243,4 @@ This downloads the 13 archives, checks them against [`data/archives.sha256`](dat
 
 ## Credits
 
-The analysis, repairs and code were done with Claude, Anthropic's AI model, in Claude Code. The proportions and repairs were reviewed by a person with a good eye for a squashed snowman.
+The analysis, repairs, code and website were done with Claude, Anthropic's AI model, in Claude Code, with feedback and direction throughout from [Jamie Montgomerie](https://www.blog.montgomerie.net/), who has a good eye for a squashed snowman.

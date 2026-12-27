@@ -26,6 +26,7 @@
 <p>Most of it was locked in Amiga picture files that few programs open today. Here every picture is a PNG, and all but one are also vector art (SVG) that stays sharp at any size.</p>
 <p><strong><a href="https://github.com/th-in-gs/aminet-clip-art-recovered/archive/refs/heads/main.zip">Download everything</a></strong> as a zip file. To browse your own copy, run <code>python3 tools/serve.py</code> and visit <a href="http://localhost:8017/">http://localhost:8017/</a>. (Opening <code>index.html</code> straight from disk works in some browsers, but Safari may block the images and styling.)</p>
 <h2 id="what-was-done">What was done</h2>
+<p>This work was done with AI, with a lot of human feedback and direction. The AI, Anthropic's Claude, wrote the code and made the repairs. <a href="https://www.blog.montgomerie.net/">Jamie Montgomerie</a> decided what to aim for, looked through the results, and sent back whatever looked wrong. The artwork itself is not AI-generated: it was all drawn decades ago, and the aim was to recover it, not reinvent it.</p>
 <ul>
 <li><strong>Traced to vector.</strong> All 744 bitmaps now have an SVG version. The dotted shading many of them use is kept as dots, not smeared into blobs. <a href="#conversion">More</a></li>
 <li><strong>Given transparent backgrounds.</strong> The Amiga files had none, so nearly everything sat on a white page. <a href="#transparent-pages">More</a></li>
@@ -204,7 +205,7 @@ python3 -m venv .venv &amp;&amp; .venv/bin/pip install pillow numpy
 PY=.venv/bin/python tools/run_all.sh</pre>
 <p>This downloads the 13 archives, checks them against <a href="../data/archives.sha256"><code>data/archives.sha256</code></a>, and rebuilds every image, table and contact sheet.</p>
 <h2 id="credits">Credits</h2>
-<p>The analysis, repairs and code were done with Claude, Anthropic's AI model, in Claude Code. The proportions and repairs were reviewed by a person with a good eye for a squashed snowman.</p>
+<p>The analysis, repairs, code and website were done with Claude, Anthropic's AI model, in Claude Code, with feedback and direction throughout from <a href="https://www.blog.montgomerie.net/">Jamie Montgomerie</a>, who has a good eye for a squashed snowman.</p>
 </main>
 <footer>
 <p>Artwork from <a href="https://aminet.net/">Aminet</a>, by its original and mostly unknown artists. See the <a href="../sheets/readme.xhtml">readme</a> for history, methods and rights, or <a href="https://github.com/th-in-gs/aminet-clip-art-recovered">the project on GitHub</a> to download everything or report a problem.</p>
