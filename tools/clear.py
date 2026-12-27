@@ -1,4 +1,4 @@
-"""Make the white page around a colour picture transparent, without leaving a pale halo.
+"""Make the white page around a colour picture transparent, without leaving a pale halo, and all white in a black-and-white one.
 
 White that touches the edge of the page is cleared; white enclosed by the drawing (snow, faces, blank panels) stays solid.
 In the scanned pictures the outline fades into the page over a few pixels. Each of those is taken to be outline colour mixed
@@ -80,6 +80,15 @@ def page(rgb, name):
         lab, n = label(~out)
         out |= np.bincount(lab.ravel(), minlength=n + 1)[lab] <= 12
     return out
+
+
+def black_only(png):
+    """Make every white pixel of a black-and-white PNG transparent, as in its SVG."""
+    im = Image.open(png)
+    assert im.mode == '1', png
+    im = Image.fromarray(np.asarray(im).astype(np.uint8), 'P')
+    im.putpalette([0, 0, 0, 255, 255, 255])
+    im.save(png, optimize=True, bits=1, transparency=1)
 
 
 def scanned(rgb):

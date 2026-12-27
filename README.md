@@ -6,9 +6,9 @@
 
 | | As found on Aminet | Recovered |
 |---|---|---|
-| Scrambled data<br>`Xmas1/decor` | <img src="as-found/Xmas1/decor.png" height="260" alt="Garbled stripes with a barely visible figure"> | <img src="corrected-size/Xmas1/decor.png" height="260" alt="A bird in a Santa hat, a man hanging lights, and a bird on a branch"> |
-| Wrong proportions<br>`Xmas3/snowman6` | <img src="original-size/Xmas3/snowman6.png" width="200" alt="Snowman in an arch, squashed"> | <img src="corrected-size/Xmas3/snowman6.png" width="200" alt="Snowman in an arch, correct proportions"> |
-| Wrong colours<br>`Holiday1/elf0` | <img src="as-found/Holiday1/elf0.png" height="220" alt="Magenta elf on blue"> | <img src="corrected-size/Holiday1/elf0.png" height="220" alt="Black elf on white"> |
+| Scrambled data<br>`Xmas1/decor` | <img src="as-found/Xmas1/decor.png" height="260" alt="Garbled stripes with a barely visible figure"> | <img src="docs/examples/decor.png" height="260" alt="A bird in a Santa hat, a man hanging lights, and a bird on a branch"> |
+| Wrong proportions<br>`Xmas3/snowman6` | <img src="original-size/Xmas3/snowman6.png" width="200" alt="Snowman in an arch, squashed"> | <img src="docs/examples/snowman6.png" width="200" alt="Snowman in an arch, correct proportions"> |
+| Wrong colours<br>`Holiday1/elf0` | <img src="as-found/Holiday1/elf0.png" height="220" alt="Magenta elf on blue"> | <img src="docs/examples/elf0.png" height="220" alt="Black elf on white"> |
 
 ## What is here
 
@@ -17,7 +17,7 @@ The 744 bitmaps each come in three forms, with the same name in each folder:
 | Folder | Contents |
 |---|---|
 | [`original-size/`](original-size) | The bitmap at its original pixel size, with any damage repaired (PNG). This is the size stored in the Amiga file, except for 79 pictures that had been enlarged earlier by [repeating pixels](#repeated-pixels); there it is the size before that |
-| [`corrected-size/`](corrected-size) | The same picture with damage repaired and its proportions corrected (PNG). For 239 of the 744 nothing needed changing, so the two are the same. Wide blank margins are [cropped](#cropping-and-pieces) from 298 of them |
+| [`corrected-size/`](corrected-size) | The same picture with damage repaired and its proportions corrected (PNG). For 239 of the 744 nothing needed changing except the [background](#transparent-pages). Wide blank margins are [cropped](#cropping-and-pieces) from 298 of them |
 | [`vector/`](vector) | Traced at the corrected size (SVG) |
 
 The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in `vector/eps-borders` and `vector/eps-holiday`, with PNG versions in [`preview/`](preview). One of them, `eps-holiday/tree`, is a photograph and has only a PNG.
@@ -30,7 +30,7 @@ Also here:
 - [`docs/readmes/`](docs/readmes): the original Aminet readmes
 - [`tools/`](tools): the code that made all this
 
-Black-and-white SVGs have a transparent background, so put them on something light. Colour pictures have a transparent page too, in both `corrected-size/` and `vector/`, while [white inside the drawing stays solid](#transparent-pages). Black-and-white PNGs are still black on solid white. The SVGs of the 256-colour Christmas clips and a few heavily dotted pictures are large, up to 4.5 MB; the PNGs are often the better choice for those.
+In `corrected-size/`, `vector/` and `pieces/`, black-and-white pictures are black on transparent, with no white at all, so put them on something light. Colour pictures have a transparent page, while [white inside the drawing stays solid](#transparent-pages). In `original-size/` every picture still has its background. The SVGs of the 256-colour Christmas clips and a few heavily dotted pictures are large, up to 4.5 MB; the PNGs are often the better choice for those.
 
 ## The archives
 
@@ -149,7 +149,9 @@ The tiniest geometric pieces, and a few with very thin lines, have SVGs that rep
 
 ### Transparent pages
 
-The Amiga files have no transparency: a header field for it exists, but none of these files uses it. In 73 colour pictures the page around the drawing has been made transparent ([`tools/clear.py`](tools/clear.py)). White joined to the edge of the page is cleared, and white enclosed by the drawing, such as snow, faces and blank panels, stays solid. Two things were set by eye: which enclosed patches are really gaps, such as ribbon loops and the space between a sledge's runners, and where a broken outline had to be closed to keep the page from leaking in.
+The Amiga files have no transparency: a header field for it exists, but none of these files uses it. In the black-and-white pictures all white has been made transparent. Clearing only the page would have been unreliable there, because many outlines have breaks in them.
+
+In 73 colour pictures the page around the drawing has been made transparent ([`tools/clear.py`](tools/clear.py)). White joined to the edge of the page is cleared, and white enclosed by the drawing, such as snow, faces and blank panels, stays solid. Two things were set by eye: which enclosed patches are really gaps, such as ribbon loops and the space between a sledge's runners, and where a broken outline had to be closed to keep the page from leaking in.
 
 Seven pictures had a coloured page instead of a white one: four bursts, `Borders3/jet`, `Borders3/liner` and `Borders4/plane0`. `original-size/` still has every page as it was.
 

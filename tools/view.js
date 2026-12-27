@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var single = set.indexOf('eps-') === 0 || Boolean(detail.piece);
   document.getElementById('changes-title').hidden = single;
   if (!single) {
-    (detail.changes.length ? detail.changes : ['Nothing. This picture is just as it was stored.']).forEach(function (text) {
+    (detail.changes.length ? detail.changes : ['Nothing. The drawing is just as it was stored.']).forEach(function (text) {
       var li = document.createElementNS('http://www.w3.org/1999/xhtml', 'li');
       li.textContent = text;
       document.getElementById('changes').appendChild(li);

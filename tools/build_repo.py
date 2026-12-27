@@ -71,6 +71,9 @@ def save_exact(rgb, path):
     im.save(path, optimize=True)
 
 
+EXAMPLES = {'Xmas1/decor', 'Xmas3/snowman6', 'Holiday1/elf0'}  # shown in the README
+
+
 def cut_pieces(name, png):
     """Save each separate picture on a sheet as PNG and SVG. Returns their sizes and positions."""
     ink = np.asarray(Image.open(png).convert('RGB')).min(2) < 128
@@ -96,6 +99,7 @@ def cut_pieces(name, png):
             exact = not .8 < darkness / m.sum() < 1.25  # thin lines lost
         if exact:
             svg_exact(m, stem + '.svg', f'{name}, piece {i} (every pixel reproduced, from Aminet ILBM)')
+        clear.black_only(stem + '.png')
         s, n = name.split('/')
         out.append(dict(set=s, sheet=n, piece=f'{n}-{i:02d}', width=w, height=h, left_on_sheet=box[0] - edge, top_on_sheet=box[1] - edge, svg='exact pixels' if exact else 'traced, dots kept' if dotted else 'traced'))
     return out
@@ -164,6 +168,11 @@ def bitmap(row):
         crop.apply(png, os.path.join(REPO, 'vector', stem + '.svg'), box)
     cw, ch = box[2] - box[0], box[3] - box[1]
     page = im.mode != '1' and row['colors'] > 2 and clear.apply(png, svg, f'{pkg}/{name}', svg_kind == 'exact pixels', *box[:2])
+    if row['colors'] <= 2:
+        if f'{pkg}/{name}' in EXAMPLES:  # black on transparent would vanish in GitHub's dark mode
+            os.makedirs(os.path.join(REPO, 'docs', 'examples'), exist_ok=True)
+            shutil.copyfile(png, os.path.join(REPO, 'docs', 'examples', name + '.png'))
+        clear.black_only(png)
     raw = open(src, 'rb').read()
     i = raw.find(b'DPI ')
     return dict(set=pkg, name=name, stored_width=stored_w, stored_height=stored_h, original_width=rgb.shape[1], original_height=rgb.shape[0], corrected_width=cw, corrected_height=ch,
@@ -267,11 +276,14 @@ def changes(r):
     return out
 
 
+CLEAR = ' White is transparent in the PNG and SVG.'
+
+
 def details(rows, eps, pieces):
     """Data for the viewer. A script rather than JSON, so that it also loads from disk."""
     data = {}
     for r in rows:
-        d = dict(about=f"Stored in the Amiga file at {r['stored_width']}×{r['stored_height']} pixels.", changes=changes(r),
+        d = dict(about=f"Stored in the Amiga file at {r['stored_width']}×{r['stored_height']} pixels." + (CLEAR if r['colours'] <= 2 else ''), changes=changes(r),
                  versions=versions(r) + (['as-found'] if r['repair'] or r['repeated_pixels'] else []))
         f = f"{r['set']}/{r['name']}"
         if r['margins_cropped']:
@@ -284,7 +296,7 @@ def details(rows, eps, pieces):
         for i, p in enumerate(items, 1):
             key = f"{p['set']}/{p['piece']}"
             assert key not in data
-            data[key] = dict(about=f'Piece {i} of {len(items)} cut from the sheet {f}.', changes=[], piece=f.replace('/', '-'),
+            data[key] = dict(about=f'Piece {i} of {len(items)} cut from the sheet {f}.' + CLEAR, changes=[], piece=f.replace('/', '-'),
                              link=['See the whole sheet', f'view.xhtml?corrected-size/{f}.png'])
     for r in eps:
         soft = r['software'].replace('(TM)', '').replace('®', '')
@@ -337,8 +349,7 @@ def versions(r):
     resized = (r['original_width'], r['original_height']) != (r['corrected_width'], r['corrected_height'])
     corrected = bool(changes(r))
     assert corrected or not resized
-    out = ['original-size'] if resized or r['label_removed'] or r['page_cleared'] or not corrected else []
-    return out + (['corrected-size'] if corrected else [])
+    return (['original-size'] if resized or r['label_removed'] or r['page_cleared'] else []) + ['corrected-size']
 
 
 def bitmap_figure(r):
@@ -350,7 +361,7 @@ def bitmap_figure(r):
     shown = versions(r)
     key = SAME.get(f, f)
     more = f'<a href="pieces.xhtml#{key.replace("/", "-")}">Pieces</a>' if key in SHEETS else ''
-    links = ''.join(f'<a href="view.xhtml?{v}/{f}.png">{VERSION_NAMES[v]}</a>' for v in shown)
+    links = ''.join(f'<a href="view.xhtml?{v}/{f}.png">{VERSION_NAMES[v] if changes(r) else "PNG"}</a>' for v in shown)
     return (f'<li id="{r["name"]}"><figure>{img(shown[-1] + "/" + f + ".png", r["corrected_width"], r["corrected_height"], r["description"] or r["name"])}'
             f'<figcaption><strong>{r["name"]}</strong>{desc}<br/><span class="dim">{size}</span>'
             f'<span class="links">{links}'
