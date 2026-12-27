@@ -28,6 +28,7 @@ import crop
 import dots
 from convert import PIXEL_EXACT_COLOR, packed, svg_1bit, svg_pixel_runs
 from enlarged import redraw, undo
+import flyer
 import labels
 import readme
 from ilbm import decode_ilbm, resolve_aspect
@@ -334,14 +335,14 @@ def page(path, title, body, current, depth, body_class='', script=''):
 <title>{escape(title)}</title>
 <link rel="stylesheet" href="{up}sheets/style.css"/>
 {script}</head>
-<body{body_class}>
+<body class="{flyer.classes(path)}{' ' + body_class if body_class else ''}">
 <header>
 <nav aria-label="Contact sheets">
 {nav}
 </nav>
 </header>
 <main>
-{body}
+{flyer.dress(path, body, up)}
 </main>
 <footer>
 <p>Artwork from <a href="https://aminet.net/">Aminet</a>, by its original and mostly unknown artists. See the <a href="{up}sheets/readme.xhtml">readme</a> for history, methods and rights, or <a href="{SITE}">the project on GitHub</a> to download everything or report a problem.</p>
@@ -485,6 +486,7 @@ def main():
             w.writeheader()
             w.writerows(data)
 
+    flyer.borders(os.path.join(REPO, 'sheets'))
     cards = []
     for s, label in SETS.items():
         mine = [r for r in rows + eps if r['set'] == s]
@@ -513,17 +515,14 @@ def main():
             f'<h2>Damaged pictures ({len(drama)})</h2>\n{grid([pair_figure(r) for r in drama], "grid pairs")}\n'
             f'<h2>Stray edge lines ({len(lines)})</h2>\n{grid([pair_figure(r) for r in lines], "grid pairs")}')
     page('sheets/repairs.xhtml', 'Before and after', body, 'sheets/repairs.xhtml', 1)
-    body = (f'<h1>Aminet clip art, recovered</h1>\n<p>{len(rows) + len(eps)} pieces of 1980s and 1990s clip art from the Amiga file archive Aminet: '
-            'page borders, blank signs, holidays and a great deal of Christmas. Every picture is a PNG, and all but one are also vector art (SVG) that stays sharp at any size.</p>\n'
-            '<p><a class="lead" href="sheets/readme.xhtml"><strong>Read the readme</strong><br/>Where the art came from, what was done to it, rights and technical details</a></p>\n'
-            f'<p><a href="sheets/repairs.xhtml">See pictures before and after</a>, look through <a href="sheets/pieces.xhtml">the pieces cut from crowded sheets</a>, or browse a set:</p>\n{grid(cards)}')
-    page('index.html', 'Aminet clip art, recovered', body, 'index.html', 0)
+    body = flyer.overview(len(rows) + len(eps), sum(map(len, pieces.values())), len(pieces), grid(cards))
+    page('index.html', 'Aminet clip art, recovered', body, 'index.html', 0, 'flyer')
     details(rows, eps, pieces)
     pieces_page(pieces)
-    page('sheets/readme.xhtml', 'Readme: Aminet clip art, recovered', readme.convert(open(os.path.join(REPO, 'README.md'), encoding='utf-8').read()), 'sheets/readme.xhtml', 1, ' class="readme"')
+    page('sheets/readme.xhtml', 'Readme: Aminet clip art, recovered', readme.convert(open(os.path.join(REPO, 'README.md'), encoding='utf-8').read()), 'sheets/readme.xhtml', 1, 'readme')
     readmes_page()
     showcase()
-    page('sheets/view.xhtml', 'Picture', VIEWER, '', 1, ' class="viewer"', '<script src="details.js"></script>\n<script src="view.js"></script>\n')
+    page('sheets/view.xhtml', 'Picture', VIEWER, '', 1, 'viewer', '<script src="details.js"></script>\n<script src="view.js"></script>\n')
     shutil.copyfile(os.path.join(REPO, 'tools', 'view.js'), os.path.join(REPO, 'sheets', 'view.js'))
     print('svg', {k: sum(r['svg'] == k for r in rows) for k in ('traced', 'traced, dots kept', 'exact pixels')})
     print('cropped', sum(bool(r['margins_cropped']) for r in rows), 'sheets', len(pieces), 'pieces', sum(map(len, pieces.values())), 'corrected or cropped', sum(bool(changes(r)) for r in rows))
