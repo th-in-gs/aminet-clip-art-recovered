@@ -41,13 +41,15 @@ def write_pbm(mask, path):
         f.write(np.packbits(mask, axis=1).tobytes())
 
 
-def run_potrace(mask, workdir, stem, turdsize=None):
+def run_potrace(mask, workdir, stem, turdsize=None, join=None):
     pbm = os.path.join(workdir, stem + '.pbm')
     svg = os.path.join(workdir, stem + '.svg')
     write_pbm(mask, pbm)
     args = list(POTRACE_ARGS)
     if turdsize is not None:
         args[2] = str(turdsize)  # -t <turdsize>
+    if join:
+        args += ['-z', join]  # how pixels that touch only at a corner are treated
     subprocess.run(['potrace', *args, '-o', svg, pbm], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     with open(svg, encoding='latin-1') as fh:
         txt = fh.read()
@@ -166,9 +168,9 @@ def svg_pixel_runs(rgb, tw, th, out_svg, title):
     return len(rects)
 
 
-# These three Borders2 pieces are built from 1-pixel checkerboard dithers; curve tracing
+# These four Borders2 pieces are built from 1-pixel checkerboard dithers; curve tracing
 # cannot preserve that pattern, so they get a pixel-exact rectangle vectorisation instead.
-PIXEL_EXACT_COLOR = {('Borders2', 'border59.iff'), ('Borders2', 'border60.iff'), ('Borders2', 'border61.iff')}
+PIXEL_EXACT_COLOR = {('Borders2', 'border58.iff'), ('Borders2', 'border59.iff'), ('Borders2', 'border60.iff'), ('Borders2', 'border61.iff')}
 
 
 def convert_one(task):

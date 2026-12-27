@@ -65,9 +65,10 @@ PIXEL_ART = {f'Borders3/misc6-{n:02d}' for n in (3, 4, 5, 6, *range(8, 21), 24, 
 SAME = {'Borders1/border34': 'Borders1/border04', 'Borders2/box1': 'Borders1/border11', 'Borders3/misc4': 'Borders3/misc2'}
 
 
-def label(mask):
-    """8-connected components. Returns (label image, count); 0 is background."""
+def label(mask, corners=True):
+    """Connected groups; pixels touching only at a corner are joined unless corners is False. Returns (label image, count); 0 is background."""
     parent = [0]
+    gap = 0 if corners else 1
 
     def find(i):
         while parent[i] != i:
@@ -81,10 +82,10 @@ def label(mask):
         d = np.diff(np.r_[0, line.astype(np.int8), 0])
         cur, j = [], 0
         for a, b in zip(np.flatnonzero(d == 1).tolist(), np.flatnonzero(d == -1).tolist()):
-            while j < len(prev) and prev[j][1] < a:
+            while j < len(prev) and prev[j][1] < a + gap:
                 j += 1
             k, lab = j, 0
-            while k < len(prev) and prev[k][0] <= b:
+            while k < len(prev) and prev[k][0] <= b - gap:
                 r = find(prev[k][2])
                 if lab and lab != r:
                     lab, r = min(lab, r), max(lab, r)

@@ -25,7 +25,7 @@ from PIL import Image
 
 import crop
 import dots
-from convert import svg_1bit
+from convert import PIXEL_EXACT_COLOR, packed, svg_1bit, svg_pixel_runs
 from enlarged import redraw, undo
 from ilbm import decode_ilbm, resolve_aspect
 from normalize_odd import CROP, repair
@@ -132,11 +132,20 @@ def bitmap(row):
         rgb = big['rgb']
     png = os.path.join(REPO, 'corrected-size', stem + '.png')
     im = Image.open(png)
-    svg_kind = 'exact pixels' if pkg == 'Borders2' and name in ('border59', 'border60', 'border61') else 'traced'
+    svg, title = os.path.join(REPO, 'vector', stem + '.svg'), f'{pkg}/{name} (traced from Aminet ILBM)'
+    svg_kind = 'traced'
+    if (pkg, rel) in PIXEL_EXACT_COLOR:
+        svg_kind = 'exact pixels'
+        svg_pixel_runs(np.asarray(im.convert('RGB')), *im.size, svg, f'{pkg}/{name} (every pixel reproduced, from Aminet ILBM)')
+    elif im.mode != '1' and not big and row['colors'] <= 32:
+        pixels = np.asarray(im.convert('RGB'))
+        if dots.lone(packed(pixels))[0].mean() > .01:
+            dots.save_colour(pixels, svg, title)
+            svg_kind = 'traced, dots kept'
     if im.mode == '1' and not big:
         ink = ~np.asarray(im)
         if dot_share(ink) > DOTTED:
-            dots.save(ink, os.path.join(REPO, 'vector', stem + '.svg'), f'{pkg}/{name} (traced from Aminet ILBM)', f'{pkg}/{name}')
+            dots.save(ink, svg, title, f'{pkg}/{name}')
             svg_kind = 'traced, dots kept'
     pieces = cut_pieces(f'{pkg}/{name}', png) if f'{pkg}/{name}' in SHEETS else []
     fw, fh = im.size

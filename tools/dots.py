@@ -11,7 +11,7 @@ import tempfile
 
 import numpy as np
 
-from convert import run_potrace, write_pbm
+from convert import packed, rgb_hex, run_potrace, svg_color, write_pbm
 from pieces import label
 
 # A picture whose shading only holds together when dotted areas are recognised more readily.
@@ -48,8 +48,8 @@ def close(m):
     return ~spread(~spread(m))
 
 
-def big_enough(m, least):
-    lab, n = label(m)
+def big_enough(m, least, corners=True):
+    lab, n = label(m, corners)
     return m & (np.bincount(lab.ravel(), minlength=n + 1)[lab] >= least)
 
 
@@ -125,3 +125,57 @@ def save(ink, path, title, name=''):
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n<title>{title}</title>\n'
                  f'<g fill="#000000" fill-rule="evenodd" transform="translate(0,{h}) scale(0.1,-0.1)">\n{body}\n</g>\n</svg>\n')
+
+
+def lone(keys):
+    """Pixels unlike all four neighbours, and how many of their corners match them."""
+    p = np.pad(keys, 1, mode='edge')
+    alone = np.logical_and.reduce([v != keys for v in around(keys)])
+    corners = sum((d == keys).astype(int) for d in (p[:-2, :-2], p[:-2, 2:], p[2:, :-2], p[2:, 2:]))
+    return alone, corners
+
+
+def commonest(keys, colours, r=3, among=None):
+    """The commonest colour around each pixel. On a tie, the lighter one."""
+    best, out = np.full(keys.shape, -1.), np.zeros_like(keys)
+    for c in sorted(colours, key=lambda c: -sum(rgb_of(c))):
+        share = box((keys == c) if among is None else (keys == c) & among, r)
+        better = share > best + .06
+        best[better], out[better] = share[better], c
+    return out
+
+
+def rgb_of(c):
+    return int(c) >> 16 & 255, int(c) >> 8 & 255, int(c) & 255
+
+
+def save_colour(rgb, path, title):
+    """The same idea in colour: smooth shapes underneath, and the dots put back on top."""
+    keys = packed(rgb)
+    h, w = keys.shape
+    alone, corners = lone(keys)
+    area = big_enough(close(box(alone) > .36), 14)
+    single = alone & (corners == 0) & ~area
+    colours = np.unique(keys)
+    base = commonest(keys, colours, 3, area)
+    # outlines and flat patches that a dotted area has run into are not dots
+    for c in colours:
+        area &= ~big_enough(keys == c, 8, corners=False)
+    under = np.where(area, base, keys)
+    under = np.where(single, commonest(keys, colours, 1), under)
+    with tempfile.TemporaryDirectory() as td:
+        svg_color(np.stack([under >> 16 & 255, under >> 8 & 255, under & 255], -1).astype(np.uint8), w, h, path, title, td, 'img')
+        top = []
+        for c in colours:
+            ds = []
+            here = area & (keys == c) & (under != c)
+            if (here & ~alone).any():
+                ds += run_potrace(here & ~alone, td, 'dots', turdsize=0, join='white')
+            here = here & alone | single & (keys == c)
+            if here.any():
+                ds.append(circles(here, h))
+            if ds:
+                top.append(f'<g fill="{rgb_hex(rgb_of(c))}" transform="translate(0,{h}) scale(0.1,-0.1)">\n' + '\n'.join(f'<path d="{d}"/>' for d in ds) + '\n</g>\n')
+    text = open(path, encoding='utf-8').read()
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(text.replace('</svg>', ''.join(top) + '</svg>'))

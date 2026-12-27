@@ -30,7 +30,7 @@ Also here:
 - [`docs/readmes/`](docs/readmes): the original Aminet readmes
 - [`tools/`](tools): the code that made all this
 
-Black-and-white SVGs have a transparent background, so put them on something light. The SVGs of the 256-colour Christmas clips are large, up to 9 MB; the PNGs are usually the better choice for those.
+Black-and-white SVGs have a transparent background, so put them on something light. The SVGs of the 256-colour Christmas clips are large, up to 9 MB, and a few dotted pictures reach 4 to 6 MB; the PNGs are usually the better choice for those.
 
 ## The archives
 
@@ -173,8 +173,8 @@ Each file also has a "For" field with the registered user of the software. These
 ### Conversion
 
 - **Bitmaps:** decoded with a small ILBM reader, resized with a Lanczos filter where the proportions changed, and saved as 1-bit or colour PNG.
-- **Tracing:** [potrace](https://potrace.sourceforge.net/), from the true pixels where columns had been repeated. Colour pictures are traced as one stacked layer per colour. `Borders2/border59`, `border60` and `border61` are made of single-pixel checkerboards that tracing would destroy, so their SVGs reproduce each pixel exactly.
-- **Dotted shading:** an outline tracer has nothing to follow in a patch of single dots, so it drops them or fuses them into worms. Black-and-white pictures with dotted shading are taken apart first ([`tools/dots.py`](tools/dots.py)): isolated dots become small circles, densely dotted areas are traced without joining neighbours, and only the rest is traced as ordinary outlines. Pictures shaded like photographs, such as Liberty's face, have irregular dots that would still come out as swirls, so in 23 of them, chosen by eye, any busy area is treated as dotted too. The same rule spoils fine line art, so it isn't used elsewhere. The result looks rather like a newspaper's stippled portraits. Turning the dots back into greys was tried and rejected, because it looked blurry and wrong. The `svg` column in the data files says how each picture was traced.
+- **Tracing:** [potrace](https://potrace.sourceforge.net/), from the true pixels where columns had been repeated. Colour pictures are traced as one stacked layer per colour. `Borders2/border58` to `border61` are made of single-pixel checkerboards that tracing would destroy, so their SVGs reproduce each pixel exactly.
+- **Dotted shading:** an outline tracer has nothing to follow in a patch of single dots, so it drops them or fuses them into worms. Black-and-white pictures with dotted shading are taken apart first ([`tools/dots.py`](tools/dots.py)): isolated dots become small circles, densely dotted areas are traced without joining neighbours, and only the rest is traced as ordinary outlines. Pictures shaded like photographs, such as Liberty's face, have irregular dots that would still come out as swirls, so in 23 of them, chosen by eye, any busy area is treated as dotted too. The same rule spoils fine line art, so it isn't used elsewhere. In 16 colour pictures, each dotted area gets its commonest colour as a flat shape, with the other colours put back on top as dots. The result looks rather like a newspaper's stippled portraits. Turning the dots back into greys was tried and rejected, because it looked blurry and wrong. The `svg` column in the data files says how each picture was traced.
 - **EPS:** converted with pstoedit, then framed using the bounding box in each file.
 - **Checks:** every traced SVG was rendered and compared with its PNG, and every EPS conversion with Ghostscript's rendering of the original. EPS colours are plain RGB conversions, so they look brighter than a simulation of printing inks would.
 
