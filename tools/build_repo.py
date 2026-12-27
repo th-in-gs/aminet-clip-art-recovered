@@ -1,9 +1,9 @@
 """Assemble the published files from build/: three forms of every image, data tables, contact sheets.
 
-  original-size/   repaired bitmap at the exact pixel size stored in the Amiga file
+  original-size/   repaired bitmap, one pixel per true pixel (repeated columns removed)
   corrected-size/  the same picture with its proportions corrected
   vector/          SVG at the corrected size
-  as-found/        the untouched bitmap, only for files that needed repair
+  as-found/        the untouched bitmap, only for files that needed repair or had repeated pixels
   preview/         PNG previews of the EPS artwork (which was vector to begin with)
 """
 import csv
@@ -19,7 +19,8 @@ from html import escape
 import numpy as np
 from PIL import Image
 
-from ilbm import decode_ilbm
+from enlarged import redraw, undo
+from ilbm import decode_ilbm, resolve_aspect
 from normalize_odd import repair
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,6 +41,7 @@ OMIT = {
     'brdfprds': 'signed copyright notice', 'masks': "a real event's flyer, with a telephone number",
 }
 REPAIRS = {'strip': 'edge line removed', 'inverted': 'black and white swapped back', 'palette': 'wrong colours fixed', 'rle': 'scrambled data repaired'}
+ENLARGED = {2: 'every column doubled', 1.5: 'widened 1.5 times'}
 METHODS = {'measured': 'measured', 'header': 'from the file header', 'judged': 'by eye', 'pen-width': 'from line thickness', 'small-circles': 'from small round details'}
 
 
@@ -64,19 +66,34 @@ def bitmap(row):
     rgb, info = decode_ilbm(src)
     fix = repair(src)
     where = ('png', 'svg', os.path.splitext(os.path.join(pkg, rel))[0])
+    stored_h, stored_w = rgb.shape[:2]
+    untouched = rgb
     if fix:
-        save_exact(rgb, os.path.join(REPO, 'as-found', stem + '.png'))
         rgb = np.repeat(np.where(fix[2], 0, 255).astype(np.uint8)[..., None], 3, 2)
         where = ('normalized', 'normalized', stem)
-    save_exact(rgb, os.path.join(REPO, 'original-size', stem + '.png'))
+    big = undo(rgb, f'{pkg}/{name}')
+    if fix or big:
+        save_exact(untouched, os.path.join(REPO, 'as-found', stem + '.png'))
+    save_exact(big['rgb'] if big else rgb, os.path.join(REPO, 'original-size', stem + '.png'))
     for kind, ext, folder in ((where[0], '.png', 'corrected-size'), (where[1], '.svg', 'vector')):
         dst = os.path.join(REPO, folder, stem + ext)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(os.path.join(WORK, kind, where[2] + ext), dst)
+    check = ''
+    if big:
+        h, w = rgb.shape[:2]
+        tw, th = Image.open(os.path.join(REPO, 'corrected-size', stem + '.png')).size
+        svg = os.path.join(REPO, 'vector', stem + '.svg')
+        drawn = redraw(big, w, h, tw, th, f'{pkg}/{name}', svg)
+        old = np.asarray(Image.fromarray(rgb).resize((tw, th), Image.LANCZOS), int)
+        save_exact(drawn, os.path.join(REPO, 'corrected-size', stem + '.png'))
+        check = (round(big['mismatch'] * 100, 3), round(float(np.abs(drawn.astype(int) - old).mean()), 2))
+        rgb = big['rgb']
     cw, ch = Image.open(os.path.join(REPO, 'corrected-size', stem + '.png')).size
     raw = open(src, 'rb').read()
     i = raw.find(b'DPI ')
-    return dict(set=pkg, name=name, original_width=rgb.shape[1], original_height=rgb.shape[0], corrected_width=cw, corrected_height=ch,
+    return dict(set=pkg, name=name, stored_width=stored_w, stored_height=stored_h, original_width=rgb.shape[1], original_height=rgb.shape[0], corrected_width=cw, corrected_height=ch,
+                repeated_pixels=ENLARGED[big['factor']] if big else '', check=check,
                 proportions='unchanged' if row['aspect_mode'] == 'native' else METHODS[row['aspect_mode']],
                 proportions_note=row['aspect_decision'], repair='; '.join(REPAIRS[f] for f in fix[1]) if fix else '',
                 colours=row['colors'], stored_dpi='%dx%d' % struct.unpack('>HH', raw[i + 8:i + 12]), stored_pixel_aspect=row['pixel_aspect'])
@@ -156,8 +173,11 @@ def bitmap_figure(r):
     f = f"{r['set']}/{r['name']}"
     size = f"{r['original_width']}×{r['original_height']}"
     notes = []
-    if r['proportions'] != 'unchanged':
+    if (r['original_width'], r['original_height']) != (r['corrected_width'], r['corrected_height']):
         size += f" → {r['corrected_width']}×{r['corrected_height']}"
+    if r['repeated_pixels']:
+        notes.append('Repeated pixels removed')
+    if r['proportions'] != 'unchanged':
         notes.append(f"Proportions corrected ({r['proportions']})")
     if r['repair']:
         notes.append(r['repair'].capitalize())
@@ -180,9 +200,9 @@ def eps_figure(r):
 
 def pair_figure(r):
     f = f"{r['set']}/{r['name']}"
-    before = f'as-found/{f}.png' if r['repair'] else f'original-size/{f}.png'
+    before = f'as-found/{f}.png' if r['repair'] or r['repeated_pixels'] else f'original-size/{f}.png'
     bw, bh = Image.open(os.path.join(REPO, before)).size
-    what = [x for x in (r['repair'].capitalize(), f"Proportions corrected ({r['proportions']})" if r['proportions'] != 'unchanged' else '') if x]
+    what = [x for x in (r['repair'].capitalize(), r['repeated_pixels'].capitalize(), f"Proportions corrected ({r['proportions']})" if r['proportions'] != 'unchanged' else '') if x]
     return (f'<li><figure><span class="duo">{img(before, bw, bh, r["name"] + " before")}'
             f'{img("corrected-size/" + f + ".png", r["corrected_width"], r["corrected_height"], r["name"] + " after")}</span>'
             f'<figcaption><strong>{f}</strong><br/><span class="dim">{escape("; ".join(what))}</span></figcaption></figure></li>')
@@ -200,6 +220,11 @@ def main():
     src = json.load(open(os.path.join(WORK, 'manifests', 'iff_conversion.json')))
     with ProcessPoolExecutor(6) as ex:
         rows = list(ex.map(bitmap, src, chunksize=16))
+    checks = {f"{r['set']}/{r['name']}": r.pop('check') for r in rows}
+    done = {k: v for k, v in checks.items() if v}
+    print('repeated pixels undone:', len(done))
+    print('  worst % of pixels changed by repeating them again:', sorted(((v[0], k) for k, v in done.items()), reverse=True)[:5])
+    print('  worst difference of redrawn picture from stored one, of 255:', sorted(((v[1], k) for k, v in done.items()), reverse=True)[:5])
     desc = descriptions()
     for r in rows:
         r['description'] = desc.get((r['set'], r['name']), '')
@@ -229,11 +254,13 @@ def main():
     shape = [r for r in rows if r['proportions'] != 'unchanged']
     fixed = [r for r in rows if r['repair']]
     drama = [r for r in fixed if r['repair'] != REPAIRS['strip']]
-    lines = [r for r in fixed if r['repair'] == REPAIRS['strip']]
+    lines = [r for r in fixed if r['repair'] == REPAIRS['strip'] and not r['repeated_pixels']]
     only = [r for r in shape if r not in drama]
+    wide = [r for r in rows if r['repeated_pixels'] and r not in drama + only]
     body = ('<h1>Before and after</h1>\n<p>Every picture that was changed. Left: as stored in the Amiga file. Right: the version published here.</p>\n'
             f'<h2>Damaged pictures ({len(drama)})</h2>\n{grid([pair_figure(r) for r in drama], "grid pairs")}\n'
             f'<h2>Corrected proportions ({len(only)})</h2>\n{grid([pair_figure(r) for r in only], "grid pairs")}\n'
+            f'<h2 id="repeated">Repeated pixels ({len(wide)})</h2>\n<p>These look alike at this size. Open them, or zoom in, to see the stepped edges on the left become smooth on the right.</p>\n{grid([pair_figure(r) for r in wide], "grid pairs")}\n'
             f'<h2>Stray edge lines ({len(lines)})</h2>\n{grid([pair_figure(r) for r in lines], "grid pairs")}')
     page('sheets/repairs.xhtml', 'Before and after', body, 'sheets/repairs.xhtml', 1)
     body = (f'<h1>Aminet clip art, recovered</h1>\n<p>{len(rows) + len(eps)} pieces of 1980s and 1990s clip art from the Amiga file archive Aminet: '

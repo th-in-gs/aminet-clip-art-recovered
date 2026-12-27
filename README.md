@@ -16,15 +16,15 @@ The 744 bitmaps each come in three forms, with the same name in each folder:
 
 | Folder | Contents |
 |---|---|
-| [`original-size/`](original-size) | The bitmap at the exact pixel size stored in the Amiga file, with any damage repaired (PNG) |
-| [`corrected-size/`](corrected-size) | The same picture with its proportions corrected (PNG). For 691 of the 744 the stored proportions were already right, so the two are the same |
+| [`original-size/`](original-size) | The bitmap at its original pixel size, with any damage repaired (PNG). This is the size stored in the Amiga file, except for 79 pictures that had been enlarged earlier by [repeating pixels](#repeated-pixels); there it is the size before that |
+| [`corrected-size/`](corrected-size) | The same picture with its proportions corrected (PNG). For 613 of the 744 nothing needed changing, so the two are the same |
 | [`vector/`](vector) | Traced at the corrected size (SVG) |
 
 The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in `vector/eps-borders` and `vector/eps-holiday`, with PNG versions in [`preview/`](preview). One of them, `eps-holiday/tree`, is a photograph and has only a PNG.
 
 Also here:
 
-- [`as-found/`](as-found): the untouched bitmaps of the 51 files that needed repair
+- [`as-found/`](as-found): the untouched bitmaps of the 130 files that needed repair or had repeated pixels
 - [`data/images.csv`](data/images.csv) and [`data/eps.csv`](data/eps.csv): every picture, with sizes, what was changed and why
 - [`docs/readmes/`](docs/readmes): the original Aminet readmes
 - [`tools/`](tools): the code that made all this
@@ -120,7 +120,23 @@ Nothing records the true proportions, so they were worked out from the pictures:
 
 The line-thickness method was tested on 14 clips of known shape: its typical error was 5%, its worst 12%. It is not reliable alone, so those results were also checked by eye, and most of its suggestions for the Borders and Holiday sets were rejected. A few pictures may still be slightly off. If one looks wrong to you, please open an issue.
 
-`Borders1/boom0` and `boom1` are the same drawing at two widths, as are `Borders1/border18` and `Borders2/circle0`. They look like deliberate variants, so all are kept as they were.
+`Borders1/border18` and `Borders2/circle0` are the same drawing at two widths, as are `Borders1/boom0` and `boom1`. They look like deliberate variants, so each keeps its own width.
+
+### Repeated pixels
+
+Some pictures looked blocky even at full size. In 77 of them, such as `Borders2/circle_flowers`, every column is an exact copy of its neighbour, while the rows are all different. The true picture is half as wide, with pixels twice as wide as they are tall. Someone doubled the columns to give it the right shape on a square-pixel screen. That is a sensible fix, but it leaves two-pixel steps on every edge, and tracing the enlarged picture faithfully traces the steps:
+
+<img src="docs/repeated-pixels.png" width="610" alt="Close-up of curls of hair: stepped edges on the left, smooth on the right">
+
+For these pictures:
+
+- `original-size/` has the true pixels, so they look squeezed to half their width
+- `vector/` is traced from the true pixels, and the outlines are then stretched to the right shape
+- `corrected-size/` is drawn from that outline. It keeps every row at 1:1 and fills in the width smoothly
+
+The doubling can be checked exactly: repeating the true columns gives back the stored picture, apart from a few retouched pixels in some files. The doubled pictures all come from the sets saved in June 1995, but nothing records who doubled them, or where.
+
+Two more, `Borders1/boom0` and its copy `Borders2/explosion1`, are `boom1` widened 1.5 times by repeating every other column. Other pictures that look rough are simply small or coarsely scanned; no larger or cleaner version is hidden inside them.
 
 ### What was repaired
 
@@ -148,7 +164,7 @@ Each file also has a "For" field with the registered user of the software. These
 ### Conversion
 
 - **Bitmaps:** decoded with a small ILBM reader, resized with a Lanczos filter where the proportions changed, and saved as 1-bit or colour PNG.
-- **Tracing:** [potrace](https://potrace.sourceforge.net/). Colour pictures are traced as one stacked layer per colour. `Borders2/border59`, `border60` and `border61` are made of single-pixel checkerboards that tracing would destroy, so their SVGs reproduce each pixel exactly.
+- **Tracing:** [potrace](https://potrace.sourceforge.net/), from the true pixels where columns had been repeated. Colour pictures are traced as one stacked layer per colour. `Borders2/border59`, `border60` and `border61` are made of single-pixel checkerboards that tracing would destroy, so their SVGs reproduce each pixel exactly.
 - **EPS:** converted with pstoedit, then framed using the bounding box in each file.
 - **Checks:** every traced SVG was rendered and compared with its PNG, and every EPS conversion with Ghostscript's rendering of the original. EPS colours are plain RGB conversions, so they look brighter than a simulation of printing inks would.
 
