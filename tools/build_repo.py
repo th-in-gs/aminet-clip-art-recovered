@@ -44,6 +44,7 @@ SETS = {
     'Xmas1': 'Christmas, part 1', 'Xmas2': 'Christmas, part 2', 'Xmas3': 'Christmas, part 3',
     'ChristmasClip1': 'Christmas in 256 colours, part 1', 'ChristmasClip2': 'Christmas in 256 colours, part 2',
 }
+SITE = 'https://github.com/th-in-gs/aminet-clip-art-recovered'
 # The bar at the top of every page: groups of sets, with a short name for each.
 NAV = {
     'Borders': {'Borders1': '1', 'Borders2': '2', 'Borders3': '3', 'Borders4': '4', 'eps-borders': 'EPS'},
@@ -343,7 +344,7 @@ def page(path, title, body, current, depth, body_class='', script=''):
 {body}
 </main>
 <footer>
-<p>Artwork from <a href="https://aminet.net/">Aminet</a>, by its original and mostly unknown artists. See the <a href="{up}sheets/readme.xhtml">readme</a> for history, methods and rights.</p>
+<p>Artwork from <a href="https://aminet.net/">Aminet</a>, by its original and mostly unknown artists. See the <a href="{up}sheets/readme.xhtml">readme</a> for history, methods and rights, or <a href="{SITE}">the project on GitHub</a> to download everything or report a problem.</p>
 </footer>
 </body>
 </html>

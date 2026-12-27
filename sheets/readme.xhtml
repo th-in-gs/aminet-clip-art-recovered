@@ -24,6 +24,7 @@
 <p>In the 1980s and 1990s, if you wanted a picture in your newsletter, party invitation or Christmas card, you used clip art. This is a collection of 883 pieces of it, rescued from <a href="https://aminet.net/">Aminet</a>, the Amiga file archive, and made usable again: page borders, blank signs, animals, holidays and a great deal of Christmas.</p>
 <p><img src="../docs/examples/showcase.png" width="860" alt="A dozen pieces from the collection, including a wreath of flowers, an owl, a teddy bear with a blank sign, a haunted house, Santa and a penguin on skis"/></p>
 <p>Most of it was locked in Amiga picture files that few programs open today. Here every picture is a PNG, and all but one are also vector art (SVG) that stays sharp at any size.</p>
+<p><strong><a href="https://github.com/th-in-gs/aminet-clip-art-recovered/archive/refs/heads/main.zip">Download everything</a></strong> as a zip file. To browse your own copy, run <code>python3 tools/serve.py</code> and visit <a href="http://localhost:8017/">http://localhost:8017/</a>. (Opening <code>index.html</code> straight from disk works in some browsers, but Safari may block the images and styling.)</p>
 <h2 id="what-was-done">What was done</h2>
 <ul>
 <li><strong>Traced to vector.</strong> All 744 bitmaps now have an SVG version. The dotted shading many of them use is kept as dots, not smeared into blobs. <a href="#conversion">More</a></li>
@@ -206,7 +207,7 @@ PY=.venv/bin/python tools/run_all.sh</pre>
 <p>The analysis, repairs and code were done with Claude, Anthropic's AI model, in Claude Code. The proportions and repairs were reviewed by a person with a good eye for a squashed snowman.</p>
 </main>
 <footer>
-<p>Artwork from <a href="https://aminet.net/">Aminet</a>, by its original and mostly unknown artists. See the <a href="../sheets/readme.xhtml">readme</a> for history, methods and rights.</p>
+<p>Artwork from <a href="https://aminet.net/">Aminet</a>, by its original and mostly unknown artists. See the <a href="../sheets/readme.xhtml">readme</a> for history, methods and rights, or <a href="https://github.com/th-in-gs/aminet-clip-art-recovered">the project on GitHub</a> to download everything or report a problem.</p>
 </footer>
 </body>
 </html>

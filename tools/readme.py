@@ -4,7 +4,7 @@ import re
 from html import escape, unescape
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP = '**[Browse the contact sheets]'  # advice for people reading on GitHub
+SKIP = '**[Browse the collection]'  # advice for people reading on GitHub
 
 
 def target(url):

@@ -6,7 +6,9 @@ In the 1980s and 1990s, if you wanted a picture in your newsletter, party invita
 
 Most of it was locked in Amiga picture files that few programs open today. Here every picture is a PNG, and all but one are also vector art (SVG) that stays sharp at any size.
 
-**[Browse the contact sheets](index.html)**: download or clone the repository, run `python3 tools/serve.py` and visit <http://localhost:8017/>. (Opening `index.html` straight from disk works in some browsers, but Safari may block the images and styling.)
+**[Browse the collection](https://th-in-gs.github.io/aminet-clip-art-recovered/)**, with contact sheets and a zoomable view of every picture.
+
+**[Download everything](https://github.com/th-in-gs/aminet-clip-art-recovered/archive/refs/heads/main.zip)** as a zip file. To browse your own copy, run `python3 tools/serve.py` and visit <http://localhost:8017/>. (Opening `index.html` straight from disk works in some browsers, but Safari may block the images and styling.)
 
 ## What was done
 
