@@ -2,7 +2,7 @@
 // Waits for the page itself, because XHTML documents ignore defer on script elements.
 document.addEventListener('DOMContentLoaded', function () {
   'use strict';
-  var match = /^(original-size|corrected-size|as-found|preview|vector)\/([\w-]+)\/([\w-]+)\.(png|svg)$/.exec(decodeURIComponent(location.search.slice(1)));
+  var match = /^(original-size|corrected-size|as-found|pieces|preview|vector)\/([\w-]+)\/([\w-]+)\.(png|svg)$/.exec(decodeURIComponent(location.search.slice(1)));
   var img = document.getElementById('picture');
   var info = document.getElementById('info');
   if (!match) { info.textContent = 'No picture chosen. Pick one from a contact sheet.'; return; }
@@ -11,15 +11,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.title = name + ' (' + set + ')';
   document.getElementById('name').textContent = set + '/' + name;
-  document.getElementById('back').href = set + '.xhtml#' + name;
   var fileLink = document.getElementById('file');
   fileLink.href = '../' + path;
 
   var detail = (window.DETAILS || {})[set + '/' + name] || { about: '', changes: [], versions: [] };
   document.getElementById('about').textContent = detail.about;
-  var isEps = set.indexOf('eps-') === 0;
-  document.getElementById('changes-title').hidden = isEps;
-  if (!isEps) {
+  document.getElementById('back').href = detail.piece ? 'pieces.xhtml#' + detail.piece : set + '.xhtml#' + name;
+  if (detail.link) {
+    var related = document.getElementById('related');
+    related.textContent = detail.link[0];
+    related.href = detail.link[1];
+    related.hidden = false;
+  }
+  // EPS pictures and cut-out pieces have one version and no corrections to list
+  var single = set.indexOf('eps-') === 0 || Boolean(detail.piece);
+  document.getElementById('changes-title').hidden = single;
+  if (!single) {
     (detail.changes.length ? detail.changes : ['Nothing. This picture is just as it was stored.']).forEach(function (text) {
       var li = document.createElementNS('http://www.w3.org/1999/xhtml', 'li');
       li.textContent = text;
@@ -28,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var forms = document.getElementById('forms');
-  if (!isEps) {
+  if (!single) {
     var labels = { 'original-size': 'Original size', 'corrected-size': 'Corrected', 'as-found': 'As found' };
     // with a single version there is nothing to switch between
     (detail.versions.length > 1 ? detail.versions : []).map(function (v) { return [v, labels[v]]; }).forEach(function (f) {
@@ -46,6 +53,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Swap to another version in place, keeping the zoom and the part of the picture in view.
+  // Positions are fractions of the whole picture; the corrected version may show only part of it.
+  function region(f, w, h) {
+    var c = detail.crop;
+    return c && f === 'corrected-size' ? [c[0] / c[2], c[1] / c[3], w / c[2], h / c[3]] : [0, 0, 1, 1];
+  }
   var latest = 0;
   function show(newFolder, link) {
     var newPath = newFolder + '/' + set + '/' + name + '.png';
@@ -54,8 +66,10 @@ document.addEventListener('DOMContentLoaded', function () {
     next.onload = function () {
       if (ticket !== latest) { return; }
       var stage = img.parentNode;
-      var x = (stage.scrollLeft + stage.clientWidth / 2) / stage.scrollWidth;
-      var y = (stage.scrollTop + stage.clientHeight / 2) / stage.scrollHeight;
+      var a = region(folder, img.naturalWidth, img.naturalHeight), b = region(newFolder, next.naturalWidth, next.naturalHeight);
+      var x = (a[0] + a[2] * (stage.scrollLeft + stage.clientWidth / 2) / stage.scrollWidth - b[0]) / b[2];
+      var y = (a[1] + a[3] * (stage.scrollTop + stage.clientHeight / 2) / stage.scrollHeight - b[1]) / b[3];
+      folder = newFolder;
       img.addEventListener('load', function () {
         stage.scrollLeft = x * stage.scrollWidth - stage.clientWidth / 2;
         stage.scrollTop = y * stage.scrollHeight - stage.clientHeight / 2;

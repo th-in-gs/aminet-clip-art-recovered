@@ -35,3 +35,7 @@ button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-co
 #details h2 { font-size: 1rem; margin: .6rem 0 .2rem; }
 #details p { margin: 0; color: var(--dim); }
 #details ul { max-width: 48rem; margin: 0; padding-left: 1.2rem; }
+.small { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.small .tile { height: 8.5rem; }
+.jump { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; padding: 0; list-style: none; font-size: .92rem; }
+.small .exact { image-rendering: pixelated; }

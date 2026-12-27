@@ -1,31 +1,38 @@
 """Assemble the published files from build/: three forms of every image, data tables, contact sheets.
 
   original-size/   repaired bitmap, one pixel per true pixel (repeated columns removed)
-  corrected-size/  the same picture with its proportions corrected
+  corrected-size/  the same picture with its proportions corrected and wide blank margins cropped
   vector/          SVG at the corrected size
   as-found/        the untouched bitmap, only for files that needed repair or had repeated pixels
+  pieces/          individual pictures cut from sheets that held several (PNG and SVG)
   preview/         PNG previews of the EPS artwork (which was vector to begin with)
 """
 import csv
 import glob
+import io
 import json
 import os
 import re
 import shutil
 import struct
+import subprocess
+import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from html import escape
 
 import numpy as np
 from PIL import Image
 
+import crop
+from convert import svg_1bit
 from enlarged import redraw, undo
 from ilbm import decode_ilbm, resolve_aspect
 from normalize_odd import CROP, repair
+from pieces import SAME, SHEETS, dot_share, split, svg_exact
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.environ.get('CLIPART_WORK') or os.path.join(REPO, 'build')
-OUT = ['original-size', 'corrected-size', 'vector', 'as-found', 'preview', 'sheets']
+OUT = ['original-size', 'corrected-size', 'vector', 'as-found', 'pieces', 'preview', 'sheets']
 SETS = {
     'Borders1': 'Page borders, part 1', 'Borders2': 'Page borders, part 2', 'Borders3': 'Page borders, part 3',
     'Borders4': 'Page borders, part 4', 'Holiday1': 'Holidays, part 1', 'Holiday2': 'Holidays, part 2',
@@ -56,6 +63,31 @@ def save_exact(rgb, path):
         im = Image.fromarray(idx.reshape(keys.shape).astype(np.uint8), 'P')
         im.putpalette([int(c) >> s & 255 for c in cols for s in (16, 8, 0)])
     im.save(path, optimize=True)
+
+
+def cut_pieces(name, png):
+    """Save each separate picture on a sheet as PNG and SVG. Returns their sizes and positions."""
+    ink = np.asarray(Image.open(png).convert('RGB')).min(2) < 128
+    out = []
+    masks, found, _ = split(ink, **SHEETS[name])
+    for i, (m, box) in enumerate(zip(masks, found), 1):
+        edge = crop.margin(m.shape[1], m.shape[0])
+        m = np.pad(m, edge)
+        h, w = m.shape
+        stem = os.path.join(REPO, 'pieces', f'{name}-{i:02d}')
+        save_exact(np.repeat(np.where(m, 0, 255).astype(np.uint8)[..., None], 3, 2), stem + '.png')
+        exact = dot_share(m) > (.02 if max(w, h) < 150 else .08)
+        if not exact:
+            with tempfile.TemporaryDirectory() as td:
+                svg_1bit(m, w, h, stem + '.svg', f'{name}, piece {i} (traced from Aminet ILBM)', td, 'img')
+            drawn = subprocess.run(['rsvg-convert', '-b', 'white', stem + '.svg'], check=True, capture_output=True).stdout
+            darkness = (255 - np.asarray(Image.open(io.BytesIO(drawn)).convert('L')).astype(float)).sum() / 255
+            exact = not .8 < darkness / m.sum() < 1.25  # thin lines lost
+        if exact:
+            svg_exact(m, stem + '.svg', f'{name}, piece {i} (every pixel reproduced, from Aminet ILBM)')
+        s, n = name.split('/')
+        out.append(dict(set=s, sheet=n, piece=f'{n}-{i:02d}', width=w, height=h, left_on_sheet=box[0] - edge, top_on_sheet=box[1] - edge, svg='exact pixels' if exact else 'traced'))
+    return out
 
 
 def bitmap(row):
@@ -89,10 +121,18 @@ def bitmap(row):
         save_exact(drawn, os.path.join(REPO, 'corrected-size', stem + '.png'))
         check = (round(big['mismatch'] * 100, 3), round(float(np.abs(drawn.astype(int) - old).mean()), 2))
         rgb = big['rgb']
-    cw, ch = Image.open(os.path.join(REPO, 'corrected-size', stem + '.png')).size
+    png = os.path.join(REPO, 'corrected-size', stem + '.png')
+    pieces = cut_pieces(f'{pkg}/{name}', png) if f'{pkg}/{name}' in SHEETS else []
+    im = Image.open(png)
+    fw, fh = im.size
+    box = crop.find(im, f'{pkg}/{name}') or (0, 0, fw, fh)
+    if box != (0, 0, fw, fh):
+        crop.apply(png, os.path.join(REPO, 'vector', stem + '.svg'), box)
+    cw, ch = box[2] - box[0], box[3] - box[1]
     raw = open(src, 'rb').read()
     i = raw.find(b'DPI ')
     return dict(set=pkg, name=name, stored_width=stored_w, stored_height=stored_h, original_width=rgb.shape[1], original_height=rgb.shape[0], corrected_width=cw, corrected_height=ch,
+                margins_cropped='yes' if (cw, ch) != (fw, fh) else '', uncropped_width=fw, uncropped_height=fh, crop_left=box[0], crop_top=box[1], pieces=pieces,
                 repeated_pixels=ENLARGED[big['factor']] if big else '', check=check,
                 proportions='unchanged' if row['aspect_mode'] == 'native' else METHODS[row['aspect_mode']],
                 proportions_note=row['aspect_decision'], repair='; '.join(REPAIRS[f] for f in fix[1]) if fix else '',
@@ -168,9 +208,9 @@ def changes(r):
     if r['repeated_pixels']:
         out.append(REPEAT_TEXT[r['repeated_pixels']])
     if r['proportions'] != 'unchanged':
-        # compare with the stored shape; a cropped picture has to be compared with its cropped size
+        # compare with the stored shape; a cropped picture has to be compared with its cropped size (only decopair is cropped before this)
         w, h = (r['stored_width'], r['stored_height']) if r['repeated_pixels'] else (r['original_width'], r['original_height'])
-        k = r['corrected_width'] * h / (r['corrected_height'] * w)
+        k = r['uncropped_width'] * h / (r['uncropped_height'] * w)
         text = f"Proportions corrected: now {abs(k - 1) * 100:.0f}% {'wider' if k > 1 else 'narrower'} for its height. {SHAPE_TEXT[r['proportions']]}"
         note = r['proportions_note']
         if r['proportions'] == 'from the file header':
@@ -180,16 +220,31 @@ def changes(r):
         else:
             note = ''
         out.append(text + (f': {plain(note)}.' if note else '.'))
+    if r['margins_cropped']:
+        gone = 1 - r['corrected_width'] * r['corrected_height'] / (r['uncropped_width'] * r['uncropped_height'])
+        out.append(f'Blank margins cropped, {gone * 100:.0f}% of the area.')
     return out
 
 
-def details(rows, eps):
+def details(rows, eps, pieces):
     """Data for the viewer. A script rather than JSON, so that it also loads from disk."""
     data = {}
     for r in rows:
         d = dict(about=f"Stored in the Amiga file at {r['stored_width']}×{r['stored_height']} pixels.", changes=changes(r),
                  versions=versions(r) + (['as-found'] if r['repair'] or r['repeated_pixels'] else []))
-        data[f"{r['set']}/{r['name']}"] = d
+        f = f"{r['set']}/{r['name']}"
+        if r['margins_cropped']:
+            d['crop'] = [r['crop_left'], r['crop_top'], r['uncropped_width'], r['uncropped_height']]
+        if SAME.get(f, f) in pieces:
+            n = len(pieces[SAME.get(f, f)])
+            d['link'] = [f'See its {n} separate pieces', 'pieces.xhtml#' + SAME.get(f, f).replace('/', '-')]
+        data[f] = d
+    for f, items in pieces.items():
+        for i, p in enumerate(items, 1):
+            key = f"{p['set']}/{p['piece']}"
+            assert key not in data
+            data[key] = dict(about=f'Piece {i} of {len(items)} cut from the sheet {f}.', changes=[], piece=f.replace('/', '-'),
+                             link=['See the whole sheet', f'view.xhtml?corrected-size/{f}.png'])
     for r in eps:
         soft = r['software'].replace('(TM)', '').replace('®', '')
         about = ('Converted from EPS vector art' if r['vector'] == 'yes' else 'A photograph stored in an EPS file') + (f', made with {soft}' if soft else '')
@@ -200,7 +255,7 @@ def details(rows, eps):
 
 def page(path, title, body, current, depth, body_class='', script=''):
     up = '../' * depth
-    links = [('index.html', 'Overview'), ('sheets/repairs.xhtml', 'Before and after')] + [(f'sheets/{s}.xhtml', s) for s in SETS]
+    links = [('index.html', 'Overview'), ('sheets/repairs.xhtml', 'Before and after'), ('sheets/pieces.xhtml', 'Pieces')] + [(f'sheets/{s}.xhtml', s) for s in SETS]
     nav = '\n'.join(f'<a href="{up}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == current else ""}>{t}</a>' for h, t in links)
     text = f'''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
@@ -252,11 +307,13 @@ def bitmap_figure(r):
         size += f" → {r['corrected_width']}×{r['corrected_height']}"
     desc = f" · {escape(r['description'])}" if r['description'] else ''
     shown = versions(r)
+    key = SAME.get(f, f)
+    more = f'<a href="pieces.xhtml#{key.replace("/", "-")}">Pieces</a>' if key in SHEETS else ''
     links = ''.join(f'<a href="view.xhtml?{v}/{f}.png">{VERSION_NAMES[v]}</a>' for v in shown)
     return (f'<li id="{r["name"]}"><figure>{img(shown[-1] + "/" + f + ".png", r["corrected_width"], r["corrected_height"], r["description"] or r["name"])}'
             f'<figcaption><strong>{r["name"]}</strong>{desc}<br/><span class="dim">{size}</span>'
             f'<span class="links">{links}'
-            f'<a href="../vector/{f}.svg">SVG</a></span></figcaption></figure></li>')
+            f'<a href="../vector/{f}.svg">SVG</a>{more}</span></figcaption></figure></li>')
 
 
 def eps_figure(r):
@@ -278,6 +335,26 @@ def pair_figure(r):
             f'<figcaption><strong>{f}</strong><br/><span class="dim">{escape("; ".join(what))}</span></figcaption></figure></li>')
 
 
+def pieces_page(pieces):
+    total = sum(len(v) for v in pieces.values())
+    body = [f'<h1>Pieces</h1>\n<p>{len(pieces)} of the bitmaps are sheets holding several unrelated pictures. Here are the {total} pictures on them, cut out one by one. '
+            'Each has its own PNG and SVG. File-name labels are left out, and the whole sheets are still in their sets.</p>',
+            '<ul class="jump">' + ''.join(f'<li><a href="#{f.replace("/", "-")}">{f}</a> ({len(v)})</li>' for f, v in pieces.items()) + '</ul>']
+    def tile(p):
+        t = img('pieces/' + p['set'] + '/' + p['piece'] + '.png', p['width'], p['height'], p['piece'])
+        # show the tiniest at double size
+        return t.replace('<img ', f'<img class="exact" style="width:{p["width"] * 2}px" ') if max(p['width'], p['height']) <= 58 else t
+
+    for f, items in pieces.items():
+        same = [k for k, v in SAME.items() if v == f]
+        also = f' {same[0]} is an identical copy.' if same else ''
+        body.append(f'<h2 id="{f.replace("/", "-")}">{f}</h2>\n<p><a href="view.xhtml?corrected-size/{f}.png">Whole sheet</a>, {len(items)} pieces.{also}</p>')
+        body.append(grid([f'<li><figure>{tile(p)}'
+                          f'<figcaption>{p["piece"]}<br/><span class="dim">{p["width"]}×{p["height"]}</span> <a href="../pieces/{p["set"]}/{p["piece"]}.svg">SVG</a></figcaption></figure></li>'
+                          for p in items], 'grid small'))
+    page('sheets/pieces.xhtml', 'Pieces', '\n'.join(body), 'sheets/pieces.xhtml', 1)
+
+
 def grid(items, cls='grid'):
     return f'<ul class="{cls}">\n' + '\n'.join(items) + '\n</ul>'
 
@@ -291,6 +368,7 @@ def main():
     with ProcessPoolExecutor(6) as ex:
         rows = list(ex.map(bitmap, src, chunksize=16))
     checks = {f"{r['set']}/{r['name']}": r.pop('check') for r in rows}
+    pieces = {f"{r['set']}/{r['name']}": p for r in rows if (p := r.pop('pieces'))}
     done = {k: v for k, v in checks.items() if v}
     print('repeated pixels undone:', len(done))
     print('  worst % of pixels changed by repeating them again:', sorted(((v[0], k) for k, v in done.items()), reverse=True)[:5])
@@ -299,7 +377,7 @@ def main():
     for r in rows:
         r['description'] = desc.get((r['set'], r['name']), '')
     eps = eps_rows()
-    for path, data in (('images.csv', rows), ('eps.csv', eps)):
+    for path, data in (('images.csv', rows), ('eps.csv', eps), ('pieces.csv', [p for v in pieces.values() for p in v])):
         with open(os.path.join(REPO, 'data', path), 'w', newline='', encoding='utf-8') as fh:
             w = csv.DictWriter(fh, fieldnames=list(data[0]))
             w.writeheader()
@@ -335,11 +413,13 @@ def main():
     page('sheets/repairs.xhtml', 'Before and after', body, 'sheets/repairs.xhtml', 1)
     body = (f'<h1>Aminet clip art, recovered</h1>\n<p>{len(rows) + len(eps)} pieces of 1980s and 1990s clip art from the Amiga file archive Aminet: '
             'page borders, holidays and a great deal of Christmas. Damaged files have been repaired, squashed ones put back in shape, and the bitmaps traced to SVG.</p>\n'
-            f'<p><a href="sheets/repairs.xhtml">See what was repaired</a>, or browse a set:</p>\n{grid(cards)}')
+            f'<p><a href="sheets/repairs.xhtml">See what was repaired</a>, look through <a href="sheets/pieces.xhtml">the pieces cut from crowded sheets</a>, or browse a set:</p>\n{grid(cards)}')
     page('index.html', 'Aminet clip art, recovered', body, 'index.html', 0)
-    details(rows, eps)
+    details(rows, eps, pieces)
+    pieces_page(pieces)
     page('sheets/view.xhtml', 'Picture', VIEWER, '', 1, ' class="viewer"', '<script src="details.js"></script>\n<script src="view.js"></script>\n')
     shutil.copyfile(os.path.join(REPO, 'tools', 'view.js'), os.path.join(REPO, 'sheets', 'view.js'))
+    print('cropped', sum(bool(r['margins_cropped']) for r in rows), 'sheets', len(pieces), 'pieces', sum(map(len, pieces.values())), 'corrected or cropped', sum(bool(changes(r)) for r in rows))
     print('bitmaps', len(rows), 'eps', len(eps), 'proportions corrected', len(shape), 'repaired', len(fixed), 'both', len([r for r in shape if r in fixed]))
 
 
@@ -356,7 +436,7 @@ VIEWER = '''<div class="toolbar">
 <span class="dim" id="info" role="status"></span>
 </div>
 <section id="details">
-<p id="about"></p>
+<p><span id="about"></span> <a id="related" hidden="hidden"></a></p>
 <h2 id="changes-title">What was corrected</h2>
 <ul id="changes"></ul>
 </section>

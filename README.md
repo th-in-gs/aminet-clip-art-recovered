@@ -17,15 +17,16 @@ The 744 bitmaps each come in three forms, with the same name in each folder:
 | Folder | Contents |
 |---|---|
 | [`original-size/`](original-size) | The bitmap at its original pixel size, with any damage repaired (PNG). This is the size stored in the Amiga file, except for 79 pictures that had been enlarged earlier by [repeating pixels](#repeated-pixels); there it is the size before that |
-| [`corrected-size/`](corrected-size) | The same picture with its proportions corrected (PNG). For 613 of the 744 nothing needed changing, so the two are the same |
+| [`corrected-size/`](corrected-size) | The same picture with damage repaired and its proportions corrected (PNG). For 314 of the 744 nothing needed changing, so the two are the same. Wide blank margins are [cropped](#cropping-and-pieces) from 296 of them |
 | [`vector/`](vector) | Traced at the corrected size (SVG) |
 
 The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in `vector/eps-borders` and `vector/eps-holiday`, with PNG versions in [`preview/`](preview). One of them, `eps-holiday/tree`, is a photograph and has only a PNG.
 
 Also here:
 
+- [`pieces/`](pieces): 346 separate pictures cut from 27 crowded sheets, each as PNG and SVG ([browse them](sheets/pieces.xhtml))
 - [`as-found/`](as-found): the untouched bitmaps of the 130 files that needed repair or had repeated pixels
-- [`data/images.csv`](data/images.csv) and [`data/eps.csv`](data/eps.csv): every picture, with sizes, what was changed and why
+- [`data/images.csv`](data/images.csv), [`data/eps.csv`](data/eps.csv) and [`data/pieces.csv`](data/pieces.csv): every picture, with sizes, what was changed and why
 - [`docs/readmes/`](docs/readmes): the original Aminet readmes
 - [`tools/`](tools): the code that made all this
 
@@ -137,6 +138,14 @@ For these pictures:
 The doubling can be checked exactly: repeating the true columns gives back the stored picture, apart from a few retouched pixels in some files. The doubled pictures all come from the sets saved in June 1995, but nothing records who doubled them, or where.
 
 Two more, `Borders1/boom0` and its copy `Borders2/explosion1`, are `boom1` widened 1.5 times by repeating every other column. Other pictures that look rough are simply small or coarsely scanned; no larger or cleaner version is hidden inside them.
+
+### Cropping and pieces
+
+Many pictures sit in a corner of a mostly empty page. Where trimming the blank margins saves at least 10% of the area, `corrected-size/` and `vector/` are cropped to the drawing plus a narrow border. Nothing is scaled, and `original-size/` keeps the full page. Ten files also lost a single stray dot that sat alone, far from the drawing.
+
+Some files are sheets of unrelated pictures. `Borders3/misc6` holds 86, `Borders3/misc2` has 34 inside a large scrolled frame, and `Borders2/fairy_tale` is one complete border inside another. `pieces/` has each picture on its own, numbered roughly in reading order. The splitting groups marks that are close together, corrected by hand in [`tools/pieces.py`](tools/pieces.py) where that joined or divided the wrong things. File-name labels such as "ART042.PCX" are left out of the pieces but remain on the sheets. Three sheets are in the archives twice, and are split only once.
+
+Outline tracing destroys shading made of single dots, so the SVGs of finely dotted or hairline pieces reproduce every pixel instead. `data/pieces.csv` says which is which.
 
 ### What was repaired
 
