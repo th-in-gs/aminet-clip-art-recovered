@@ -128,9 +128,9 @@ JUDGED_FACTOR = 0.85
 # near-horizontal ones. Calibrated on 14 clips of known shape (typical error 5 %, worst 12 %),
 # then confirmed by eye. Factor = true width / stored width.
 PEN_WIDTH = {
-    # Outside the 320x350 group: picked by eye from the files this method flagged.
-    ('Borders1', 'border24.iff'): 1.23, ('Borders4', 'special0.iff'): 0.86, ('Borders4', 'special1.iff'): 0.86,
-    ('Holiday2', 'lilly_flower.iff'): 0.85, ('Holiday2', 'seasons2.iff'): 0.78,
+    # Outside the 320x350 group: picked by eye from the files this method flagged. Not Holiday2/seasons2 (0.78), whose stars are
+    # even as stored, nor Holiday2/lilly_flower (0.85) and Borders1/border24 (1.23), which look right as stored.
+    ('Borders4', 'special0.iff'): 0.86, ('Borders4', 'special1.iff'): 0.86,
     ('Holiday1', 'christmas03.iff'): 1.11, ('Xmas2', 'merry_xmas0.iff'): 1.11,  # identical art
     ('Xmas1', 'cherub.iff'): 1.28, ('Xmas1', 'christmas2.iff'): 1.17, ('Xmas2', 'present.iff'): 1.14,
     ('Xmas1', 'candle3.iff'): 1.14, ('Xmas3', 'wreath6.iff'): 1.09, ('Xmas2', 'santa31.iff'): 1.08,

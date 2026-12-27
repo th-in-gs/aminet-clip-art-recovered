@@ -61,7 +61,7 @@ Borders1,border20,208,121,208,121,177,109,yes,208,121,21,12,traced,,,,unchanged,
 Borders1,border21,304,386,304,386,285,370,yes,304,386,0,7,"traced, dots kept",,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
 Borders1,border22,720,358,720,358,482,277,yes,720,358,17,51,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
 Borders1,border23,672,243,672,243,608,214,yes,672,243,23,0,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
-Borders1,border24,528,220,528,220,569,168,yes,649,220,25,23,traced,,,,from line thickness,"pen-line thickness estimate, checked by eye; width factor 1.23 (stored header 131:240)",,2,640x350,131:240,
+Borders1,border24,528,220,528,220,463,164,yes,528,220,20,25,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
 Borders1,border25,576,720,576,720,576,720,,576,720,0,0,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
 Borders1,border26,576,720,576,720,576,720,,576,720,0,0,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
 Borders1,border27,927,981,927,981,799,861,yes,927,981,77,9,traced,,,,unchanged,header 1:1 (native square pixels),,2,301x301,1:1,
@@ -475,7 +475,7 @@ Holiday2,labor_day0,1068,350,1068,350,947,232,yes,1068,350,67,53,traced,,,,uncha
 Holiday2,labor_day1,640,698,640,698,514,623,yes,640,698,15,31,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
 Holiday2,liberty0,576,720,576,720,390,707,yes,576,720,101,0,"traced, dots kept",,,,unchanged,header 131:240 ignored (unreliable; native square pixels),black and white swapped back,2,640x350,131:240,statue
 Holiday2,liberty1,576,720,576,720,256,713,yes,576,720,173,7,traced,Liberty,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,statue
-Holiday2,lilly_flower,640,871,640,871,640,1025,,640,1025,0,0,traced,,,,from line thickness,"pen-line thickness estimate, checked by eye; width factor 0.85 (stored header 131:240)",,2,640x350,131:240,
+Holiday2,lilly_flower,640,871,640,871,577,866,yes,640,871,0,3,"traced, dots kept",,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
 Holiday2,lincoln0,670,802,670,802,591,780,yes,670,802,59,15,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
 Holiday2,lincoln1,985,1111,985,1111,985,1111,,985,1111,0,0,"traced, dots kept",13,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
 Holiday2,love,1101,1317,1101,1317,1101,1317,,1101,1317,0,0,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,
@@ -510,7 +510,7 @@ Holiday2,scarecrow,2511,2931,1256,2931,2511,2931,,2511,2931,0,0,traced,,,every c
 Holiday2,scary_house,1110,810,1110,810,1110,810,,1110,810,0,0,"traced, dots kept",,,,unchanged,header 131:240 ignored (unreliable; native square pixels),black and white swapped back,2,640x350,131:240,
 Holiday2,seasons0,640,561,640,561,389,448,yes,640,561,77,30,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,greetings
 Holiday2,seasons1,1018,905,1018,905,735,838,yes,1018,905,78,33,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,greetings
-Holiday2,seasons2,3653,1095,1827,1095,3653,1404,,3653,1404,0,0,traced,,,every column doubled,from line thickness,"pen-line thickness estimate, checked by eye; width factor 0.78 (stored header 131:240)",,2,640x350,131:240,greetings
+Holiday2,seasons2,3653,1095,1827,1095,3653,1095,,3653,1095,0,0,traced,,,every column doubled,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,greetings
 Holiday2,snowman,160,197,160,197,160,197,,160,197,0,0,"traced, dots kept",,,,unchanged,header 1:1 (native square pixels),,2,300x300,1:1,
 Holiday2,spider,1038,975,1038,975,1038,975,,1038,975,0,0,traced,,,,unchanged,header 1:1 (native square pixels),,2,300x300,1:1,
 Holiday2,st_patricks0,769,847,769,847,734,781,yes,769,847,30,42,traced,,,,unchanged,header 131:240 ignored (unreliable; native square pixels),,2,640x350,131:240,

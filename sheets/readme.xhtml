@@ -30,9 +30,9 @@
 <ul>
 <li><strong>Traced to vector.</strong> All 744 bitmaps now have an SVG version. The dotted shading many of them use is kept as dots, not smeared into blobs. <a href="#conversion">More</a></li>
 <li><strong>Given transparent backgrounds.</strong> The Amiga files had none, so nearly everything sat on a white page. <a href="#transparent-pages">More</a></li>
-<li><strong>Cropped and cut out.</strong> Wide blank margins are gone from 298 pictures, and 27 crowded sheets have been cut into 346 separate pictures. <a href="#cropping-and-pieces">More</a></li>
+<li><strong>Cropped and cut out.</strong> Wide blank margins are gone from 299 pictures, and 27 crowded sheets have been cut into 346 separate pictures. <a href="#cropping-and-pieces">More</a></li>
 <li><strong>Smoothed.</strong> 79 pictures had been widened at some point by repeating columns of pixels, which left stepped edges. They have been redrawn from their true pixels. <a href="#repeated-pixels">More</a></li>
-<li><strong>Put back in shape.</strong> 53 pictures had been squashed or stretched. <a href="#proportions">More</a></li>
+<li><strong>Put back in shape.</strong> 50 pictures had been squashed or stretched. <a href="#proportions">More</a></li>
 <li><strong>Repaired.</strong> 52 files had some damage, mostly a stray line along one edge. <a href="#damaged-files">More</a></li>
 </ul>
 <div class="wide"><table>
@@ -48,7 +48,7 @@
 <thead><tr><th>Folder</th><th>Contents</th></tr></thead>
 <tbody>
 <tr><td><code>original-size/</code></td><td>The bitmap at its original pixel size, with its background and any damage repaired (PNG). This is the size stored in the Amiga file, except for 79 pictures that had been enlarged earlier by <a href="#repeated-pixels">repeating pixels</a>; there it is the size before that</td></tr>
-<tr><td><code>corrected-size/</code></td><td>The same picture in its true proportions, on a transparent background (PNG). For 239 of the 744 only the <a href="#transparent-pages">background</a> changed. Wide blank margins are <a href="#cropping-and-pieces">cropped</a> from 298 of them</td></tr>
+<tr><td><code>corrected-size/</code></td><td>The same picture in its true proportions, on a transparent background (PNG). For 239 of the 744 only the <a href="#transparent-pages">background</a> changed. Wide blank margins are <a href="#cropping-and-pieces">cropped</a> from 299 of them</td></tr>
 <tr><td><code>vector/</code></td><td>The corrected picture traced as vector art (SVG)</td></tr>
 </tbody>
 </table></div>
@@ -165,13 +165,13 @@ Just send me a little mail !</p>
 <p>Two more, <code>Borders1/boom0</code> and its copy <code>Borders2/explosion1</code>, are <code>boom1</code> widened 1.5 times by repeating every other column. Other pictures that look rough are simply small or coarsely scanned; no larger or cleaner version is hidden inside them.</p>
 <h3 id="proportions">Proportions</h3>
 <p>IFF files store a pixel shape, because Amiga pixels were often not square. In 696 of the 744 files that shape is just the "DPI" above turned into a ratio, so it usually describes a screen that has nothing to do with the picture. Applying it would have distorted hundreds of good pictures: circles such as <code>Borders2/clockface</code> are already round without it. The default here is therefore to ignore it.</p>
-<p>53 pictures really were distorted. Most belong to a group of 82 small Christmas clips marked 320×350. 65% of those have nearly the same box shape (width 0.78 to 0.92 of height), against 20% of the other Christmas art, whatever they show. The likely cause is that someone fitted each one to a standard box, making round things narrow and tall things wide. That would also explain why each needs a different correction.</p>
+<p>50 pictures really were distorted. Most belong to a group of 82 small Christmas clips marked 320×350. 65% of those have nearly the same box shape (width 0.78 to 0.92 of height), against 20% of the other Christmas art, whatever they show. The likely cause is that someone fitted each one to a standard box, making round things narrow and tall things wide. That would also explain why each needs a different correction.</p>
 <p>Nothing records the true proportions, so they were worked out from the pictures:</p>
 <div class="wide"><table>
 <thead><tr><th>Evidence</th><th>Files</th></tr></thead>
 <tbody>
 <tr><td>Rings, arches or a moon that should be round, or a better copy of the same drawing</td><td>13</td></tr>
-<tr><td>Thickness of pen lines: stretching a drawing sideways thickens its upright strokes but not its level ones</td><td>26</td></tr>
+<tr><td>Thickness of pen lines: stretching a drawing sideways thickens its upright strokes but not its level ones</td><td>23</td></tr>
 <tr><td>Roundness of berries and beads</td><td>2</td></tr>
 <tr><td>The file's own pixel shape, where the picture supports it</td><td>6</td></tr>
 <tr><td>By eye</td><td>6</td></tr>

@@ -16,9 +16,9 @@ This work was done with AI, with a lot of human feedback and direction. The AI, 
 
 - **Traced to vector.** All 744 bitmaps now have an SVG version. The dotted shading many of them use is kept as dots, not smeared into blobs. [More](#conversion)
 - **Given transparent backgrounds.** The Amiga files had none, so nearly everything sat on a white page. [More](#transparent-pages)
-- **Cropped and cut out.** Wide blank margins are gone from 298 pictures, and 27 crowded sheets have been cut into 346 separate pictures. [More](#cropping-and-pieces)
+- **Cropped and cut out.** Wide blank margins are gone from 299 pictures, and 27 crowded sheets have been cut into 346 separate pictures. [More](#cropping-and-pieces)
 - **Smoothed.** 79 pictures had been widened at some point by repeating columns of pixels, which left stepped edges. They have been redrawn from their true pixels. [More](#repeated-pixels)
-- **Put back in shape.** 53 pictures had been squashed or stretched. [More](#proportions)
+- **Put back in shape.** 50 pictures had been squashed or stretched. [More](#proportions)
 - **Repaired.** 52 files had some damage, mostly a stray line along one edge. [More](#damaged-files)
 
 | As stored on Aminet | Proportions corrected |
@@ -34,7 +34,7 @@ The 744 bitmaps each come in three forms, with the same name in each folder:
 | Folder | Contents |
 |---|---|
 | [`original-size/`](original-size) | The bitmap at its original pixel size, with its background and any damage repaired (PNG). This is the size stored in the Amiga file, except for 79 pictures that had been enlarged earlier by [repeating pixels](#repeated-pixels); there it is the size before that |
-| [`corrected-size/`](corrected-size) | The same picture in its true proportions, on a transparent background (PNG). For 239 of the 744 only the [background](#transparent-pages) changed. Wide blank margins are [cropped](#cropping-and-pieces) from 298 of them |
+| [`corrected-size/`](corrected-size) | The same picture in its true proportions, on a transparent background (PNG). For 239 of the 744 only the [background](#transparent-pages) changed. Wide blank margins are [cropped](#cropping-and-pieces) from 299 of them |
 | [`vector/`](vector) | The corrected picture traced as vector art (SVG) |
 
 The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in `vector/eps-borders` and `vector/eps-holiday`, with PNG versions in [`preview/`](preview). Both have [transparent backgrounds](#transparent-pages). One of them, `eps-holiday/tree`, is a photograph and has only a PNG, with its background.
@@ -195,14 +195,14 @@ Two more, `Borders1/boom0` and its copy `Borders2/explosion1`, are `boom1` widen
 
 IFF files store a pixel shape, because Amiga pixels were often not square. In 696 of the 744 files that shape is just the "DPI" above turned into a ratio, so it usually describes a screen that has nothing to do with the picture. Applying it would have distorted hundreds of good pictures: circles such as `Borders2/clockface` are already round without it. The default here is therefore to ignore it.
 
-53 pictures really were distorted. Most belong to a group of 82 small Christmas clips marked 320×350. 65% of those have nearly the same box shape (width 0.78 to 0.92 of height), against 20% of the other Christmas art, whatever they show. The likely cause is that someone fitted each one to a standard box, making round things narrow and tall things wide. That would also explain why each needs a different correction.
+50 pictures really were distorted. Most belong to a group of 82 small Christmas clips marked 320×350. 65% of those have nearly the same box shape (width 0.78 to 0.92 of height), against 20% of the other Christmas art, whatever they show. The likely cause is that someone fitted each one to a standard box, making round things narrow and tall things wide. That would also explain why each needs a different correction.
 
 Nothing records the true proportions, so they were worked out from the pictures:
 
 | Evidence | Files |
 |---|---|
 | Rings, arches or a moon that should be round, or a better copy of the same drawing | 13 |
-| Thickness of pen lines: stretching a drawing sideways thickens its upright strokes but not its level ones | 26 |
+| Thickness of pen lines: stretching a drawing sideways thickens its upright strokes but not its level ones | 23 |
 | Roundness of berries and beads | 2 |
 | The file's own pixel shape, where the picture supports it | 6 |
 | By eye | 6 |
