@@ -1,0 +1,88 @@
+Short:        Page borders
+Architecture: generic
+
+Picture               Category     Description            Size
+-------               --------     -----------            ----
+alphabet.iff          Borders1                            891x1318x 1
+angel.iff             Borders1                           1008x 671x 1
+antik.iff             Borders1                           1258x 962x 1
+antique.iff           Borders1                            576x 720x 1
+arrow0.iff            Borders1     right                 1569x 159x 1
+arrow1.iff            Borders1     down                   228x 532x 1
+arrow2.iff            Borders1     right bent             443x 435x 1
+arrow3.iff            Borders1     up                     210x 521x 1
+arrows.iff            Borders1     down                  1134x 881x 1
+badge.iff             Borders1                            160x 181x 1
+bag.iff               Borders1                            568x 571x 1
+balloon0.iff          Borders1                            304x 241x 1
+balloon1.iff          Borders1                            352x 423x 1
+balloon2.iff          Borders1                            304x 241x 1
+balloons.iff          Borders1                            272x 421x 1
+band.iff              Borders1                           1704x1209x 1
+banner.iff            Borders1                            592x 208x 1
+banner_big.iff        Borders1                           3701x2104x 1
+barbwire.iff          Borders1                            208x 101x 1
+beakers.iff           Borders1                            704x 931x 1
+bear_sign.iff         Borders1                           1519x2988x 1
+bear_with_us.iff      Borders1     bear w/ us            1519x2988x 1
+beauty.iff            Borders1                            768x1091x 1
+beer.iff              Borders1     mug_pretzel_keg       1113x 381x 4
+bell_phone.iff        Borders1                           1064x 691x 1
+bird0.iff             Borders1                           1409x 797x 1
+bird1.iff             Borders1                           2957x1885x 1
+bird2.iff             Borders1                           2112x 722x 1
+bird3.iff             Borders1                            752x 782x 1
+blackboard.iff        Borders1                            608x 385x 1
+blade.iff             Borders1                            608x 601x 1
+blob.iff              Borders1                            432x 364x 1
+bomb0.iff             Borders1                            608x 407x 1
+bomb1.iff             Borders1                            480x 426x 1
+bomb2.iff             Borders1                            288x 421x 1
+books.iff             Borders1                           1088x 751x 1
+boom0.iff             Borders1                            744x 451x 4
+boom1.iff             Borders1                            496x 451x 4
+border00.iff          Borders1                            496x 141x 1
+border01.iff          Borders1                             80x  81x 1
+border02.iff          Borders1                            320x 641x 1
+border03.iff          Borders1                            320x 561x 1
+border04.iff          Borders1                            336x 501x 1
+border05.iff          Borders1                            240x 241x 1
+border06.iff          Borders1                            256x 181x 1
+border07.iff          Borders1                            128x 361x 1
+border08.iff          Borders1                            368x 561x 1
+border09.iff          Borders1                            592x 208x 1
+border10.iff          Borders1                            224x 258x 1
+border11.iff          Borders1                            256x 341x 1
+border12.iff          Borders1                            208x 301x 1
+border13.iff          Borders1                            256x 181x 1
+border14.iff          Borders1                            224x 141x 1
+border15.iff          Borders1                            224x 141x 1
+border16.iff          Borders1                            176x 161x 1
+border17.iff          Borders1                            288x 141x 1
+border18.iff          Borders1                            208x 141x 1
+border19.iff          Borders1                            224x 181x 1
+border20.iff          Borders1                            208x 121x 1
+border21.iff          Borders1                            304x 386x 1
+border22.iff          Borders1                            720x 358x 1
+border23.iff          Borders1                            672x 243x 1
+border24.iff          Borders1                            528x 220x 1
+border25.iff          Borders1                            576x 720x 1
+border26.iff          Borders1                            576x 720x 1
+border27.iff          Borders1                            927x 981x 1
+border28.iff          Borders1                            208x 153x 1
+border29.iff          Borders1                            242x 165x 1
+border30.iff          Borders1                           2176x1508x 1
+border31.iff          Borders1                            496x 141x 1
+border32.iff          Borders1                            320x 641x 1
+border33.iff          Borders1                            320x 561x 1
+border34.iff          Borders1                            336x 501x 1
+border35.iff          Borders1                            426x  48x 1
+border36.iff          Borders1                            240x 241x 1
+border37.iff          Borders1                            256x 181x 1
+border38.iff          Borders1                            368x 561x 1
+border39.iff          Borders1                            208x 301x 1
+border40.iff          Borders1                            256x 181x 1
+border41.iff          Borders1                            288x 241x 1
+border42.iff          Borders1                            224x 141x 1
+border43.iff          Borders1                            224x 141x 1
+border44.iff          Borders1                            176x 161x 1

@@ -1,0 +1,84 @@
+Short:        Page borders
+Architecture: generic
+
+Picture               Category     Description            Size
+-------               --------     -----------            ----
+pipesmoke.iff         Borders4                            744x1131x 1
+plane0.iff            Borders4                           1173x 277x 4
+plane1.iff            Borders4                            599x 171x 1
+poster.iff            Borders4                           1760x2483x 1
+prescription0.iff     Borders4                            368x 571x 1
+prescription1.iff     Borders4                            336x 319x 1
+prescription2.iff     Borders4                            640x 842x 1
+printer.iff           Borders4                           1064x 791x 1
+professor.iff         Borders4                            864x1151x 1
+projector.iff         Borders4                            560x 373x 1
+rhombus.iff           Borders4                            304x 141x 1
+ring.iff              Borders4                            144x 141x 1
+rope0.iff             Borders4                            288x 241x 1
+rope1.iff             Borders4                           1419x1497x 1
+ropetop.iff           Borders4                           2864x 666x 1
+rose0.iff             Borders4                            384x 352x 1
+rose1.iff             Borders4                            609x 403x 4
+rosecorner.iff        Borders4                           2583x2107x 1
+sailship.iff          Borders4                            704x 951x 1
+sandwichman0.iff      Borders4     poster                 576x 720x 1
+sandwichman1.iff      Borders4     oldbum                 544x 851x 1
+sandwichman2.iff      Borders4     trampn board           704x1711x 1
+santa0.iff            Borders4                           1668x1384x 1
+santa1.iff            Borders4                           1080x1140x 1
+santa2.iff            Borders4                           1344x1296x 1
+santa3.iff            Borders4                            880x1108x 1
+santa4.iff            Borders4                           1116x1292x 1
+sausage.iff           Borders4                            888x 591x 1
+scene.iff             Borders4                           1595x 697x 1
+scissors.iff          Borders4                            576x 421x 1
+screen.iff            Borders4                            433x 469x 4
+senora.iff            Borders4                           1104x 751x 1
+ship.iff              Borders4                            607x 487x 4
+sign.iff              Borders4                            320x 221x 1
+skyline.iff           Borders4                            288x 301x 1
+snidely.iff           Borders4                            768x1171x 1
+soldier.iff           Borders4                           1104x 671x 1
+soup_can.iff          Borders4                            917x1338x 1
+spar.iff              Borders4                            304x 141x 1
+special0.iff          Borders4                            384x 481x 1
+special1.iff          Borders4     arrow                  384x 481x 1
+sphynx.iff            Borders4                            568x1091x 1
+stage.iff             Borders4                            576x 425x 1
+star0.iff             Borders4                            816x 840x 1
+star1.iff             Borders4                            527x 522x 1
+stars.iff             Borders4                            720x 710x 1
+starsnstripes.iff     Borders4                            824x 711x 1
+store.iff             Borders4                           1064x 711x 1
+stripe0.iff           Borders4                            636x 283x 4
+stripe1.iff           Borders4                            385x 283x 4
+tailor.iff            Borders4                            968x 671x 1
+teacher.iff           Borders4                           1008x 813x 1
+teddy0.iff            Borders4                            640x 980x 1
+teddy1.iff            Borders4                            592x 636x 1
+teddy2.iff            Borders4                            592x 702x 1
+teddy3.iff            Borders4                            688x 874x 1
+teddy4.iff            Borders4                            688x 624x 1
+teddy5.iff            Borders4                            688x 678x 1
+teddy6.iff            Borders4                            480x 748x 1
+teddy7.iff            Borders4                            896x 756x 1
+toys.iff              Borders4                           1088x1295x 1
+toystore.iff          Borders4                           1048x 711x 1
+tulip.iff             Borders4                            304x 386x 1
+turtle.iff            Borders4                            768x1031x 1
+typewriter0.iff       Borders4                            336x 421x 1
+typewriter1.iff       Borders4                            336x 421x 1
+umbrella.iff          Borders4                            744x1051x 1
+us_flag.iff           Borders4                            768x 631x 1
+u_turn.iff            Borders4                            398x 509x 1
+valentin.iff          Borders4     heart                 1538x1282x 1
+victoria.iff          Borders4     lady                   463x 697x 4
+virginian.iff         Borders4                            504x 931x 1
+wall.iff              Borders4                            968x 671x 1
+wheel.iff             Borders4                           2460x1597x 1
+wood.iff              Borders4                            320x 221x 1
+woodcamp.iff          Borders4                           2948x1713x 1
+wooried.iff           Borders4                            768x 991x 1
+xmas.iff              Borders4                            272x 343x 1
+xmas_tree.iff         Borders4                            272x 333x 1

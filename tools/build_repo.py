@@ -1,0 +1,251 @@
+"""Assemble the published files from build/: three forms of every image, data tables, contact sheets.
+
+  original-size/   repaired bitmap at the exact pixel size stored in the Amiga file
+  corrected-size/  the same picture with its proportions corrected
+  vector/          SVG at the corrected size
+  as-found/        the untouched bitmap, only for files that needed repair
+  preview/         PNG previews of the EPS artwork (which was vector to begin with)
+"""
+import csv
+import glob
+import json
+import os
+import re
+import shutil
+import struct
+from concurrent.futures import ProcessPoolExecutor
+from html import escape
+
+import numpy as np
+from PIL import Image
+
+from ilbm import decode_ilbm
+from normalize_odd import repair
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WORK = os.environ.get('CLIPART_WORK') or os.path.join(REPO, 'build')
+OUT = ['original-size', 'corrected-size', 'vector', 'as-found', 'preview', 'sheets']
+SETS = {
+    'Borders1': 'Page borders, part 1', 'Borders2': 'Page borders, part 2', 'Borders3': 'Page borders, part 3',
+    'Borders4': 'Page borders, part 4', 'Holiday1': 'Holidays, part 1', 'Holiday2': 'Holidays, part 2',
+    'Xmas1': 'Christmas, part 1', 'Xmas2': 'Christmas, part 2', 'Xmas3': 'Christmas, part 3',
+    'ChristmasClip1': 'Christmas in 256 colours, part 1', 'ChristmasClip2': 'Christmas in 256 colours, part 2',
+    'eps-borders': 'Borders (EPS vector art)', 'eps-holiday': 'Holidays (EPS vector art)',
+}
+# Left out of the repository: the picture itself carries a rights notice, advertising or private event details.
+OMIT = {
+    'autmnshd': 'advertisement for a commercial clip-art collection', 'hrvstcrv': 'advertisement for a commercial clip-art collection',
+    'dwminorh': 'advertisement for a commercial clip-art collection', 'dwtnksgv': 'marked "THIS IS NOT Public Domain!"',
+    'santsdnr': 'photograph with a printed copyright notice', 'twohands': 'signed copyright notice',
+    'brdfprds': 'signed copyright notice', 'masks': "a real event's flyer, with a telephone number",
+}
+REPAIRS = {'strip': 'edge line removed', 'inverted': 'black and white swapped back', 'palette': 'wrong colours fixed', 'rle': 'scrambled data repaired'}
+METHODS = {'measured': 'measured', 'header': 'from the file header', 'judged': 'by eye', 'pen-width': 'from line thickness', 'small-circles': 'from small round details'}
+
+
+def save_exact(rgb, path):
+    """Lossless PNG with the fewest colours that hold the picture."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    keys = (rgb[..., 0].astype(np.uint32) << 16) | (rgb[..., 1].astype(np.uint32) << 8) | rgb[..., 2]
+    cols, idx = np.unique(keys, return_inverse=True)
+    if set(cols.tolist()) <= {0, 0xFFFFFF}:
+        im = Image.fromarray(((keys != 0) * 255).astype(np.uint8)).convert('1', dither=Image.Dither.NONE)
+    else:
+        im = Image.fromarray(idx.reshape(keys.shape).astype(np.uint8), 'P')
+        im.putpalette([int(c) >> s & 255 for c in cols for s in (16, 8, 0)])
+    im.save(path, optimize=True)
+
+
+def bitmap(row):
+    pkg, rel = row['package'], row['source']
+    name = os.path.splitext(os.path.basename(rel))[0]
+    stem = os.path.join(pkg, name)
+    src = os.path.join(WORK, 'extracted', pkg, rel)
+    rgb, info = decode_ilbm(src)
+    fix = repair(src)
+    where = ('png', 'svg', os.path.splitext(os.path.join(pkg, rel))[0])
+    if fix:
+        save_exact(rgb, os.path.join(REPO, 'as-found', stem + '.png'))
+        rgb = np.repeat(np.where(fix[2], 0, 255).astype(np.uint8)[..., None], 3, 2)
+        where = ('normalized', 'normalized', stem)
+    save_exact(rgb, os.path.join(REPO, 'original-size', stem + '.png'))
+    for kind, ext, folder in ((where[0], '.png', 'corrected-size'), (where[1], '.svg', 'vector')):
+        dst = os.path.join(REPO, folder, stem + ext)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(os.path.join(WORK, kind, where[2] + ext), dst)
+    cw, ch = Image.open(os.path.join(REPO, 'corrected-size', stem + '.png')).size
+    raw = open(src, 'rb').read()
+    i = raw.find(b'DPI ')
+    return dict(set=pkg, name=name, original_width=rgb.shape[1], original_height=rgb.shape[0], corrected_width=cw, corrected_height=ch,
+                proportions='unchanged' if row['aspect_mode'] == 'native' else METHODS[row['aspect_mode']],
+                proportions_note=row['aspect_decision'], repair='; '.join(REPAIRS[f] for f in fix[1]) if fix else '',
+                colours=row['colors'], stored_dpi='%dx%d' % struct.unpack('>HH', raw[i + 8:i + 12]), stored_pixel_aspect=row['pixel_aspect'])
+
+
+def descriptions():
+    out = {}
+    for path in glob.glob(os.path.join(REPO, 'docs', 'readmes', 'clip_*.readme')):
+        for line in open(path, encoding='latin-1'):
+            m = re.match(r'(\S+)\.iff\s+(\w+)\s+(.*?)\s*\d+x\s*\d+x\s*\d+\s*$', line)
+            if m:
+                out[m[2], m[1]] = m[3]
+    return out
+
+
+def eps_rows():
+    rows = []
+    for r in csv.DictReader(open(os.path.join(WORK, 'manifests', 'eps_conversion.csv'), encoding='utf-8')):
+        name = os.path.splitext(os.path.basename(r['source']))[0]
+        if name in OMIT:
+            continue
+        head = open(os.path.join(WORK, r['source']), 'rb').read(8000).decode('mac_roman').replace('\r', '\n')
+        field = lambda k: (re.search(r'%%' + k + r':[ \t]*(.*)', head) or ['', ''])[1].strip()  # noqa: E731
+        date = re.search(r'(\d+)/(\d+)/(\d\d)', field('CreationDate'))
+        s = 'eps-' + r['set']
+        for key, folder, ext in (('target_png', 'preview', '.png'), ('target_svg', 'vector', '.svg')):
+            if ext == '.svg' and r['status'] != 'ok':
+                continue
+            dst = os.path.join(REPO, folder, s, name + ext)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(os.path.join(WORK, r[key]), dst)
+        w, h = Image.open(os.path.join(REPO, 'preview', s, name + '.png')).size
+        rows.append(dict(set=s, name=name, vector='yes' if r['status'] == 'ok' else 'no (photograph)', software=field('Creator'),
+                         created='19%s-%02d-%02d' % (date[3], int(date[1]), int(date[2])) if date else '', preview_width=w, preview_height=h))
+    return rows
+
+
+def page(path, title, body, current, depth):
+    up = '../' * depth
+    links = [('index.html', 'Overview'), ('sheets/repairs.xhtml', 'Before and after')] + [(f'sheets/{s}.xhtml', s) for s in SETS]
+    nav = '\n'.join(f'<a href="{up}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == current else ""}>{t}</a>' for h, t in links)
+    text = f'''<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{escape(title)}</title>
+<link rel="stylesheet" href="{up}sheets/style.css"/>
+</head>
+<body>
+<header>
+<nav aria-label="Contact sheets">
+{nav}
+</nav>
+</header>
+<main>
+{body}
+</main>
+<footer>
+<p>Artwork from <a href="https://aminet.net/">Aminet</a>, by its original and mostly unknown artists. See the <a href="{up}README.md">README</a> for history, methods and rights.</p>
+</footer>
+</body>
+</html>
+'''
+    if path.endswith('.html'):  # served as text/html, where an XML declaration is not allowed
+        text = text.split('\n', 1)[1]
+    with open(os.path.join(REPO, path), 'w', encoding='utf-8') as fh:
+        fh.write(text)
+
+
+def img(src, w, h, alt):
+    return f'<span class="tile"><img src="../{src}" width="{w}" height="{h}" loading="lazy" alt="{escape(alt)}"/></span>'
+
+
+def bitmap_figure(r):
+    f = f"{r['set']}/{r['name']}"
+    size = f"{r['original_width']}×{r['original_height']}"
+    notes = []
+    if r['proportions'] != 'unchanged':
+        size += f" → {r['corrected_width']}×{r['corrected_height']}"
+        notes.append(f"Proportions corrected ({r['proportions']})")
+    if r['repair']:
+        notes.append(r['repair'].capitalize())
+    desc = f" · {escape(r['description'])}" if r['description'] else ''
+    note = f'<br/>{escape("; ".join(notes))}' if notes else ''
+    return (f'<li id="{r["name"]}"><figure>{img("corrected-size/" + f + ".png", r["corrected_width"], r["corrected_height"], r["description"] or r["name"])}'
+            f'<figcaption><strong>{r["name"]}</strong>{desc}<br/><span class="dim">{size}{note}</span>'
+            f'<span class="links"><a href="../original-size/{f}.png">Original size</a><a href="../corrected-size/{f}.png">Corrected</a>'
+            f'<a href="../vector/{f}.svg">SVG</a></span></figcaption></figure></li>')
+
+
+def eps_figure(r):
+    f = f"{r['set']}/{r['name']}"
+    svg = f'<a href="../vector/{f}.svg">SVG</a>' if r['vector'] == 'yes' else 'Photograph, no vector version '
+    soft = r['software'].replace('(TM)', '').replace('®', '')
+    return (f'<li id="{r["name"]}"><figure>{img("preview/" + f + ".png", r["preview_width"], r["preview_height"], r["name"])}'
+            f'<figcaption><strong>{r["name"]}</strong><br/><span class="dim">{escape(soft)}, {r["created"]}</span>'
+            f'<span class="links">{svg}<a href="../preview/{f}.png">PNG</a></span></figcaption></figure></li>')
+
+
+def pair_figure(r):
+    f = f"{r['set']}/{r['name']}"
+    before = f'as-found/{f}.png' if r['repair'] else f'original-size/{f}.png'
+    bw, bh = Image.open(os.path.join(REPO, before)).size
+    what = [x for x in (r['repair'].capitalize(), f"Proportions corrected ({r['proportions']})" if r['proportions'] != 'unchanged' else '') if x]
+    return (f'<li><figure><span class="duo">{img(before, bw, bh, r["name"] + " before")}'
+            f'{img("corrected-size/" + f + ".png", r["corrected_width"], r["corrected_height"], r["name"] + " after")}</span>'
+            f'<figcaption><strong>{f}</strong><br/><span class="dim">{escape("; ".join(what))}</span></figcaption></figure></li>')
+
+
+def grid(items, cls='grid'):
+    return f'<ul class="{cls}">\n' + '\n'.join(items) + '\n</ul>'
+
+
+def main():
+    for d in OUT:  # all generated by this script
+        shutil.rmtree(os.path.join(REPO, d), ignore_errors=True)
+    os.makedirs(os.path.join(REPO, 'sheets'))
+    shutil.copyfile(os.path.join(REPO, 'tools', 'style.css'), os.path.join(REPO, 'sheets', 'style.css'))
+    src = json.load(open(os.path.join(WORK, 'manifests', 'iff_conversion.json')))
+    with ProcessPoolExecutor(6) as ex:
+        rows = list(ex.map(bitmap, src, chunksize=16))
+    desc = descriptions()
+    for r in rows:
+        r['description'] = desc.get((r['set'], r['name']), '')
+    eps = eps_rows()
+    for path, data in (('images.csv', rows), ('eps.csv', eps)):
+        with open(os.path.join(REPO, 'data', path), 'w', newline='', encoding='utf-8') as fh:
+            w = csv.DictWriter(fh, fieldnames=list(data[0]))
+            w.writeheader()
+            w.writerows(data)
+
+    cards = []
+    for s, label in SETS.items():
+        mine = [r for r in rows + eps if r['set'] == s]
+        fig = eps_figure if s.startswith('eps-') else bitmap_figure
+        aminet = ('pix/eps/' + s[4:]) if s.startswith('eps-') else 'pix/clip/' + s
+        readme = ('eps_' + s[4:]) if s.startswith('eps-') else 'clip_' + s
+        body = (f'<h1>{label}</h1>\n<p>{len(mine)} images from <a href="https://aminet.net/package/{aminet}">{aminet}</a> on Aminet. '
+                f'<a href="../docs/readmes/{readme}.readme">Original readme</a>.</p>\n' + grid([fig(r) for r in mine]))
+        page(f'sheets/{s}.xhtml', f'{s}: {label}', body, f'sheets/{s}.xhtml', 1)
+        pick = COVER[s]
+        r = next(r for r in mine if r['name'] == pick)
+        folder = 'preview' if s.startswith('eps-') else 'corrected-size'
+        w, h = Image.open(os.path.join(REPO, folder, s, pick + '.png')).size
+        cards.append(f'<li><figure><a href="sheets/{s}.xhtml"><span class="tile"><img src="{folder}/{s}/{pick}.png" width="{w}" height="{h}" alt=""/></span></a>'
+                     f'<figcaption><a href="sheets/{s}.xhtml"><strong>{s}</strong></a><br/>{label}<br/><span class="dim">{len(mine)} images</span></figcaption></figure></li>')
+
+    shape = [r for r in rows if r['proportions'] != 'unchanged']
+    fixed = [r for r in rows if r['repair']]
+    drama = [r for r in fixed if r['repair'] != REPAIRS['strip']]
+    lines = [r for r in fixed if r['repair'] == REPAIRS['strip']]
+    only = [r for r in shape if r not in drama]
+    body = ('<h1>Before and after</h1>\n<p>Every picture that was changed. Left: as stored in the Amiga file. Right: the version published here.</p>\n'
+            f'<h2>Damaged pictures ({len(drama)})</h2>\n{grid([pair_figure(r) for r in drama], "grid pairs")}\n'
+            f'<h2>Corrected proportions ({len(only)})</h2>\n{grid([pair_figure(r) for r in only], "grid pairs")}\n'
+            f'<h2>Stray edge lines ({len(lines)})</h2>\n{grid([pair_figure(r) for r in lines], "grid pairs")}')
+    page('sheets/repairs.xhtml', 'Before and after', body, 'sheets/repairs.xhtml', 1)
+    body = (f'<h1>Aminet clip art, recovered</h1>\n<p>{len(rows) + len(eps)} pieces of 1980s and 1990s clip art from the Amiga file archive Aminet: '
+            'page borders, holidays and a great deal of Christmas. Damaged files have been repaired, squashed ones put back in shape, and the bitmaps traced to SVG.</p>\n'
+            f'<p><a href="sheets/repairs.xhtml">See what was repaired</a>, or browse a set:</p>\n{grid(cards)}')
+    page('index.html', 'Aminet clip art, recovered', body, 'index.html', 0)
+    print('bitmaps', len(rows), 'eps', len(eps), 'proportions corrected', len(shape), 'repaired', len(fixed), 'both', len([r for r in shape if r in fixed]))
+
+
+COVER = {'Borders1': 'border21', 'Borders2': 'circle_flowers', 'Borders3': 'owlhoot', 'Borders4': 'teddy4', 'Holiday1': 'halloween08',
+         'Holiday2': 'seasons2', 'Xmas1': 'bird', 'Xmas2': 'santa06', 'Xmas3': 'snowman6', 'ChristmasClip1': 'Rein', 'ChristmasClip2': 'Penguin',
+         'eps-borders': 'chefbnnr', 'eps-holiday': 'chrstmsr'}
+
+if __name__ == '__main__':
+    main()

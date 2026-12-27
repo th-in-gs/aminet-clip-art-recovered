@@ -1,0 +1,93 @@
+Short:        Holidays
+Architecture: generic
+
+Picture               Category     Description            Size
+-------               --------     -----------            ----
+angel.iff             Holiday1                            416x 405x 1
+angeltum.iff          Holiday1                           1427x 645x 1
+bell.iff              Holiday1                            400x 420x 1
+be_mine.iff           Holiday1                            736x 779x 1
+birthday0.iff         Holiday1                            576x 720x 1
+birthday1.iff         Holiday1     cake                   656x 554x 1
+birthday2.iff         Holiday1                            656x 782x 1
+birthday3.iff         Holiday1                            272x 132x 1
+candle.iff            Holiday1                            208x 292x 1
+cardgame.iff          Holiday1                            640x 350x 1
+chanuk0.iff           Holiday1                            640x 607x 1
+chanuk1.iff           Holiday1                            640x 630x 1
+chanuk2.iff           Holiday1                             94x 107x 1
+children.iff          Holiday1                            576x 720x 1
+christmas00.iff       Holiday1                           1142x1168x 1
+christmas01.iff       Holiday1                            640x 561x 1
+christmas02.iff       Holiday1                            640x 607x 1
+christmas03.iff       Holiday1                           1200x 767x 1
+christmas04.iff       Holiday1                            811x 595x 1
+christmas05.iff       Holiday1     bells                  608x 592x 1
+christmas06.iff       Holiday1     border                 272x 343x 1
+christmas07.iff       Holiday1     border                 272x 333x 1
+christmas08.iff       Holiday1     carolers               752x 663x 1
+christmas09.iff       Holiday1     santa                  672x 512x 1
+christmas10.iff       Holiday1     gifts                  720x 571x 1
+christmas11.iff       Holiday1     gifts                  800x 361x 1
+christmas12.iff       Holiday1     joy santa              570x 198x 1
+christmas13.iff       Holiday1     letter                 768x 616x 1
+christmas14.iff       Holiday1     lights                 464x 883x 1
+christmas15.iff       Holiday1     manger                 160x 191x 1
+christmas16.iff       Holiday1     singers               1056x 714x 1
+christmas17.iff       Holiday1     tree                   704x 822x 1
+church0.iff           Holiday1                            125x 341x 1
+church1.iff           Holiday1                            230x 313x 1
+congrats.iff          Holiday1                            696x 199x 1
+cross0.iff            Holiday1     death                  196x 320x 1
+cross1.iff            Holiday1     death                  273x 367x 1
+crush_ice.iff         Holiday1                            463x 451x 1
+death.iff             Holiday1     crosses                512x 635x 1
+devil.iff             Holiday1                            805x1065x 1
+easter00.iff          Holiday1                            640x 664x 1
+easter01.iff          Holiday1                            952x 939x 1
+easter02.iff          Holiday1                            943x 481x 1
+easter03.iff          Holiday1     hosanna                935x 893x 1
+easter04.iff          Holiday1     bunny                  902x1088x 1
+easter05.iff          Holiday1     bunny                  902x1088x 1
+easter06.iff          Holiday1     bunny                  728x 833x 1
+easter07.iff          Holiday1     chicks                 608x 332x 1
+easter08.iff          Holiday1     egg_basket             640x 480x 8
+easter09.iff          Holiday1     greetings              472x 586x 1
+easter10.iff          Holiday1                            512x 514x 1
+easter11.iff          Holiday1                           1520x1417x 1
+easter12.iff          Holiday1                            576x 720x 1
+egg.iff               Holiday1     border                 304x 386x 1
+elf0.iff              Holiday1                            560x 904x 1
+elf1.iff              Holiday1                            704x1049x 1
+fathers_day.iff       Holiday1                            885x 607x 1
+fruits0.iff           Holiday1                            192x 105x 1
+fruits1.iff           Holiday1                            404x 343x 1
+funeral.iff           Holiday1                           1239x1512x 1
+goblet.iff            Holiday1                            394x 796x 1
+graduates.iff         Holiday1                            855x1016x 1
+hallelujah.iff        Holiday1                            445x 307x 1
+halloween00.iff       Holiday1                            968x1008x 1
+halloween01.iff       Holiday1                            128x 160x 1
+halloween02.iff       Holiday1     pumpkin                128x 122x 1
+halloween03.iff       Holiday1     witches                576x 720x 1
+halloween04.iff       Holiday1                            576x 720x 1
+halloween05.iff       Holiday1     ghost                  235x 158x 1
+halloween06.iff       Holiday1                           1245x1458x 1
+halloween07.iff       Holiday1     ghost                  612x 873x 1
+halloween08.iff       Holiday1                           1269x1404x 1
+halloween09.iff       Holiday1                           1254x1374x 1
+halloween10.iff       Holiday1                            640x 623x 1
+halloween11.iff       Holiday1                            576x 720x 1
+halloween12.iff       Holiday1     pumpkin                232x 215x 1
+halloween13.iff       Holiday1     pumpkin                336x 350x 1
+halloween14.iff       Holiday1     trick or treat         269x 146x 1
+halloween15.iff       Holiday1     witch                  640x 480x 4
+halloween16.iff       Holiday1     witch                  272x 282x 1
+halloween17.iff       Holiday1     witch                  935x 813x 1
+halloween18.iff       Holiday1     witch                  320x 325x 1
+halloween19.iff       Holiday1     wizard                 176x 281x 1
+halloween20.iff       Holiday1     jack-o-lite            576x 720x 1
+happy_newyear0.iff    Holiday1                           1010x 538x 1
+happy_newyear1.iff    Holiday1                           1034x 825x 1
+heart0.iff            Holiday1                            202x 199x 1
+heart1.iff            Holiday1                            195x 150x 1

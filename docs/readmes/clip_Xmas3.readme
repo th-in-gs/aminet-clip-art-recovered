@@ -1,0 +1,70 @@
+Short:        Christmas
+Architecture: generic
+
+Picture               Category     Description            Size
+-------               --------     -----------            ----
+santa_pipe1.iff       Xmas3                               352x 461x 1
+santa_pipe2.iff       Xmas3                               292x 344x 1
+santa_read0.iff       Xmas3                               768x1031x 1
+santa_read1.iff       Xmas3                               292x 379x 1
+santa_skate.iff       Xmas3                               294x 343x 1
+santa_sleigh0.iff     Xmas3                               680x 393x 1
+santa_sleigh1.iff     Xmas3                              1376x1112x 1
+santa_sleigh2.iff     Xmas3                              1064x 691x 1
+santa_sleigh3.iff     Xmas3                              1168x 591x 1
+santa_sock.iff        Xmas3                               824x 891x 1
+santa_socks.iff       Xmas3                               848x 651x 1
+santa_sox.iff         Xmas3                               512x 452x 1
+santa_wink.iff        Xmas3                               744x 911x 1
+santa_write.iff       Xmas3                               768x 891x 1
+scene.iff             Xmas3                               944x 384x 1
+scrooge.iff           Xmas3                               512x 696x 1
+singing.iff           Xmas3                               290x 343x 1
+sleigh.iff            Xmas3                               736x 460x 1
+sleigh_d.iff          Xmas3                               832x 744x 1
+snowman0.iff          Xmas3                               440x 514x 1
+snowman1.iff          Xmas3                               293x 336x 1
+snowman2.iff          Xmas3                               285x 344x 1
+snowman3.iff          Xmas3                               294x 344x 1
+snowman4.iff          Xmas3                               291x 339x 1
+snowman5.iff          Xmas3                               293x 341x 1
+snowman6.iff          Xmas3                               280x 328x 1
+sock0.iff             Xmas3                               294x 345x 1
+sock1.iff             Xmas3                               257x 317x 1
+sox.iff               Xmas3                               259x 346x 1
+squirrel.iff          Xmas3                               293x 338x 1
+stocking.iff          Xmas3                               480x 969x 1
+tree0.iff             Xmas3                               640x 561x 1
+tree1.iff             Xmas3                               202x 203x 1
+tree2.iff             Xmas3        lady                   448x 408x 1
+tree3.iff             Xmas3                               720x 365x 1
+tree4.iff             Xmas3                               768x1165x 1
+tree5.iff             Xmas3                               294x 381x 1
+tree6.iff             Xmas3                               277x 333x 1
+tree7.iff             Xmas3                               277x 331x 1
+tree8.iff             Xmas3                              1104x1206x 1
+treeboy.iff           Xmas3                               832x 310x 1
+tree_present.iff      Xmas3                               512x 524x 1
+window.iff            Xmas3                               720x 532x 1
+wishlist.iff          Xmas3                               416x 298x 1
+wreath0.iff           Xmas3                              1183x1288x 1
+wreath1.iff           Xmas3                               848x 973x 1
+wreath2.iff           Xmas3                               860x 832x 1
+wreath3.iff           Xmas3                               704x 775x 1
+wreath4.iff           Xmas3                               860x 832x 1
+wreath5.iff           Xmas3                               293x 345x 1
+wreath6.iff           Xmas3                               288x 306x 1
+xmas00.iff            Xmas3                               944x 348x 1
+xmas01.iff            Xmas3                               283x 331x 1
+xmas02.iff            Xmas3                               289x 333x 1
+xmas03.iff            Xmas3                               281x 317x 1
+xmas04.iff            Xmas3        candy                  258x 317x 1
+xmas05.iff            Xmas3                               275x 319x 1
+xmas06.iff            Xmas3                               286x 317x 1
+xmas07.iff            Xmas3                               271x 323x 1
+xmas08.iff            Xmas3                               271x 327x 1
+xmas09.iff            Xmas3                               267x 281x 1
+xmas10.iff            Xmas3                               271x 311x 1
+xmas11.iff            Xmas3                               273x 302x 1
+xmas12.iff            Xmas3                               255x 297x 1
+xmas_party.iff        Xmas3                              1088x 656x 1
