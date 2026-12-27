@@ -7,7 +7,8 @@ h1 { font-size: 1.8rem; line-height: 1.2; margin: .6rem 0; }
 h2 { font-size: 1.25rem; margin: 2.2rem 0 .8rem; }
 p { max-width: 44rem; }
 a { color: var(--link); }
-nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); font-size: .92rem; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem 1.8rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.set { display: flex; flex-wrap: wrap; gap: 0 .65rem; }
 nav [aria-current], #forms [aria-current] { color: var(--fg); font-weight: 600; text-decoration: none; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 1.4rem 1.1rem; padding: 0; margin: 1.5rem 0; list-style: none; }
 .pairs { grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); }

@@ -38,10 +38,16 @@ WORK = os.environ.get('CLIPART_WORK') or os.path.join(REPO, 'build')
 OUT = ['original-size', 'corrected-size', 'vector', 'as-found', 'pieces', 'preview', 'sheets']
 SETS = {
     'Borders1': 'Page borders, part 1', 'Borders2': 'Page borders, part 2', 'Borders3': 'Page borders, part 3',
-    'Borders4': 'Page borders, part 4', 'Holiday1': 'Holidays, part 1', 'Holiday2': 'Holidays, part 2',
+    'Borders4': 'Page borders, part 4', 'eps-borders': 'Borders (EPS vector art)',
+    'Holiday1': 'Holidays, part 1', 'Holiday2': 'Holidays, part 2', 'eps-holiday': 'Holidays (EPS vector art)',
     'Xmas1': 'Christmas, part 1', 'Xmas2': 'Christmas, part 2', 'Xmas3': 'Christmas, part 3',
     'ChristmasClip1': 'Christmas in 256 colours, part 1', 'ChristmasClip2': 'Christmas in 256 colours, part 2',
-    'eps-borders': 'Borders (EPS vector art)', 'eps-holiday': 'Holidays (EPS vector art)',
+}
+# The bar at the top of every page: groups of sets, with a short name for each.
+NAV = {
+    'Borders': {'Borders1': '1', 'Borders2': '2', 'Borders3': '3', 'Borders4': '4', 'eps-borders': 'EPS'},
+    'Holidays': {'Holiday1': '1', 'Holiday2': '2', 'eps-holiday': 'EPS'},
+    'Christmas': {'Xmas1': '1', 'Xmas2': '2', 'Xmas3': '3', 'ChristmasClip1': 'Colour 1', 'ChristmasClip2': 'Colour 2'},
 }
 # Left out of the repository: the picture itself carries a rights notice, advertising or private event details.
 OMIT = {
@@ -309,8 +315,14 @@ def details(rows, eps, pieces):
 
 def page(path, title, body, current, depth, body_class='', script=''):
     up = '../' * depth
-    links = [('index.html', 'Overview'), ('sheets/repairs.xhtml', 'Before and after'), ('sheets/pieces.xhtml', 'Pieces')] + [(f'sheets/{s}.xhtml', s) for s in SETS]
-    nav = '\n'.join(f'<a href="{up}{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == current else ""}>{t}</a>' for h, t in links)
+    assert [s for g in NAV.values() for s in g] == list(SETS)
+
+    def link(h, t, label=''):
+        return f'<a href="{up}{h}"' + (f' title="{label}" aria-label="{label}"' if label else '') + (' aria-current="page"' if h == current else '') + f'>{t}</a>'
+    nav = '\n'.join([link('index.html', 'Overview')]
+                    + [f'<span class="set" role="group" aria-label="{g}"><span class="dim">{g}</span> ' + ' '.join(link(f'sheets/{s}.xhtml', t, SETS[s]) for s, t in sets.items()) + '</span>'
+                       for g, sets in NAV.items()]
+                    + [link('sheets/pieces.xhtml', 'Pieces'), link('sheets/repairs.xhtml', 'Before and after')])
     text = f'''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
