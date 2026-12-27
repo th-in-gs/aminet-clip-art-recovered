@@ -27,6 +27,7 @@ import crop
 import dots
 from convert import PIXEL_EXACT_COLOR, packed, svg_1bit, svg_pixel_runs
 from enlarged import redraw, undo
+import labels
 from ilbm import decode_ilbm, resolve_aspect
 from normalize_odd import CROP, repair
 from pieces import PIXEL_ART, SAME, SHEETS, dot_share, split, svg_exact
@@ -99,6 +100,22 @@ def cut_pieces(name, png):
     return out
 
 
+# Bursts with an opaque white middle on a flat blue page, which stands for "nothing here".
+BLUE_PAGE = {'Borders1/boom0', 'Borders1/boom1', 'Borders2/explosion1', 'Borders2/explosion2'}
+
+
+def clear_page(png, svg, colour=(0, 0, 0xAB)):
+    """Make a page colour transparent in the finished PNG and SVG."""
+    a = np.asarray(Image.open(png).convert('RGB'))
+    alpha = np.where((a == colour).all(2), 0, 255).astype(np.uint8)
+    assert alpha[0, 0] == 0
+    Image.fromarray(np.dstack([np.where(alpha[..., None], a, 0).astype(np.uint8), alpha])).save(png, optimize=True)
+    s, n = re.subn(r'<rect [^>]*fill="#%02x%02x%02x"/>\n?' % colour, '', open(svg, encoding='utf-8').read())
+    assert n == 1, svg
+    with open(svg, 'w', encoding='utf-8') as fh:
+        fh.write(s)
+
+
 def bitmap(row):
     pkg, rel = row['package'], row['source']
     name = os.path.splitext(os.path.basename(rel))[0]
@@ -142,6 +159,14 @@ def bitmap(row):
         if dots.lone(packed(pixels))[0].mean() > .01:
             dots.save_colour(pixels, svg, title)
             svg_kind = 'traced, dots kept'
+    label = labels.LABELS.get(f'{pkg}/{name}', ('',))[0]
+    if label:
+        assert im.mode == '1' and not big
+        clean = labels.remove(~np.asarray(im), f'{pkg}/{name}')
+        im = Image.fromarray(~clean)
+        im.save(png, optimize=True)
+        with tempfile.TemporaryDirectory() as td:
+            svg_1bit(clean, *im.size, svg, title, td, 'img')
     if im.mode == '1' and not big:
         ink = ~np.asarray(im)
         if dot_share(ink) > DOTTED:
@@ -153,10 +178,13 @@ def bitmap(row):
     if box != (0, 0, fw, fh):
         crop.apply(png, os.path.join(REPO, 'vector', stem + '.svg'), box)
     cw, ch = box[2] - box[0], box[3] - box[1]
+    page = f'{pkg}/{name}' in BLUE_PAGE
+    if page:
+        clear_page(png, svg)
     raw = open(src, 'rb').read()
     i = raw.find(b'DPI ')
     return dict(set=pkg, name=name, stored_width=stored_w, stored_height=stored_h, original_width=rgb.shape[1], original_height=rgb.shape[0], corrected_width=cw, corrected_height=ch,
-                margins_cropped='yes' if (cw, ch) != (fw, fh) else '', uncropped_width=fw, uncropped_height=fh, crop_left=box[0], crop_top=box[1], svg=svg_kind, pieces=pieces,
+                margins_cropped='yes' if (cw, ch) != (fw, fh) else '', uncropped_width=fw, uncropped_height=fh, crop_left=box[0], crop_top=box[1], svg=svg_kind, label_removed=label, page_cleared='yes' if page else '', pieces=pieces,
                 repeated_pixels=ENLARGED[big['factor']] if big else '', check=check,
                 proportions='unchanged' if row['aspect_mode'] == 'native' else METHODS[row['aspect_mode']],
                 proportions_note=row['aspect_decision'], repair='; '.join(REPAIRS[f] for f in fix[1]) if fix else '',
@@ -244,6 +272,10 @@ def changes(r):
         else:
             note = ''
         out.append(text + (f': {plain(note)}.' if note else '.'))
+    if r['page_cleared']:
+        out.append('The blue page around the burst was made transparent. The white middle is still solid.')
+    if r['label_removed']:
+        out.append(f"The label “{r['label_removed']}” beside the artwork was removed. The original-size version still has it.")
     if r['margins_cropped']:
         gone = 1 - r['corrected_width'] * r['corrected_height'] / (r['uncropped_width'] * r['uncropped_height'])
         out.append(f'Blank margins cropped, {gone * 100:.0f}% of the area.')
@@ -320,7 +352,7 @@ def versions(r):
     resized = (r['original_width'], r['original_height']) != (r['corrected_width'], r['corrected_height'])
     corrected = bool(changes(r))
     assert corrected or not resized
-    out = ['original-size'] if resized or not corrected else []
+    out = ['original-size'] if resized or r['label_removed'] or r['page_cleared'] or not corrected else []
     return out + (['corrected-size'] if corrected else [])
 
 

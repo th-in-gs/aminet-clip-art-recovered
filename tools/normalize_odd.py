@@ -24,6 +24,7 @@ from convert import png_1bit, svg_1bit  # noqa: E402
 INVERTED = {'Borders3/misc3', 'Holiday1/halloween11', 'Holiday1/halloween16', 'Holiday2/holiday1',
             'Holiday2/liberty0', 'Holiday2/mothers_day1', 'Holiday2/scary_house',
             'Xmas1/decopair', 'Xmas3/scene'}
+INVERTED_PANEL = {'Borders2/flower00'}  # swapped inside a black rectangle, on a page that stayed white
 CROP = {'Xmas1/decopair'}  # the drawing fills only the top-left corner of the canvas
 POP = [bin(i).count('1') for i in range(256)]
 
@@ -95,6 +96,11 @@ def repair(path):
         fixes.append('rle')
     elif name in INVERTED:
         ink = ~ink
+        fixes.append('inverted')
+    elif name in INVERTED_PANEL:
+        ys, xs = np.nonzero(ink)
+        panel = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+        ink[panel] = ~ink[panel]
         fixes.append('inverted')
     else:
         cols, rows = ink.mean(0), ink.mean(1)

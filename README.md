@@ -17,7 +17,7 @@ The 744 bitmaps each come in three forms, with the same name in each folder:
 | Folder | Contents |
 |---|---|
 | [`original-size/`](original-size) | The bitmap at its original pixel size, with any damage repaired (PNG). This is the size stored in the Amiga file, except for 79 pictures that had been enlarged earlier by [repeating pixels](#repeated-pixels); there it is the size before that |
-| [`corrected-size/`](corrected-size) | The same picture with damage repaired and its proportions corrected (PNG). For 314 of the 744 nothing needed changing, so the two are the same. Wide blank margins are [cropped](#cropping-and-pieces) from 296 of them |
+| [`corrected-size/`](corrected-size) | The same picture with damage repaired and its proportions corrected (PNG). For 305 of the 744 nothing needed changing, so the two are the same. Wide blank margins are [cropped](#cropping-and-pieces) from 298 of them |
 | [`vector/`](vector) | Traced at the corrected size (SVG) |
 
 The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in `vector/eps-borders` and `vector/eps-holiday`, with PNG versions in [`preview/`](preview). One of them, `eps-holiday/tree`, is a photograph and has only a PNG.
@@ -25,12 +25,12 @@ The 139 EPS pictures were vector art from the start, so they have no original bi
 Also here:
 
 - [`pieces/`](pieces): 346 separate pictures cut from 27 crowded sheets, each as PNG and SVG ([browse them](sheets/pieces.xhtml))
-- [`as-found/`](as-found): the untouched bitmaps of the 130 files that needed repair or had repeated pixels
+- [`as-found/`](as-found): the untouched bitmaps of the 131 files that needed repair or had repeated pixels
 - [`data/images.csv`](data/images.csv), [`data/eps.csv`](data/eps.csv) and [`data/pieces.csv`](data/pieces.csv): every picture, with sizes, what was changed and why
 - [`docs/readmes/`](docs/readmes): the original Aminet readmes
 - [`tools/`](tools): the code that made all this
 
-Black-and-white SVGs have a transparent background, so put them on something light. The SVGs of the 256-colour Christmas clips are large, up to 9 MB, and a few dotted pictures reach 4 to 6 MB; the PNGs are usually the better choice for those.
+Black-and-white SVGs have a transparent background, so put them on something light. Four bursts drawn on a flat blue page (`Borders1/boom0` and `boom1`, `Borders2/explosion1` and `explosion2`) have a transparent page and a solid white middle, in both PNG and SVG. The SVGs of the 256-colour Christmas clips are large, up to 9 MB, and a few dotted pictures reach 4 to 6 MB; the PNGs are usually the better choice for those.
 
 ## The archives
 
@@ -143,7 +143,7 @@ Two more, `Borders1/boom0` and its copy `Borders2/explosion1`, are `boom1` widen
 
 Many pictures sit in a corner of a mostly empty page. Where trimming the blank margins saves at least 10% of the area, `corrected-size/` and `vector/` are cropped to the drawing plus a narrow border. Nothing is scaled, and `original-size/` keeps the full page. Ten files also lost a single stray dot that sat alone, far from the drawing.
 
-Some files are sheets of unrelated pictures. `Borders3/misc6` holds 86, `Borders3/misc2` has 34 inside a large scrolled frame, and `Borders2/fairy_tale` is one complete border inside another. `pieces/` has each picture on its own, numbered roughly in reading order. The splitting groups marks that are close together, corrected by hand in [`tools/pieces.py`](tools/pieces.py) where that joined or divided the wrong things. File-name labels such as "ART042.PCX" are left out of the pieces but remain on the sheets. Three sheets are in the archives twice, and are split only once.
+Some files are sheets of unrelated pictures. `Borders3/misc6` holds 86, `Borders3/misc2` has 34 inside a large scrolled frame, and `Borders2/fairy_tale` is one complete border inside another. `pieces/` has each picture on its own, numbered roughly in reading order. The splitting groups marks that are close together, corrected by hand in [`tools/pieces.py`](tools/pieces.py) where that joined or divided the wrong things. Seventeen files had a catalogue label, a file name such as "ART042.PCX" or a page number beside the artwork. Those are removed from `corrected-size/` and `vector/`, but `original-size/` still has them ([`tools/labels.py`](tools/labels.py) lists them all). Three sheets are in the archives twice, and are split only once.
 
 The tiniest geometric pieces, and a few with very thin lines, have SVGs that reproduce every pixel, because smoothing would spoil the design. `data/pieces.csv` says which.
 
@@ -152,7 +152,7 @@ The tiniest geometric pieces, and a few with very thin lines, have SVGs that rep
 | Damage | Files | Repair |
 |---|---|---|
 | Solid line along the right or bottom edge | 38 | Removed |
-| Black and white swapped | 9 | Swapped back. `Xmas1/decopair` was also cropped to its drawing |
+| Black and white swapped | 10 | Swapped back. In `Borders2/flower00` only a rectangle in the middle of the page was swapped. `Xmas1/decopair` was also cropped to its drawing |
 | Magenta on blue | 3 | Black on white; the drawing was intact |
 | Scrambled data | 1 | See below |
 
