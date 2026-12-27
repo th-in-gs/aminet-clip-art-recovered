@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
 <title>Borders3/paper2.iff (traced from Aminet ILBM)</title>
-<rect width="640" height="480" fill="#ffffff"/>
+<g fill="#ffffff" transform="translate(0,480) scale(0.1,-0.1)">
+<path d="M194 4505 c-2 -5 -3 -930 -2 -2055 l3 -2045 67 -3 67 -3 3 -57 3 -57
+2935 0 2935 0 0 2055 0 2055 -67 3 -67 3 -3 55 -3 54 -2934 3 c-1949 1 -2935
+-1 -2937 -8z"/>
+</g>
 <g fill="#000000" transform="scale(1.00000000,1.00000000) translate(0,480) scale(0.1,-0.1)">
 <path d="M190 2460 l0 -2060 70 0 70 0 0 -60 0 -60 2940 0 2940 0 0 2060 0
 2060 -70 0 -70 0 0 60 0 60 -2940 0 -2940 0 0 -2060z m40 -2020 c20 0 20 7 20

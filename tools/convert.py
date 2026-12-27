@@ -88,13 +88,15 @@ def png_color(rgb, tw, th, out_png):
     im.save(out_png, optimize=True)
 
 
-def svg_color(rgb, tw, th, out_svg, title, workdir, stem):
+def svg_color(rgb, tw, th, out_svg, title, workdir, stem, light_first=False):
     """Cumulative-colour-layer vector trace. rgb is at native resolution."""
     h, w = rgb.shape[:2]
     sx, sy = tw / w, th / h
     keys = packed(rgb)
     uniq, counts = np.unique(keys, return_counts=True)
     order = np.argsort(-counts)  # most frequent colour is the base rectangle
+    if light_first:  # for scans: stacking light to dark keeps odd colours from showing along the edges
+        order = np.argsort(-((uniq >> 16 & 255) * .299 + (uniq >> 8 & 255) * .587 + (uniq & 255) * .114), kind='stable')
     colors = []
     for i in order:
         k = int(uniq[i])

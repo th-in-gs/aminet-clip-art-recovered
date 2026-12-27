@@ -17,7 +17,7 @@ The 744 bitmaps each come in three forms, with the same name in each folder:
 | Folder | Contents |
 |---|---|
 | [`original-size/`](original-size) | The bitmap at its original pixel size, with any damage repaired (PNG). This is the size stored in the Amiga file, except for 79 pictures that had been enlarged earlier by [repeating pixels](#repeated-pixels); there it is the size before that |
-| [`corrected-size/`](corrected-size) | The same picture with damage repaired and its proportions corrected (PNG). For 305 of the 744 nothing needed changing, so the two are the same. Wide blank margins are [cropped](#cropping-and-pieces) from 298 of them |
+| [`corrected-size/`](corrected-size) | The same picture with damage repaired and its proportions corrected (PNG). For 239 of the 744 nothing needed changing, so the two are the same. Wide blank margins are [cropped](#cropping-and-pieces) from 298 of them |
 | [`vector/`](vector) | Traced at the corrected size (SVG) |
 
 The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in `vector/eps-borders` and `vector/eps-holiday`, with PNG versions in [`preview/`](preview). One of them, `eps-holiday/tree`, is a photograph and has only a PNG.
@@ -30,7 +30,7 @@ Also here:
 - [`docs/readmes/`](docs/readmes): the original Aminet readmes
 - [`tools/`](tools): the code that made all this
 
-Black-and-white SVGs have a transparent background, so put them on something light. Four bursts drawn on a flat blue page (`Borders1/boom0` and `boom1`, `Borders2/explosion1` and `explosion2`) have a transparent page and a solid white middle, in both PNG and SVG. The SVGs of the 256-colour Christmas clips are large, up to 9 MB, and a few dotted pictures reach 4 to 6 MB; the PNGs are usually the better choice for those.
+Black-and-white SVGs have a transparent background, so put them on something light. Colour pictures have a transparent page too, in both `corrected-size/` and `vector/`, while [white inside the drawing stays solid](#transparent-pages). Black-and-white PNGs are still black on solid white. The SVGs of the 256-colour Christmas clips and a few heavily dotted pictures are large, up to 4.5 MB; the PNGs are often the better choice for those.
 
 ## The archives
 
@@ -147,6 +147,14 @@ Some files are sheets of unrelated pictures. `Borders3/misc6` holds 86, `Borders
 
 The tiniest geometric pieces, and a few with very thin lines, have SVGs that reproduce every pixel, because smoothing would spoil the design. `data/pieces.csv` says which.
 
+### Transparent pages
+
+The Amiga files have no transparency: a header field for it exists, but none of these files uses it. In 73 colour pictures the page around the drawing has been made transparent ([`tools/clear.py`](tools/clear.py)). White joined to the edge of the page is cleared, and white enclosed by the drawing, such as snow, faces and blank panels, stays solid. Two things were set by eye: which enclosed patches are really gaps, such as ribbon loops and the space between a sledge's runners, and where a broken outline had to be closed to keep the page from leaking in.
+
+Seven pictures had a coloured page instead of a white one: four bursts, `Borders3/jet`, `Borders3/liner` and `Borders4/plane0`. `original-size/` still has every page as it was.
+
+In the scanned Christmas clips, outlines fade into the white paper over a few pixels, which would leave a pale halo. Each of those pixels is given the colour of the nearby outline, and is made as transparent as it was white.
+
 ### What was repaired
 
 | Damage | Files | Repair |
@@ -173,7 +181,7 @@ Each file also has a "For" field with the registered user of the software. These
 ### Conversion
 
 - **Bitmaps:** decoded with a small ILBM reader, resized with a Lanczos filter where the proportions changed, and saved as 1-bit or colour PNG.
-- **Tracing:** [potrace](https://potrace.sourceforge.net/), from the true pixels where columns had been repeated. Colour pictures are traced as one stacked layer per colour. `Borders2/border58` to `border61` are made of single-pixel checkerboards that tracing would destroy, so their SVGs reproduce each pixel exactly.
+- **Tracing:** [potrace](https://potrace.sourceforge.net/), from the true pixels where columns had been repeated. Colour pictures are traced as one stacked layer per colour. For the scanned Christmas clips the layers run from light to dark, which keeps stray colours from showing along the edges. `Borders2/border58` to `border61` are made of single-pixel checkerboards that tracing would destroy, so their SVGs reproduce each pixel exactly.
 - **Dotted shading:** an outline tracer has nothing to follow in a patch of single dots, so it drops them or fuses them into worms. Black-and-white pictures with dotted shading are taken apart first ([`tools/dots.py`](tools/dots.py)): isolated dots become small circles, densely dotted areas are traced without joining neighbours, and only the rest is traced as ordinary outlines. Pictures shaded like photographs, such as Liberty's face, have irregular dots that would still come out as swirls, so in 23 of them, chosen by eye, any busy area is treated as dotted too. The same rule spoils fine line art, so it isn't used elsewhere. In 16 colour pictures, each dotted area gets its commonest colour as a flat shape, with the other colours put back on top as dots. The result looks rather like a newspaper's stippled portraits. Turning the dots back into greys was tried and rejected, because it looked blurry and wrong. The `svg` column in the data files says how each picture was traced.
 - **EPS:** converted with pstoedit, then framed using the bounding box in each file.
 - **Checks:** every traced SVG was rendered and compared with its PNG, and every EPS conversion with Ghostscript's rendering of the original. EPS colours are plain RGB conversions, so they look brighter than a simulation of printing inks would.

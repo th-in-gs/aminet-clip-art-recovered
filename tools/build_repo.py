@@ -23,6 +23,7 @@ from html import escape
 import numpy as np
 from PIL import Image
 
+import clear
 import crop
 import dots
 from convert import PIXEL_EXACT_COLOR, packed, svg_1bit, svg_pixel_runs
@@ -100,22 +101,6 @@ def cut_pieces(name, png):
     return out
 
 
-# Bursts with an opaque white middle on a flat blue page, which stands for "nothing here".
-BLUE_PAGE = {'Borders1/boom0', 'Borders1/boom1', 'Borders2/explosion1', 'Borders2/explosion2'}
-
-
-def clear_page(png, svg, colour=(0, 0, 0xAB)):
-    """Make a page colour transparent in the finished PNG and SVG."""
-    a = np.asarray(Image.open(png).convert('RGB'))
-    alpha = np.where((a == colour).all(2), 0, 255).astype(np.uint8)
-    assert alpha[0, 0] == 0
-    Image.fromarray(np.dstack([np.where(alpha[..., None], a, 0).astype(np.uint8), alpha])).save(png, optimize=True)
-    s, n = re.subn(r'<rect [^>]*fill="#%02x%02x%02x"/>\n?' % colour, '', open(svg, encoding='utf-8').read())
-    assert n == 1, svg
-    with open(svg, 'w', encoding='utf-8') as fh:
-        fh.write(s)
-
-
 def bitmap(row):
     pkg, rel = row['package'], row['source']
     name = os.path.splitext(os.path.basename(rel))[0]
@@ -178,9 +163,7 @@ def bitmap(row):
     if box != (0, 0, fw, fh):
         crop.apply(png, os.path.join(REPO, 'vector', stem + '.svg'), box)
     cw, ch = box[2] - box[0], box[3] - box[1]
-    page = f'{pkg}/{name}' in BLUE_PAGE
-    if page:
-        clear_page(png, svg)
+    page = im.mode != '1' and row['colors'] > 2 and clear.apply(png, svg, f'{pkg}/{name}', svg_kind == 'exact pixels', *box[:2])
     raw = open(src, 'rb').read()
     i = raw.find(b'DPI ')
     return dict(set=pkg, name=name, stored_width=stored_w, stored_height=stored_h, original_width=rgb.shape[1], original_height=rgb.shape[0], corrected_width=cw, corrected_height=ch,
@@ -273,7 +256,9 @@ def changes(r):
             note = ''
         out.append(text + (f': {plain(note)}.' if note else '.'))
     if r['page_cleared']:
-        out.append('The blue page around the burst was made transparent. The white middle is still solid.')
+        f = f"{r['set']}/{r['name']}"
+        out.append(f"The {'plain coloured' if f in clear.PAGES else 'white'} page around the drawing was made transparent. White inside the drawing is still solid"
+                   + (', except in gaps you would see through.' if f in clear.GAPS else '.'))
     if r['label_removed']:
         out.append(f"The label “{r['label_removed']}” beside the artwork was removed. The original-size version still has it.")
     if r['margins_cropped']:
