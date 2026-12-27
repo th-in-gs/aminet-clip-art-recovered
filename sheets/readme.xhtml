@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Readme: Aminet clip art, recovered</title>
+<link rel="stylesheet" href="../sheets/style.css"/>
+</head>
+<body class="readme">
+<header>
+<nav aria-label="Contact sheets">
+<a href="../index.html">Overview</a>
+<a href="../sheets/readme.xhtml" aria-current="page">Readme</a>
+<span class="set" role="group" aria-label="Borders"><span class="dim">Borders</span> <a href="../sheets/Borders1.xhtml" title="Page borders, part 1" aria-label="Page borders, part 1">1</a> <a href="../sheets/Borders2.xhtml" title="Page borders, part 2" aria-label="Page borders, part 2">2</a> <a href="../sheets/Borders3.xhtml" title="Page borders, part 3" aria-label="Page borders, part 3">3</a> <a href="../sheets/Borders4.xhtml" title="Page borders, part 4" aria-label="Page borders, part 4">4</a> <a href="../sheets/eps-borders.xhtml" title="Borders (EPS vector art)" aria-label="Borders (EPS vector art)">EPS</a></span>
+<span class="set" role="group" aria-label="Holidays"><span class="dim">Holidays</span> <a href="../sheets/Holiday1.xhtml" title="Holidays, part 1" aria-label="Holidays, part 1">1</a> <a href="../sheets/Holiday2.xhtml" title="Holidays, part 2" aria-label="Holidays, part 2">2</a> <a href="../sheets/eps-holiday.xhtml" title="Holidays (EPS vector art)" aria-label="Holidays (EPS vector art)">EPS</a></span>
+<span class="set" role="group" aria-label="Christmas"><span class="dim">Christmas</span> <a href="../sheets/Xmas1.xhtml" title="Christmas, part 1" aria-label="Christmas, part 1">1</a> <a href="../sheets/Xmas2.xhtml" title="Christmas, part 2" aria-label="Christmas, part 2">2</a> <a href="../sheets/Xmas3.xhtml" title="Christmas, part 3" aria-label="Christmas, part 3">3</a> <a href="../sheets/ChristmasClip1.xhtml" title="Christmas in 256 colours, part 1" aria-label="Christmas in 256 colours, part 1">Colour 1</a> <a href="../sheets/ChristmasClip2.xhtml" title="Christmas in 256 colours, part 2" aria-label="Christmas in 256 colours, part 2">Colour 2</a></span>
+<a href="../sheets/pieces.xhtml">Pieces</a>
+<a href="../sheets/repairs.xhtml">Before and after</a>
+</nav>
+</header>
+<main>
+<h1 id="aminet-clip-art-recovered">Aminet clip art, recovered</h1>
+<p>883 pieces of 1980s and 1990s clip art from <a href="https://aminet.net/">Aminet</a>, the Amiga file archive: page borders, blank signs, holidays and a great deal of Christmas. Damaged files have been repaired, squashed pictures put back in shape, and the bitmaps traced to SVG.</p>
+<div class="wide"><table>
+<thead><tr><th></th><th>As found on Aminet</th><th>Recovered</th></tr></thead>
+<tbody>
+<tr><td>Scrambled data<br/><code>Xmas1/decor</code></td><td><img src="../as-found/Xmas1/decor.png" height="260" alt="Garbled stripes with a barely visible figure"/></td><td><img src="../docs/examples/decor.png" height="260" alt="A bird in a Santa hat, a man hanging lights, and a bird on a branch"/></td></tr>
+<tr><td>Wrong proportions<br/><code>Xmas3/snowman6</code></td><td><img src="../original-size/Xmas3/snowman6.png" width="200" alt="Snowman in an arch, squashed"/></td><td><img src="../docs/examples/snowman6.png" width="200" alt="Snowman in an arch, correct proportions"/></td></tr>
+<tr><td>Wrong colours<br/><code>Holiday1/elf0</code></td><td><img src="../as-found/Holiday1/elf0.png" height="220" alt="Magenta elf on blue"/></td><td><img src="../docs/examples/elf0.png" height="220" alt="Black elf on white"/></td></tr>
+</tbody>
+</table></div>
+<h2 id="what-is-here">What is here</h2>
+<p>The 744 bitmaps each come in three forms, with the same name in each folder:</p>
+<div class="wide"><table>
+<thead><tr><th>Folder</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><code>original-size/</code></td><td>The bitmap at its original pixel size, with any damage repaired (PNG). This is the size stored in the Amiga file, except for 79 pictures that had been enlarged earlier by <a href="#repeated-pixels">repeating pixels</a>; there it is the size before that</td></tr>
+<tr><td><code>corrected-size/</code></td><td>The same picture with damage repaired and its proportions corrected (PNG). For 239 of the 744 nothing needed changing except the <a href="#transparent-pages">background</a>. Wide blank margins are <a href="#cropping-and-pieces">cropped</a> from 298 of them</td></tr>
+<tr><td><code>vector/</code></td><td>Traced at the corrected size (SVG)</td></tr>
+</tbody>
+</table></div>
+<p>The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in <code>vector/eps-borders</code> and <code>vector/eps-holiday</code>, with PNG versions in <code>preview/</code>. One of them, <code>eps-holiday/tree</code>, is a photograph and has only a PNG.</p>
+<p>Also here:</p>
+<ul>
+<li><code>pieces/</code>: 346 separate pictures cut from 27 crowded sheets, each as PNG and SVG (<a href="pieces.xhtml">browse them</a>)</li>
+<li><code>as-found/</code>: the untouched bitmaps of the 131 files that needed repair or had repeated pixels</li>
+<li><a href="../data/images.csv"><code>data/images.csv</code></a>, <a href="../data/eps.csv"><code>data/eps.csv</code></a> and <a href="../data/pieces.csv"><code>data/pieces.csv</code></a>: every picture, with sizes, what was changed and why</li>
+<li><a href="readmes.xhtml"><code>docs/readmes/</code></a>: the original Aminet readmes</li>
+<li><code>tools/</code>: the code that made all this</li>
+</ul>
+<p>In <code>corrected-size/</code>, <code>vector/</code> and <code>pieces/</code>, black-and-white pictures are black on transparent, with no white at all, so put them on something light. Colour pictures have a transparent page, while <a href="#transparent-pages">white inside the drawing stays solid</a>. In <code>original-size/</code> every picture still has its background. The SVGs of the 256-colour Christmas clips and a few heavily dotted pictures are large, up to 4.5 MB; the PNGs are often the better choice for those.</p>
+<h2 id="the-archives">The archives</h2>
+<div class="wide"><table>
+<thead><tr><th>Aminet package</th><th>Subject</th><th>Pictures</th><th>Readme</th></tr></thead>
+<tbody>
+<tr><td><a href="https://aminet.net/package/pix/clip/Borders1">pix/clip/Borders1</a></td><td>Page borders</td><td>83</td><td><a href="readmes.xhtml#clip_Borders1">copy</a> · <a href="https://aminet.net/pix/clip/Borders1.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/clip/Borders2">pix/clip/Borders2</a></td><td>Page borders</td><td>83</td><td><a href="readmes.xhtml#clip_Borders2">copy</a> · <a href="https://aminet.net/pix/clip/Borders2.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/clip/Borders3">pix/clip/Borders3</a></td><td>Page borders</td><td>83</td><td><a href="readmes.xhtml#clip_Borders3">copy</a> · <a href="https://aminet.net/pix/clip/Borders3.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/clip/Borders4">pix/clip/Borders4</a></td><td>Page borders</td><td>79</td><td><a href="readmes.xhtml#clip_Borders4">copy</a> · <a href="https://aminet.net/pix/clip/Borders4.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/clip/Holiday1">pix/clip/Holiday1</a></td><td>Holidays</td><td>88</td><td><a href="readmes.xhtml#clip_Holiday1">copy</a> · <a href="https://aminet.net/pix/clip/Holiday1.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/clip/Holiday2">pix/clip/Holiday2</a></td><td>Holidays</td><td>86</td><td><a href="readmes.xhtml#clip_Holiday2">copy</a> · <a href="https://aminet.net/pix/clip/Holiday2.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/clip/Xmas1">pix/clip/Xmas1</a></td><td>Christmas</td><td>66</td><td><a href="readmes.xhtml#clip_Xmas1">copy</a> · <a href="https://aminet.net/pix/clip/Xmas1.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/clip/Xmas2">pix/clip/Xmas2</a></td><td>Christmas</td><td>66</td><td><a href="readmes.xhtml#clip_Xmas2">copy</a> · <a href="https://aminet.net/pix/clip/Xmas2.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/clip/Xmas3">pix/clip/Xmas3</a></td><td>Christmas</td><td>65</td><td><a href="readmes.xhtml#clip_Xmas3">copy</a> · <a href="https://aminet.net/pix/clip/Xmas3.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/clip/ChristmasClip1">pix/clip/ChristmasClip1</a></td><td>Christmas, 256 colours</td><td>20</td><td><a href="readmes.xhtml#clip_ChristmasClip1">copy</a> · <a href="https://aminet.net/pix/clip/ChristmasClip1.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/clip/ChristmasClip2">pix/clip/ChristmasClip2</a></td><td>Christmas, 256 colours</td><td>25</td><td><a href="readmes.xhtml#clip_ChristmasClip2">copy</a> · <a href="https://aminet.net/pix/clip/ChristmasClip2.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/eps/borders">pix/eps/borders</a></td><td>Borders, EPS</td><td>53</td><td><a href="readmes.xhtml#eps_borders">copy</a> · <a href="https://aminet.net/pix/eps/borders.readme">Aminet</a></td></tr>
+<tr><td><a href="https://aminet.net/package/pix/eps/holiday">pix/eps/holiday</a></td><td>Holidays, EPS</td><td>86 of 94</td><td><a href="readmes.xhtml#eps_holiday">copy</a> · <a href="https://aminet.net/pix/eps/holiday.readme">Aminet</a></td></tr>
+</tbody>
+</table></div>
+<h2 id="some-history">Some history</h2>
+<p>Aminet grew out of an Amiga FTP archive started by Swiss computer science students, and has been <a href="https://wiki.aminet.net/The_history_of_Aminet">run under that name since the early 1990s</a>. It reached people without internet access through bulletin boards and CD-ROMs. It is still online, which is why any of this survives.</p>
+<p>Most of these pictures are older than their time on the Amiga. They were drawn or scanned for early desktop publishing on the Macintosh and the PC, passed from collection to collection, and arrived on Aminet in the mid-1990s with the artists' names long gone.</p>
+<p>The nine largest sets came with no author, no uploader and no explanation: just a title and a neat catalogue.</p>
+<blockquote><pre>Short:        Page borders
+Architecture: generic
+
+Picture               Category     Description            Size
+-------               --------     -----------            ----
+alphabet.iff          Borders1                            891x1318x 1
+angel.iff             Borders1                           1008x 671x 1</pre>
+<p><a href="readmes.xhtml#clip_Borders1">Borders1.readme</a></p></blockquote>
+<p>Whoever compiled it was careful. All 699 sizes in those catalogues match the files exactly, and their few descriptions ("cake", "witch", "right bent") are used as captions on the contact sheets.</p>
+<p>The two EPS sets are as brief:</p>
+<blockquote><p>Various EPS (Encapsulated PostScript) files of a holiday theme.</p>
+<p><a href="readmes.xhtml#eps_holiday">holiday.readme</a>, which gives the author as "Unknown"</p></blockquote>
+<p>Only the 256-colour Christmas clips have a name attached. They were uploaded by Stéphane Dudez:</p>
+<blockquote><p>A lot of beautiful cliparts in 256 colors,IFF format,for christmas.
+If you like it,I can make others themes for you ...
+Just send me a little mail !</p>
+<p><a href="readmes.xhtml#clip_ChristmasClip1">ChristmasClip1.readme</a></p></blockquote>
+<h2 id="technical-details">Technical details</h2>
+<p>This section separates what the files state from what I infer from them.</p>
+<h3 id="where-the-nine-large-sets-came-from">Where the nine large sets came from</h3>
+<p><strong>In the files:</strong></p>
+<ul>
+<li>All 699 pictures carry the same note: <code>Written by ASDG&#x27;s Art Department Professional IFF3.0.4</code>, dated 22 or 23 June 1995. ASDG's <a href="https://www.atarimagazines.com/compute/issue124/P205_1_REVIEWS_THE_ART_DEPARTMENT.php">Art Department</a> was a well-known Amiga image processor. Those dates match the archives' own timestamps, so they record when each file was saved.</li>
+<li>230 of them have a later archive timestamp, 8 July 1995, but no newer note. Something other than Art Department touched them last.</li>
+<li>Some pictures still have an older filename drawn into the image. <code>Holiday1/children</code> says <code>ART114.PCX</code>; <code>easter12</code>, <code>halloween03</code>, <code>halloween04</code> and <code>Holiday2/valentines0</code> have similar labels (<code>ART042</code>, <code>ART082</code>, <code>ART109</code>, <code>ART077</code>). PCX was the format of PC Paintbrush on MS-DOS. <code>Borders3/misc3</code> says <code>BORDER1.MAC</code>, a common name for a MacPaint file.</li>
+<li>33 pictures are exactly 576×720 pixels, the <a href="https://www.fileformat.info/format/macpaint/egff.htm">fixed page size of MacPaint</a>.</li>
+<li>The "DPI" stored in many files is not a print resolution. 254 say 640×350, 18 say 640×200 and 12 say 640×480: the EGA, CGA and VGA screen modes of a PC. Another 78 simply repeat the picture's own size.</li>
+</ul>
+<p><strong>Inferred:</strong> much of this art took the route <strong>MacPaint or a scanner → PCX on a PC → Art Department Professional on an Amiga → IFF on Aminet</strong>. PCX headers have resolution fields that <a href="https://gist.github.com/warmwaffles/64d1a8c677997fc8c3df4fa7364d33cc">paint programs often filled with the screen mode</a> rather than a real DPI, which would explain those odd values. Not every file need have taken every step.</p>
+<p><strong>An open puzzle:</strong> Aminet lists these packages under 2 April 1995, yet the files inside were saved in June and July. The listed date cannot be when these exact archives were uploaded. I don't know why.</p>
+<h3 id="why-some-pictures-were-squashed">Why some pictures were squashed</h3>
+<p>IFF files store a pixel shape, because Amiga pixels were often not square. In 696 of the 744 files that shape is just the "DPI" above turned into a ratio, so it usually describes a screen that has nothing to do with the picture. Applying it would have distorted hundreds of good pictures: circles such as <code>Borders2/clockface</code> are already round without it. The default here is therefore to ignore it.</p>
+<p>53 pictures really were distorted. Most belong to a group of 82 small Christmas clips marked 320×350. 65% of those have nearly the same box shape (width 0.78 to 0.92 of height), against 20% of the other Christmas art, whatever they show. The likely cause is that someone fitted each one to a standard box, making round things narrow and tall things wide. That would also explain why each needs a different correction.</p>
+<p>Nothing records the true proportions, so they were worked out from the pictures:</p>
+<div class="wide"><table>
+<thead><tr><th>Evidence</th><th>Files</th></tr></thead>
+<tbody>
+<tr><td>Rings, arches or a moon that should be round, or a better copy of the same drawing</td><td>13</td></tr>
+<tr><td>Thickness of pen lines: stretching a drawing sideways thickens its upright strokes but not its level ones</td><td>26</td></tr>
+<tr><td>Roundness of berries and beads</td><td>2</td></tr>
+<tr><td>The file's own pixel shape, where the picture supports it</td><td>6</td></tr>
+<tr><td>By eye</td><td>6</td></tr>
+</tbody>
+</table></div>
+<p>The line-thickness method was tested on 14 clips of known shape: its typical error was 5%, its worst 12%. It is not reliable alone, so those results were also checked by eye, and most of its suggestions for the Borders and Holiday sets were rejected. A few pictures may still be slightly off. If one looks wrong to you, please open an issue.</p>
+<p><code>Borders1/border18</code> and <code>Borders2/circle0</code> are the same drawing at two widths, as are <code>Borders1/boom0</code> and <code>boom1</code>. They look like deliberate variants, so each keeps its own width.</p>
+<h3 id="repeated-pixels">Repeated pixels</h3>
+<p>Some pictures looked blocky even at full size. In 77 of them, such as <code>Borders2/circle_flowers</code>, every column is an exact copy of its neighbour, while the rows are all different. The true picture is half as wide, with pixels twice as wide as they are tall. Someone doubled the columns to give it the right shape on a square-pixel screen. That is a sensible fix, but it leaves two-pixel steps on every edge, and tracing the enlarged picture faithfully traces the steps:</p>
+<p><img src="../docs/repeated-pixels.png" width="610" alt="Close-up of curls of hair: stepped edges on the left, smooth on the right"/></p>
+<p>For these pictures:</p>
+<ul>
+<li><code>original-size/</code> has the true pixels, so they look squeezed to half their width</li>
+<li><code>vector/</code> is traced from the true pixels, and the outlines are then stretched to the right shape</li>
+<li><code>corrected-size/</code> is drawn from that outline. It keeps every row at 1:1 and fills in the width smoothly</li>
+</ul>
+<p>The doubling can be checked exactly: repeating the true columns gives back the stored picture, apart from a few retouched pixels in some files. The doubled pictures all come from the sets saved in June 1995, but nothing records who doubled them, or where.</p>
+<p>Two more, <code>Borders1/boom0</code> and its copy <code>Borders2/explosion1</code>, are <code>boom1</code> widened 1.5 times by repeating every other column. Other pictures that look rough are simply small or coarsely scanned; no larger or cleaner version is hidden inside them.</p>
+<h3 id="cropping-and-pieces">Cropping and pieces</h3>
+<p>Many pictures sit in a corner of a mostly empty page. Where trimming the blank margins saves at least 10% of the area, <code>corrected-size/</code> and <code>vector/</code> are cropped to the drawing plus a narrow border. Nothing is scaled, and <code>original-size/</code> keeps the full page. Ten files also lost a single stray dot that sat alone, far from the drawing.</p>
+<p>Some files are sheets of unrelated pictures. <code>Borders3/misc6</code> holds 86, <code>Borders3/misc2</code> has 34 inside a large scrolled frame, and <code>Borders2/fairy_tale</code> is one complete border inside another. <code>pieces/</code> has each picture on its own, numbered roughly in reading order. The splitting groups marks that are close together, corrected by hand in <a href="../tools/pieces.py"><code>tools/pieces.py</code></a> where that joined or divided the wrong things. Seventeen files had a catalogue label, a file name such as "ART042.PCX" or a page number beside the artwork. Those are removed from <code>corrected-size/</code> and <code>vector/</code>, but <code>original-size/</code> still has them (<a href="../tools/labels.py"><code>tools/labels.py</code></a> lists them all). Three sheets are in the archives twice, and are split only once.</p>
+<p>The tiniest geometric pieces, and a few with very thin lines, have SVGs that reproduce every pixel, because smoothing would spoil the design. <code>data/pieces.csv</code> says which.</p>
+<h3 id="transparent-pages">Transparent pages</h3>
+<p>The Amiga files have no transparency: a header field for it exists, but none of these files uses it. In the black-and-white pictures all white has been made transparent. Clearing only the page would have been unreliable there, because many outlines have breaks in them.</p>
+<p>In 73 colour pictures the page around the drawing has been made transparent (<a href="../tools/clear.py"><code>tools/clear.py</code></a>). White joined to the edge of the page is cleared, and white enclosed by the drawing, such as snow, faces and blank panels, stays solid. Two things were set by eye: which enclosed patches are really gaps, such as ribbon loops and the space between a sledge's runners, and where a broken outline had to be closed to keep the page from leaking in.</p>
+<p>Seven pictures had a coloured page instead of a white one: four bursts, <code>Borders3/jet</code>, <code>Borders3/liner</code> and <code>Borders4/plane0</code>. <code>original-size/</code> still has every page as it was.</p>
+<p>In the scanned Christmas clips, outlines fade into the white paper over a few pixels, which would leave a pale halo. Each of those pixels is given the colour of the nearby outline, and is made as transparent as it was white.</p>
+<h3 id="what-was-repaired">What was repaired</h3>
+<div class="wide"><table>
+<thead><tr><th>Damage</th><th>Files</th><th>Repair</th></tr></thead>
+<tbody>
+<tr><td>Solid line along the right or bottom edge</td><td>38</td><td>Removed</td></tr>
+<tr><td>Black and white swapped</td><td>10</td><td>Swapped back. In <code>Borders2/flower00</code> only a rectangle in the middle of the page was swapped. <code>Xmas1/decopair</code> was also cropped to its drawing</td></tr>
+<tr><td>Magenta on blue</td><td>3</td><td>Black on white; the drawing was intact</td></tr>
+<tr><td>Scrambled data</td><td>1</td><td>See below</td></tr>
+</tbody>
+</table></div>
+<p><strong><code>Xmas1/decor</code></strong> looked like a barcode. Wherever a row contained a run of identical bytes, every second byte had been replaced by the last byte before the run, and the run had been stored one byte short, sliding the rest of the row 8 pixels left. That pattern suggests a faulty run-length decoder somewhere along the way. Because the damage was regular, it could be undone: of all the ways to read each row as damaged runs and ordinary bytes, the repair picks the simplest one that also fits the row above. Every pixel comes from the file itself. A clean copy of the man on the ladder in <code>Xmas2/lights</code> was used only to check the result and set the proportions.</p>
+<p>Two pictures are incomplete in the originals and can't be fixed: <code>Holiday2/newyear8</code> (a headless body and part of a hat) and probably <code>Holiday2/newsyear</code>.</p>
+<h3 id="the-256-colour-christmas-clips">The 256-colour Christmas clips</h3>
+<p>These were saved by different software. They have no Art Department note, but they do contain an <code>XBMI</code> block, <a href="https://wiki.multimedia.cx/index.php/IFF">defined by Soft-Logik</a>, publisher of the Amiga desktop publishing program PageStream. That suggests they passed through a Soft-Logik product or something compatible. Their archive dates are from December 1996.</p>
+<h3 id="the-eps-files">The EPS files</h3>
+<p>These came from the Macintosh, and unlike the bitmaps they say so. Nearly all name Adobe Illustrator (1.0 beta to 3.0) or FreeHand as their creator, and their creation dates run from 1987 to 1991, with more than half from 1989. The 8-letter names (<code>chrstmsr</code>, <code>hldygrtn</code>) are typical of files squeezed onto MS-DOS, so they probably also passed through a PC. Their archive dates are 28 March 1996.</p>
+<p>Each file also has a "For" field with the registered user of the software. These include design studios and at least one newspaper. They are not proof of authorship: 14 of the border files claim to belong to "Steve Jobs (NeXT)".</p>
+<h3 id="conversion">Conversion</h3>
+<ul>
+<li><strong>Bitmaps:</strong> decoded with a small ILBM reader, resized with a Lanczos filter where the proportions changed, and saved as 1-bit or colour PNG.</li>
+<li><strong>Tracing:</strong> <a href="https://potrace.sourceforge.net/">potrace</a>, from the true pixels where columns had been repeated. Colour pictures are traced as one stacked layer per colour. For the scanned Christmas clips the layers run from light to dark, which keeps stray colours from showing along the edges. <code>Borders2/border58</code> to <code>border61</code> are made of single-pixel checkerboards that tracing would destroy, so their SVGs reproduce each pixel exactly.</li>
+<li><strong>Dotted shading:</strong> an outline tracer has nothing to follow in a patch of single dots, so it drops them or fuses them into worms. Black-and-white pictures with dotted shading are taken apart first (<a href="../tools/dots.py"><code>tools/dots.py</code></a>): isolated dots become small circles, densely dotted areas are traced without joining neighbours, and only the rest is traced as ordinary outlines. Pictures shaded like photographs, such as Liberty's face, have irregular dots that would still come out as swirls, so in 23 of them, chosen by eye, any busy area is treated as dotted too. The same rule spoils fine line art, so it isn't used elsewhere. In 16 colour pictures, each dotted area gets its commonest colour as a flat shape, with the other colours put back on top as dots. The result looks rather like a newspaper's stippled portraits. Turning the dots back into greys was tried and rejected, because it looked blurry and wrong. The <code>svg</code> column in the data files says how each picture was traced.</li>
+<li><strong>EPS:</strong> converted with pstoedit, then framed using the bounding box in each file.</li>
+<li><strong>Checks:</strong> every traced SVG was rendered and compared with its PNG, and every EPS conversion with Ghostscript's rendering of the original. EPS colours are plain RGB conversions, so they look brighter than a simulation of printing inks would.</li>
+</ul>
+<p>To rebuild everything from the Aminet archives:</p>
+<pre>brew install potrace pstoedit ghostscript librsvg sevenzip
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install pillow numpy
+PY=.venv/bin/python tools/run_all.sh</pre>
+<p>This downloads the 13 archives, checks them against <a href="../data/archives.sha256"><code>data/archives.sha256</code></a>, and rebuilds every image, table and contact sheet.</p>
+<p>The analysis, repairs and code were done with Claude, Anthropic's AI model, in Claude Code. The proportions and repairs were reviewed by a person with a good eye for a squashed snowman.</p>
+<h2 id="rights">Rights</h2>
+<p>The artwork is not mine, and I can't grant you a licence to it. These packages have been freely downloadable from Aminet for about thirty years, but their readmes state no licence, and for nearly all of the pictures the artist is unknown. Please keep that in mind before using them commercially.</p>
+<p>The scripts in <code>tools/</code>, and the web pages they generate, are released into the public domain under the <a href="../tools/LICENSE">Unlicense</a>. That covers the code only, not the pictures.</p>
+<p>Eight EPS pictures from <code>pix/eps/holiday</code> are deliberately left out:</p>
+<div class="wide"><table>
+<thead><tr><th>File</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>autmnshd</code>, <code>hrvstcrv</code>, <code>dwminorh</code></td><td>Samples from a design studio, with its advertising in the picture</td></tr>
+<tr><td><code>dwtnksgv</code></td><td>From the same studio, marked "THIS IS NOT Public Domain!"</td></tr>
+<tr><td><code>santsdnr</code>, <code>twohands</code>, <code>brdfprds</code></td><td>Carry a named copyright notice</td></tr>
+<tr><td><code>masks</code></td><td>A real event's flyer, with a telephone number</td></tr>
+</tbody>
+</table></div>
+<p>If you made any of this art, I'd love to credit you, or remove it if you prefer. Please open an issue.</p>
+</main>
+<footer>
+<p>Artwork from <a href="https://aminet.net/">Aminet</a>, by its original and mostly unknown artists. See the <a href="../sheets/readme.xhtml">readme</a> for history, methods and rights.</p>
+</footer>
+</body>
+</html>

@@ -42,3 +42,15 @@ button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-co
 .small .tile { height: 8.5rem; }
 .jump { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; padding: 0; list-style: none; font-size: .92rem; }
 .small .exact { image-rendering: pixelated; }
+.lead { display: inline-block; padding: .7rem 1.1rem; border: 1px solid var(--link); border-radius: 6px; text-decoration: none; }
+.lead:hover { background: var(--link); color: var(--bg); }
+.wide { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .95rem; }
+th, td { padding: .4rem .8rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+pre { overflow-x: auto; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 4px; font-size: .82rem; line-height: 1.4; }
+code { font-size: .9em; }
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--line); }
+.readme ul, .readme ol { max-width: 44rem; }
+.readme h2 { margin-top: 2.4rem; }
+.readme img { max-width: 100%; }
+td:first-child code { white-space: nowrap; }

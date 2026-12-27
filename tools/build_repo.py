@@ -29,6 +29,7 @@ import dots
 from convert import PIXEL_EXACT_COLOR, packed, svg_1bit, svg_pixel_runs
 from enlarged import redraw, undo
 import labels
+import readme
 from ilbm import decode_ilbm, resolve_aspect
 from normalize_odd import CROP, repair
 from pieces import PIXEL_ART, SAME, SHEETS, dot_share, split, svg_exact
@@ -319,7 +320,7 @@ def page(path, title, body, current, depth, body_class='', script=''):
 
     def link(h, t, label=''):
         return f'<a href="{up}{h}"' + (f' title="{label}" aria-label="{label}"' if label else '') + (' aria-current="page"' if h == current else '') + f'>{t}</a>'
-    nav = '\n'.join([link('index.html', 'Overview')]
+    nav = '\n'.join([link('index.html', 'Overview'), link('sheets/readme.xhtml', 'Readme')]
                     + [f'<span class="set" role="group" aria-label="{g}"><span class="dim">{g}</span> ' + ' '.join(link(f'sheets/{s}.xhtml', t, SETS[s]) for s, t in sets.items()) + '</span>'
                        for g, sets in NAV.items()]
                     + [link('sheets/pieces.xhtml', 'Pieces'), link('sheets/repairs.xhtml', 'Before and after')])
@@ -342,7 +343,7 @@ def page(path, title, body, current, depth, body_class='', script=''):
 {body}
 </main>
 <footer>
-<p>Artwork from <a href="https://aminet.net/">Aminet</a>, by its original and mostly unknown artists. See the <a href="{up}README.md">README</a> for history, methods and rights.</p>
+<p>Artwork from <a href="https://aminet.net/">Aminet</a>, by its original and mostly unknown artists. See the <a href="{up}sheets/readme.xhtml">readme</a> for history, methods and rights.</p>
 </footer>
 </body>
 </html>
@@ -420,6 +421,18 @@ def pieces_page(pieces):
     page('sheets/pieces.xhtml', 'Pieces', '\n'.join(body), 'sheets/pieces.xhtml', 1)
 
 
+def readmes_page():
+    """The original Aminet readmes on one page, because websites offer .readme files as downloads."""
+    files = {s: ('eps_' + s[4:]) if s.startswith('eps-') else 'clip_' + s for s in SETS}
+    body = ['<h1>Original readmes</h1>\n<p>The text files that came with the archives on Aminet, just as they are.</p>',
+            '<ul class="jump">' + ''.join(f'<li><a href="#{f}">{s}</a></li>' for s, f in files.items()) + '</ul>']
+    for s, f in files.items():
+        text = open(os.path.join(REPO, 'docs', 'readmes', f + '.readme'), encoding='latin-1').read()
+        text = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]', '', text)  # not allowed in XML
+        body.append(f'<h2 id="{f}">{s}</h2>\n<p><a href="{s}.xhtml">{SETS[s]}</a></p>\n<pre>{escape(text.rstrip())}</pre>')
+    page('sheets/readmes.xhtml', 'Original readmes', '\n'.join(body), 'sheets/readmes.xhtml', 1)
+
+
 def grid(items, cls='grid'):
     return f'<ul class="{cls}">\n' + '\n'.join(items) + '\n</ul>'
 
@@ -453,9 +466,9 @@ def main():
         mine = [r for r in rows + eps if r['set'] == s]
         fig = eps_figure if s.startswith('eps-') else bitmap_figure
         aminet = ('pix/eps/' + s[4:]) if s.startswith('eps-') else 'pix/clip/' + s
-        readme = ('eps_' + s[4:]) if s.startswith('eps-') else 'clip_' + s
+        text = ('eps_' + s[4:]) if s.startswith('eps-') else 'clip_' + s
         body = (f'<h1>{label}</h1>\n<p>{len(mine)} images from <a href="https://aminet.net/package/{aminet}">{aminet}</a> on Aminet. '
-                f'<a href="../docs/readmes/{readme}.readme">Original readme</a>.</p>\n' + grid([fig(r) for r in mine]))
+                f'<a href="readmes.xhtml#{text}">Original readme</a>.</p>\n' + grid([fig(r) for r in mine]))
         page(f'sheets/{s}.xhtml', f'{s}: {label}', body, f'sheets/{s}.xhtml', 1)
         pick = COVER[s]
         r = next(r for r in mine if r['name'] == pick)
@@ -478,10 +491,13 @@ def main():
     page('sheets/repairs.xhtml', 'Before and after', body, 'sheets/repairs.xhtml', 1)
     body = (f'<h1>Aminet clip art, recovered</h1>\n<p>{len(rows) + len(eps)} pieces of 1980s and 1990s clip art from the Amiga file archive Aminet: '
             'page borders, holidays and a great deal of Christmas. Damaged files have been repaired, squashed ones put back in shape, and the bitmaps traced to SVG.</p>\n'
+            '<p><a class="lead" href="sheets/readme.xhtml"><strong>Read the readme</strong><br/>Where the art came from, how it was repaired, technical details and rights</a></p>\n'
             f'<p><a href="sheets/repairs.xhtml">See what was repaired</a>, look through <a href="sheets/pieces.xhtml">the pieces cut from crowded sheets</a>, or browse a set:</p>\n{grid(cards)}')
     page('index.html', 'Aminet clip art, recovered', body, 'index.html', 0)
     details(rows, eps, pieces)
     pieces_page(pieces)
+    page('sheets/readme.xhtml', 'Readme: Aminet clip art, recovered', readme.convert(open(os.path.join(REPO, 'README.md'), encoding='utf-8').read()), 'sheets/readme.xhtml', 1, ' class="readme"')
+    readmes_page()
     page('sheets/view.xhtml', 'Picture', VIEWER, '', 1, ' class="viewer"', '<script src="details.js"></script>\n<script src="view.js"></script>\n')
     shutil.copyfile(os.path.join(REPO, 'tools', 'view.js'), os.path.join(REPO, 'sheets', 'view.js'))
     print('svg', {k: sum(r['svg'] == k for r in rows) for k in ('traced', 'traced, dots kept', 'exact pixels')})
