@@ -31,3 +31,7 @@ button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-co
 .stage img { display: block; }
 .stage .exact { max-width: none; image-rendering: pixelated; }
 .stage .fit { max-width: 100%; max-height: 80vh; }
+#details { margin: 0 0 1rem; font-size: .95rem; }
+#details h2 { font-size: 1rem; margin: .6rem 0 .2rem; }
+#details p { margin: 0; color: var(--dim); }
+#details ul { max-width: 48rem; margin: 0; padding-left: 1.2rem; }

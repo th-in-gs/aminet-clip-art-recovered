@@ -14,9 +14,21 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('back').href = set + '.xhtml#' + name;
   document.getElementById('file').href = '../' + path;
 
+  var detail = (window.DETAILS || {})[set + '/' + name] || { about: '', changes: [] };
+  document.getElementById('about').textContent = detail.about;
+  var isEps = set.indexOf('eps-') === 0;
+  document.getElementById('changes-title').hidden = isEps;
+  if (!isEps) {
+    (detail.changes.length ? detail.changes : ['Nothing. This picture is just as it was stored.']).forEach(function (text) {
+      var li = document.createElementNS('http://www.w3.org/1999/xhtml', 'li');
+      li.textContent = text;
+      document.getElementById('changes').appendChild(li);
+    });
+  }
+
   var forms = document.getElementById('forms');
-  if (set.indexOf('eps-') !== 0) {
-    [['original-size', 'Original size'], ['corrected-size', 'Corrected']].concat(folder === 'as-found' ? [['as-found', 'As found']] : []).forEach(function (f) {
+  if (!isEps) {
+    [['original-size', 'Original size'], ['corrected-size', 'Corrected']].concat(detail.found ? [['as-found', 'As found']] : []).forEach(function (f) {
       var a = document.createElementNS('http://www.w3.org/1999/xhtml', 'a');
       a.textContent = f[1];
       a.href = 'view.xhtml?' + f[0] + '/' + set + '/' + name + '.png';

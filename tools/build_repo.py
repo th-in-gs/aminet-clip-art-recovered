@@ -21,7 +21,7 @@ from PIL import Image
 
 from enlarged import redraw, undo
 from ilbm import decode_ilbm, resolve_aspect
-from normalize_odd import repair
+from normalize_odd import CROP, repair
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.environ.get('CLIPART_WORK') or os.path.join(REPO, 'build')
@@ -129,6 +129,73 @@ def eps_rows():
         rows.append(dict(set=s, name=name, vector='yes' if r['status'] == 'ok' else 'no (photograph)', software=field('Creator'),
                          created='19%s-%02d-%02d' % (date[3], int(date[1]), int(date[2])) if date else '', preview_width=w, preview_height=h))
     return rows
+
+
+REPAIR_TEXT = {
+    'edge line removed': 'A stray solid line along the edge of the picture was removed.',
+    'black and white swapped back': 'Black and white were swapped in the file. They have been swapped back.',
+    'wrong colours fixed': 'The file showed the drawing in magenta on blue. It is now black on white.',
+    'scrambled data repaired': "The picture data was scrambled: repeated bytes had been overwritten, and parts of each row had slid sideways. It was rebuilt from the file's own data.",
+}
+REPEAT_TEXT = {
+    'every column doubled': 'Every column of pixels had been doubled, which left stepped edges. The original size has the true pixels. The SVG is traced from those, and the corrected version is drawn from the SVG.',
+    'widened 1.5 times': 'The picture had been widened 1.5 times by repeating every other column, which left stepped edges. The original size has the true pixels. The SVG is traced from those, and the corrected version is drawn from the SVG.',
+}
+SHAPE_TEXT = {
+    'measured': 'Measured from the picture', 'from the file header': 'Based on the pixel shape stored in the file, which the picture supports',
+    'by eye': 'Judged by eye', 'from line thickness': 'Estimated from the thickness of the pen lines, then checked by eye',
+    'from small round details': 'Estimated from small round details, then checked by eye',
+}
+
+
+def plain(note):
+    """Turn working shorthand such as '1.09 too narrow' or '0.86-0.88 wide' into percentages."""
+    def percent(m):
+        off = sorted({round(abs(float(v) - 1) * 100) for v in m[1].split('-')})
+        side = m[2] or ('too wide' if float(m[1].split('-')[0]) > 1 else 'too narrow')
+        return '–'.join(map(str, off)) + '% ' + side
+    note = re.sub(r'(\d\.\d+(?:-\d\.\d+)?) (?:(too wide|too narrow)|wide)', percent, note)
+    note = re.sub(r' \(([^()]*%[^()]*)\)', r', which showed it was \1', note)
+    return re.sub(r'(\d)x(\d)', r'\1×\2', re.sub(r'(\d) x (\d)', r'\1×\2', note))
+
+
+def changes(r):
+    """Plain-language list of what was corrected in one bitmap, for the viewer."""
+    out = [REPAIR_TEXT[x] for x in r['repair'].split('; ') if x]
+    if f"{r['set']}/{r['name']}" in CROP:
+        out.append('The large empty area around the drawing was cropped away.')
+    if r['repeated_pixels']:
+        out.append(REPEAT_TEXT[r['repeated_pixels']])
+    if r['proportions'] != 'unchanged':
+        # compare with the stored shape; a cropped picture has to be compared with its cropped size
+        w, h = (r['stored_width'], r['stored_height']) if r['repeated_pixels'] else (r['original_width'], r['original_height'])
+        k = r['corrected_width'] * h / (r['corrected_height'] * w)
+        text = f"Proportions corrected: now {abs(k - 1) * 100:.0f}% {'wider' if k > 1 else 'narrower'} for its height. {SHAPE_TEXT[r['proportions']]}"
+        note = r['proportions_note']
+        if r['proportions'] == 'from the file header':
+            note = note.split(': ', 1)[1]
+        elif r['proportions'] in ('measured', 'by eye'):
+            note = note.split(';')[0]
+        else:
+            note = ''
+        out.append(text + (f': {plain(note)}.' if note else '.'))
+    return out
+
+
+def details(rows, eps):
+    """Data for the viewer. A script rather than JSON, so that it also loads from disk."""
+    data = {}
+    for r in rows:
+        d = dict(about=f"Stored in the Amiga file at {r['stored_width']}×{r['stored_height']} pixels.", changes=changes(r))
+        if r['repair'] or r['repeated_pixels']:
+            d['found'] = 1
+        data[f"{r['set']}/{r['name']}"] = d
+    for r in eps:
+        soft = r['software'].replace('(TM)', '').replace('®', '')
+        about = ('Converted from EPS vector art' if r['vector'] == 'yes' else 'A photograph stored in an EPS file') + (f', made with {soft}' if soft else '')
+        data[f"{r['set']}/{r['name']}"] = dict(about=about + (f" and dated {r['created']}." if r['created'] else '.'), changes=[])
+    with open(os.path.join(REPO, 'sheets', 'details.js'), 'w', encoding='utf-8') as fh:
+        fh.write('var DETAILS = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + ';\n')
 
 
 def page(path, title, body, current, depth, body_class='', script=''):
@@ -267,7 +334,8 @@ def main():
             'page borders, holidays and a great deal of Christmas. Damaged files have been repaired, squashed ones put back in shape, and the bitmaps traced to SVG.</p>\n'
             f'<p><a href="sheets/repairs.xhtml">See what was repaired</a>, or browse a set:</p>\n{grid(cards)}')
     page('index.html', 'Aminet clip art, recovered', body, 'index.html', 0)
-    page('sheets/view.xhtml', 'Picture', VIEWER, '', 1, ' class="viewer"', '<script src="view.js"></script>\n')
+    details(rows, eps)
+    page('sheets/view.xhtml', 'Picture', VIEWER, '', 1, ' class="viewer"', '<script src="details.js"></script>\n<script src="view.js"></script>\n')
     shutil.copyfile(os.path.join(REPO, 'tools', 'view.js'), os.path.join(REPO, 'sheets', 'view.js'))
     print('bitmaps', len(rows), 'eps', len(eps), 'proportions corrected', len(shape), 'repaired', len(fixed), 'both', len([r for r in shape if r in fixed]))
 
@@ -284,6 +352,11 @@ VIEWER = '''<div class="toolbar">
 <div><a id="back" href="../index.html">Back to contact sheet</a><a id="file" href="../index.html">Image file</a></div>
 <span class="dim" id="info" role="status"></span>
 </div>
+<section id="details">
+<p id="about"></p>
+<h2 id="changes-title">What was corrected</h2>
+<ul id="changes"></ul>
+</section>
 <div class="stage" tabindex="0" role="region" aria-label="Picture"><img id="picture" alt=""/></div>
 <noscript><p>This viewer needs JavaScript. The image files are in the repository folders.</p></noscript>'''
 
