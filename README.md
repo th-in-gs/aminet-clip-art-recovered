@@ -37,7 +37,7 @@ The 744 bitmaps each come in three forms, with the same name in each folder:
 | [`corrected-size/`](corrected-size) | The same picture in its true proportions, on a transparent background (PNG). For 239 of the 744 only the [background](#transparent-pages) changed. Wide blank margins are [cropped](#cropping-and-pieces) from 298 of them |
 | [`vector/`](vector) | The corrected picture traced as vector art (SVG) |
 
-The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in `vector/eps-borders` and `vector/eps-holiday`, with PNG versions in [`preview/`](preview). One of them, `eps-holiday/tree`, is a photograph and has only a PNG.
+The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in `vector/eps-borders` and `vector/eps-holiday`, with PNG versions in [`preview/`](preview). Both have transparent backgrounds; white that is part of the drawing stays solid. One of them, `eps-holiday/tree`, is a photograph and has only a PNG, with its background.
 
 Also here:
 

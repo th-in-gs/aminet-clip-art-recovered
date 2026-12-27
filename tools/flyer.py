@@ -235,10 +235,6 @@ def borders(folder):
     for name, (src, box) in MOTIFS.items():
         im = Image.open(os.path.join(REPO, src + '.png')).convert('RGBA')
         im = im.crop(box) if box else im
-        if src.startswith('preview'):  # black on solid white
-            clear = Image.new('RGBA', im.size)
-            clear.putalpha(im.convert('L').point(lambda v: 255 - v))
-            im = clear
         im = im.crop(im.getchannel('A').getbbox())
         im.thumbnail((112, 112), Image.LANCZOS)
         out = Image.new('RGBA', (cell * 3, cell * 3))

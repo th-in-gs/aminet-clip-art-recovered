@@ -40,7 +40,7 @@ figure { margin: 0; }
 a.tile { text-decoration: none; }
 a.tile:hover { background: #fff; }
 .tile img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
-.tile img[src*="preview/"], .masthead img[src*="preview/"] { mix-blend-mode: multiply; }
+.tile img[src$="preview/eps-holiday/tree.png"] { mix-blend-mode: multiply; } /* a photograph, on solid white */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 figcaption { margin-top: .5rem; font-size: .85rem; line-height: 1.4; text-align: center; overflow-wrap: anywhere; }
 figcaption strong { font-size: 1rem; }

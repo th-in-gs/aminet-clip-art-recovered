@@ -67,7 +67,7 @@ def convert_one(task):
             row.update(status='raster-only', svg_bytes=0, png_bytes=os.path.getsize(out_png), paths=0,
                        notes='EPS contains an embedded raster image, not vector paths; PNG rendered with Ghostscript at 150 dpi; no SVG produced')
         else:
-            subprocess.run(['rsvg-convert', '-w', '900', '-b', 'white', '-o', out_png, out_svg], check=True,
+            subprocess.run(['rsvg-convert', '-w', '900', '-o', out_png, out_svg], check=True,  # transparent, but for any white in the drawing itself
                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=120)
             row.update(status='ok', svg_bytes=os.path.getsize(out_svg), png_bytes=os.path.getsize(out_png),
                        svg_width=wpx, svg_height=hpx, viewBox=vb.strip(), paths=npaths, notes=log.replace('\n', ' | ')[:300])
