@@ -215,7 +215,7 @@ def eps_rows():
     return rows
 
 
-VERSION_NAMES = {'original-size': 'Original size', 'corrected-size': 'Corrected', 'as-found': 'As found'}
+VERSION_NAMES = {'original-size': 'Original', 'corrected-size': 'Corrected', 'as-found': 'As found'}
 REPAIR_TEXT = {
     'edge line removed': 'A stray solid line along the edge of the picture was removed.',
     'black and white swapped back': 'Black and white were swapped in the file. They have been swapped back.',
@@ -223,8 +223,8 @@ REPAIR_TEXT = {
     'scrambled data repaired': "The picture data was scrambled: repeated bytes had been overwritten, and parts of each row had slid sideways. It was rebuilt from the file's own data.",
 }
 REPEAT_TEXT = {
-    'every column doubled': 'Every column of pixels had been doubled, which left stepped edges. The original size has the true pixels. The SVG is traced from those, and the corrected version is drawn from the SVG.',
-    'widened 1.5 times': 'The picture had been widened 1.5 times by repeating every other column, which left stepped edges. The original size has the true pixels. The SVG is traced from those, and the corrected version is drawn from the SVG.',
+    'every column doubled': 'Every column of pixels had been doubled, which left stepped edges. The original version has the true pixels. The SVG is traced from those, and the corrected version is drawn from the SVG.',
+    'widened 1.5 times': 'The picture had been widened 1.5 times by repeating every other column, which left stepped edges. The original version has the true pixels. The SVG is traced from those, and the corrected version is drawn from the SVG.',
 }
 SHAPE_TEXT = {
     'measured': 'Measured from the picture', 'from the file header': 'Based on the pixel shape stored in the file, which the picture supports',
@@ -269,7 +269,7 @@ def changes(r):
         out.append(f"The {'plain coloured' if f in clear.PAGES else 'white'} page around the drawing was made transparent. White inside the drawing is still solid"
                    + (', except in gaps you would see through.' if f in clear.GAPS else '.'))
     if r['label_removed']:
-        out.append(f"The label “{r['label_removed']}” beside the artwork was removed. The original-size version still has it.")
+        out.append(f"The label “{r['label_removed']}” beside the artwork was removed. The original version still has it.")
     if r['margins_cropped']:
         gone = 1 - r['corrected_width'] * r['corrected_height'] / (r['uncropped_width'] * r['uncropped_height'])
         out.append(f'Blank margins cropped, {gone * 100:.0f}% of the area.')
