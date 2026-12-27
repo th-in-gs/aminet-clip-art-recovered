@@ -12,7 +12,8 @@ document.addEventListener('DOMContentLoaded', function () {
   document.title = name + ' (' + set + ')';
   document.getElementById('name').textContent = set + '/' + name;
   document.getElementById('back').href = set + '.xhtml#' + name;
-  document.getElementById('file').href = '../' + path;
+  var fileLink = document.getElementById('file');
+  fileLink.href = '../' + path;
 
   var detail = (window.DETAILS || {})[set + '/' + name] || { about: '', changes: [] };
   document.getElementById('about').textContent = detail.about;
@@ -33,8 +34,38 @@ document.addEventListener('DOMContentLoaded', function () {
       a.textContent = f[1];
       a.href = 'view.xhtml?' + f[0] + '/' + set + '/' + name + '.png';
       if (f[0] === folder) { a.setAttribute('aria-current', 'page'); }
+      a.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+        event.preventDefault();
+        show(f[0], a);
+      });
       forms.appendChild(a);
     });
+  }
+
+  // Swap to another version in place, keeping the zoom and the part of the picture in view.
+  var latest = 0;
+  function show(newFolder, link) {
+    var newPath = newFolder + '/' + set + '/' + name + '.png';
+    var ticket = ++latest;
+    var next = new Image();
+    next.onload = function () {
+      if (ticket !== latest) { return; }
+      var stage = img.parentNode;
+      var x = (stage.scrollLeft + stage.clientWidth / 2) / stage.scrollWidth;
+      var y = (stage.scrollTop + stage.clientHeight / 2) / stage.scrollHeight;
+      img.addEventListener('load', function () {
+        stage.scrollLeft = x * stage.scrollWidth - stage.clientWidth / 2;
+        stage.scrollTop = y * stage.scrollHeight - stage.clientHeight / 2;
+      }, { once: true });
+      img.src = '../' + newPath;
+      fileLink.href = '../' + newPath;
+      Array.prototype.forEach.call(forms.children, function (a) { a.removeAttribute('aria-current'); });
+      link.setAttribute('aria-current', 'page');
+      try { history.replaceState(null, '', 'view.xhtml?' + newPath); } catch (e) { /* not allowed on pages opened from disk */ }
+    };
+    next.onerror = function () { if (ticket === latest) { info.textContent = 'This picture could not be loaded.'; } };
+    next.src = '../' + newPath;
   }
 
   function apply() {

@@ -239,19 +239,11 @@ def img(src, w, h, alt):
 def bitmap_figure(r):
     f = f"{r['set']}/{r['name']}"
     size = f"{r['original_width']}×{r['original_height']}"
-    notes = []
     if (r['original_width'], r['original_height']) != (r['corrected_width'], r['corrected_height']):
         size += f" → {r['corrected_width']}×{r['corrected_height']}"
-    if r['repeated_pixels']:
-        notes.append('Repeated pixels removed')
-    if r['proportions'] != 'unchanged':
-        notes.append(f"Proportions corrected ({r['proportions']})")
-    if r['repair']:
-        notes.append(r['repair'].capitalize())
     desc = f" · {escape(r['description'])}" if r['description'] else ''
-    note = f'<br/>{escape("; ".join(notes))}' if notes else ''
     return (f'<li id="{r["name"]}"><figure>{img("corrected-size/" + f + ".png", r["corrected_width"], r["corrected_height"], r["description"] or r["name"])}'
-            f'<figcaption><strong>{r["name"]}</strong>{desc}<br/><span class="dim">{size}{note}</span>'
+            f'<figcaption><strong>{r["name"]}</strong>{desc}<br/><span class="dim">{size}</span>'
             f'<span class="links"><a href="view.xhtml?original-size/{f}.png">Original size</a><a href="view.xhtml?corrected-size/{f}.png">Corrected</a>'
             f'<a href="../vector/{f}.svg">SVG</a></span></figcaption></figure></li>')
 
