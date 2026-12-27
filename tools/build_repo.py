@@ -433,6 +433,29 @@ def readmes_page():
     page('sheets/readmes.xhtml', 'Original readmes', '\n'.join(body), 'sheets/readmes.xhtml', 1)
 
 
+SHOWCASE = [['Borders2/circle_flowers', 'ChristmasClip2/Penguin', 'Borders3/owlhoot', 'Holiday1/halloween08'],
+            ['ChristmasClip1/HotAirBalloon', 'Xmas2/santa06', 'Borders4/teddy4', 'Borders1/border21', 'ChristmasClip2/Cat'],
+            ['Xmas1/bird', 'ChristmasClip1/Rein', 'ChristmasClip1/BearBaby', 'Borders3/liner']]
+
+
+def showcase():
+    """The picture at the top of the README, on white so that it also works in dark mode."""
+    w, gap, y, rows = 1720, 50, 50, []
+    for names in SHOWCASE:
+        ims = [Image.open(os.path.join(REPO, 'corrected-size', n + '.png')).convert('RGBA') for n in names]
+        h = round((w - gap * (len(ims) + 1)) / sum(i.width / i.height for i in ims))
+        rows.append((y, h, ims))
+        y += h + gap
+    out = Image.new('RGB', (w, y), 'white')
+    for y, h, ims in rows:
+        x = gap
+        for i in ims:
+            i = i.resize((round(i.width * h / i.height), h), Image.LANCZOS)
+            out.paste(i, (x, y), i)
+            x += i.width + gap
+    out.quantize(128, dither=Image.Dither.NONE).save(os.path.join(REPO, 'docs', 'examples', 'showcase.png'), optimize=True)
+
+
 def grid(items, cls='grid'):
     return f'<ul class="{cls}">\n' + '\n'.join(items) + '\n</ul>'
 
@@ -484,20 +507,21 @@ def main():
     only = [r for r in shape if r not in drama]
     wide = [r for r in rows if r['repeated_pixels'] and r not in drama + only]
     body = ('<h1>Before and after</h1>\n<p>Every picture that was changed. Left: as stored in the Amiga file. Right: the version published here.</p>\n'
-            f'<h2>Damaged pictures ({len(drama)})</h2>\n{grid([pair_figure(r) for r in drama], "grid pairs")}\n'
             f'<h2>Corrected proportions ({len(only)})</h2>\n{grid([pair_figure(r) for r in only], "grid pairs")}\n'
             f'<h2 id="repeated">Repeated pixels ({len(wide)})</h2>\n<p>These look alike at this size. Open them, or zoom in, to see the stepped edges on the left become smooth on the right.</p>\n{grid([pair_figure(r) for r in wide], "grid pairs")}\n'
+            f'<h2>Damaged pictures ({len(drama)})</h2>\n{grid([pair_figure(r) for r in drama], "grid pairs")}\n'
             f'<h2>Stray edge lines ({len(lines)})</h2>\n{grid([pair_figure(r) for r in lines], "grid pairs")}')
     page('sheets/repairs.xhtml', 'Before and after', body, 'sheets/repairs.xhtml', 1)
     body = (f'<h1>Aminet clip art, recovered</h1>\n<p>{len(rows) + len(eps)} pieces of 1980s and 1990s clip art from the Amiga file archive Aminet: '
-            'page borders, holidays and a great deal of Christmas. Damaged files have been repaired, squashed ones put back in shape, and the bitmaps traced to SVG.</p>\n'
-            '<p><a class="lead" href="sheets/readme.xhtml"><strong>Read the readme</strong><br/>Where the art came from, how it was repaired, technical details and rights</a></p>\n'
-            f'<p><a href="sheets/repairs.xhtml">See what was repaired</a>, look through <a href="sheets/pieces.xhtml">the pieces cut from crowded sheets</a>, or browse a set:</p>\n{grid(cards)}')
+            'page borders, blank signs, holidays and a great deal of Christmas. Every picture is a PNG, and all but one are also vector art (SVG) that stays sharp at any size.</p>\n'
+            '<p><a class="lead" href="sheets/readme.xhtml"><strong>Read the readme</strong><br/>Where the art came from, what was done to it, rights and technical details</a></p>\n'
+            f'<p><a href="sheets/repairs.xhtml">See pictures before and after</a>, look through <a href="sheets/pieces.xhtml">the pieces cut from crowded sheets</a>, or browse a set:</p>\n{grid(cards)}')
     page('index.html', 'Aminet clip art, recovered', body, 'index.html', 0)
     details(rows, eps, pieces)
     pieces_page(pieces)
     page('sheets/readme.xhtml', 'Readme: Aminet clip art, recovered', readme.convert(open(os.path.join(REPO, 'README.md'), encoding='utf-8').read()), 'sheets/readme.xhtml', 1, ' class="readme"')
     readmes_page()
+    showcase()
     page('sheets/view.xhtml', 'Picture', VIEWER, '', 1, ' class="viewer"', '<script src="details.js"></script>\n<script src="view.js"></script>\n')
     shutil.copyfile(os.path.join(REPO, 'tools', 'view.js'), os.path.join(REPO, 'sheets', 'view.js'))
     print('svg', {k: sum(r['svg'] == k for r in rows) for k in ('traced', 'traced, dots kept', 'exact pixels')})
