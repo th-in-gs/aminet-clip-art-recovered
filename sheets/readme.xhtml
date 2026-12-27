@@ -52,7 +52,7 @@
 <tr><td><code>vector/</code></td><td>The corrected picture traced as vector art (SVG)</td></tr>
 </tbody>
 </table></div>
-<p>The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in <code>vector/eps-borders</code> and <code>vector/eps-holiday</code>, with PNG versions in <code>preview/</code>. Both have transparent backgrounds; white that is part of the drawing stays solid. One of them, <code>eps-holiday/tree</code>, is a photograph and has only a PNG, with its background.</p>
+<p>The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in <code>vector/eps-borders</code> and <code>vector/eps-holiday</code>, with PNG versions in <code>preview/</code>. Both have <a href="#transparent-pages">transparent backgrounds</a>. One of them, <code>eps-holiday/tree</code>, is a photograph and has only a PNG, with its background.</p>
 <p>Also here:</p>
 <ul>
 <li><code>pieces/</code>: 346 separate pictures cut from 27 crowded sheets, each as PNG and SVG (<a href="pieces.xhtml">browse them</a>)</li>
@@ -61,7 +61,7 @@
 <li><a href="readmes.xhtml"><code>docs/readmes/</code></a>: the original Aminet readmes</li>
 <li><code>tools/</code>: the code that made all this</li>
 </ul>
-<p>In <code>corrected-size/</code>, <code>vector/</code> and <code>pieces/</code>, black-and-white pictures are black on transparent, with no white at all, so put them on something light. Colour pictures have a transparent page, while <a href="#transparent-pages">white inside the drawing stays solid</a>. In <code>original-size/</code> every picture still has its background. The SVGs of the 256-colour Christmas clips and a few heavily dotted pictures are large, up to 4.5 MB; the PNGs are often the better choice for those.</p>
+<p>In <code>corrected-size/</code>, <code>vector/</code>, <code>pieces/</code> and <code>preview/</code>, black-and-white pictures are black on transparent, with no white at all, so put them on something light. Colour pictures have a transparent page, while <a href="#transparent-pages">white inside the drawing stays solid</a>. In <code>original-size/</code> every picture still has its background. The SVGs of the 256-colour Christmas clips and a few heavily dotted pictures are large, up to 4.5 MB; the PNGs are often the better choice for those.</p>
 <h2 id="where-it-came-from">Where it came from</h2>
 <p>Aminet grew out of an Amiga FTP archive started by Swiss computer science students, and has been <a href="https://wiki.aminet.net/The_history_of_Aminet">run under that name since the early 1990s</a>. It reached people without internet access through bulletin boards and CD-ROMs. It is still online, which is why any of this survives.</p>
 <p>Most of these pictures are older than their time on the Amiga. They were drawn or scanned for early desktop publishing on the Macintosh and the PC, passed from collection to collection, and arrived on Aminet in the mid-1990s with the artists' names long gone.</p>
@@ -145,6 +145,7 @@ Just send me a little mail !</p>
 <h3 id="transparent-pages">Transparent pages</h3>
 <p>The Amiga files have no transparency: a header field for it exists, but none of these files uses it. In the black-and-white pictures all white has been made transparent. Clearing only the page would have been unreliable there, because many outlines have breaks in them.</p>
 <p>In 73 colour pictures the page around the drawing has been made transparent (<a href="../tools/clear.py"><code>tools/clear.py</code></a>). White joined to the edge of the page is cleared, and white enclosed by the drawing, such as snow, faces and blank panels, stays solid. Two things were set by eye: which enclosed patches are really gaps, such as ribbon loops and the space between a sledge's runners, and where a broken outline had to be closed to keep the page from leaking in.</p>
+<p>The EPS pictures never had a page, but 75 of the black-and-white ones had white shapes laid over black ones to make the gaps. Those have been cut out of the black (<a href="../tools/cutout.py"><code>tools/cutout.py</code></a>), so they are black on transparent too. In the EPS pictures with greys or colours, white that was drawn stays solid.</p>
 <p>Seven pictures had a coloured page instead of a white one: four bursts, <code>Borders3/jet</code>, <code>Borders3/liner</code> and <code>Borders4/plane0</code>. <code>original-size/</code> still has every page as it was.</p>
 <p>In the scanned Christmas clips, outlines fade into the white paper over a few pixels, which would leave a pale halo. Each of those pixels is given the colour of the nearby outline, and is made as transparent as it was white.</p>
 <h3 id="cropping-and-pieces">Cropping and pieces</h3>
@@ -201,7 +202,7 @@ Just send me a little mail !</p>
 <h3 id="rebuilding">Rebuilding</h3>
 <p>To rebuild everything from the Aminet archives:</p>
 <pre>brew install potrace pstoedit ghostscript librsvg sevenzip
-python3 -m venv .venv &amp;&amp; .venv/bin/pip install pillow numpy
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install pillow numpy skia-pathops
 PY=.venv/bin/python tools/run_all.sh</pre>
 <p>This downloads the 13 archives, checks them against <a href="../data/archives.sha256"><code>data/archives.sha256</code></a>, and rebuilds every image, table and contact sheet.</p>
 <h2 id="credits">Credits</h2>

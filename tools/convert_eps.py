@@ -8,6 +8,8 @@ import sys
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+from cutout import cut_out_white
+
 ROOT = os.environ.get('CLIPART_WORK') or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'build')
 SETS = [('borders', 'extracted/borders/EPS_Images/borders', 'pix/eps/borders'),
         ('holiday', 'extracted/holiday/EPS_Images/holiday', 'pix/eps/holiday')]
@@ -67,7 +69,12 @@ def convert_one(task):
             row.update(status='raster-only', svg_bytes=0, png_bytes=os.path.getsize(out_png), paths=0,
                        notes='EPS contains an embedded raster image, not vector paths; PNG rendered with Ghostscript at 150 dpi; no SVG produced')
         else:
-            subprocess.run(['rsvg-convert', '-w', '900', '-o', out_png, out_svg], check=True,  # transparent, but for any white in the drawing itself
+            with open(out_svg, encoding='utf-8', errors='surrogateescape') as fh:
+                cut = cut_out_white(fh.read())
+            if cut:
+                with open(out_svg, 'w', encoding='utf-8', errors='surrogateescape') as fh:
+                    fh.write(cut)
+            subprocess.run(['rsvg-convert', '-w', '900', '-o', out_png, out_svg], check=True,  # transparent, but for white in drawings with greys or colours
                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=120)
             row.update(status='ok', svg_bytes=os.path.getsize(out_svg), png_bytes=os.path.getsize(out_png),
                        svg_width=wpx, svg_height=hpx, viewBox=vb.strip(), paths=npaths, notes=log.replace('\n', ' | ')[:300])

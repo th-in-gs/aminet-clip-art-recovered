@@ -1,6 +1,6 @@
 #!/bin/sh
 # Download the archives from Aminet and rebuild everything in this repository.
-# Needs: python3 with Pillow + numpy, 7zz (7-Zip), potrace, pstoedit, ghostscript, librsvg, curl.
+# Needs: python3 with Pillow + numpy + skia-pathops, 7zz (7-Zip), potrace, pstoedit, ghostscript, librsvg, curl.
 # Working files go to build/ (ignored by git).
 set -eu
 cd "$(dirname "$0")/.."

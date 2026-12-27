@@ -37,7 +37,7 @@ The 744 bitmaps each come in three forms, with the same name in each folder:
 | [`corrected-size/`](corrected-size) | The same picture in its true proportions, on a transparent background (PNG). For 239 of the 744 only the [background](#transparent-pages) changed. Wide blank margins are [cropped](#cropping-and-pieces) from 298 of them |
 | [`vector/`](vector) | The corrected picture traced as vector art (SVG) |
 
-The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in `vector/eps-borders` and `vector/eps-holiday`, with PNG versions in [`preview/`](preview). Both have transparent backgrounds; white that is part of the drawing stays solid. One of them, `eps-holiday/tree`, is a photograph and has only a PNG, with its background.
+The 139 EPS pictures were vector art from the start, so they have no original bitmap. They are in `vector/eps-borders` and `vector/eps-holiday`, with PNG versions in [`preview/`](preview). Both have [transparent backgrounds](#transparent-pages). One of them, `eps-holiday/tree`, is a photograph and has only a PNG, with its background.
 
 Also here:
 
@@ -47,7 +47,7 @@ Also here:
 - [`docs/readmes/`](docs/readmes): the original Aminet readmes
 - [`tools/`](tools): the code that made all this
 
-In `corrected-size/`, `vector/` and `pieces/`, black-and-white pictures are black on transparent, with no white at all, so put them on something light. Colour pictures have a transparent page, while [white inside the drawing stays solid](#transparent-pages). In `original-size/` every picture still has its background. The SVGs of the 256-colour Christmas clips and a few heavily dotted pictures are large, up to 4.5 MB; the PNGs are often the better choice for those.
+In `corrected-size/`, `vector/`, `pieces/` and `preview/`, black-and-white pictures are black on transparent, with no white at all, so put them on something light. Colour pictures have a transparent page, while [white inside the drawing stays solid](#transparent-pages). In `original-size/` every picture still has its background. The SVGs of the 256-colour Christmas clips and a few heavily dotted pictures are large, up to 4.5 MB; the PNGs are often the better choice for those.
 
 ## Where it came from
 
@@ -161,6 +161,8 @@ The Amiga files have no transparency: a header field for it exists, but none of 
 
 In 73 colour pictures the page around the drawing has been made transparent ([`tools/clear.py`](tools/clear.py)). White joined to the edge of the page is cleared, and white enclosed by the drawing, such as snow, faces and blank panels, stays solid. Two things were set by eye: which enclosed patches are really gaps, such as ribbon loops and the space between a sledge's runners, and where a broken outline had to be closed to keep the page from leaking in.
 
+The EPS pictures never had a page, but 75 of the black-and-white ones had white shapes laid over black ones to make the gaps. Those have been cut out of the black ([`tools/cutout.py`](tools/cutout.py)), so they are black on transparent too. In the EPS pictures with greys or colours, white that was drawn stays solid.
+
 Seven pictures had a coloured page instead of a white one: four bursts, `Borders3/jet`, `Borders3/liner` and `Borders4/plane0`. `original-size/` still has every page as it was.
 
 In the scanned Christmas clips, outlines fade into the white paper over a few pixels, which would leave a pale halo. Each of those pixels is given the colour of the nearby outline, and is made as transparent as it was white.
@@ -235,7 +237,7 @@ To rebuild everything from the Aminet archives:
 
 ```sh
 brew install potrace pstoedit ghostscript librsvg sevenzip
-python3 -m venv .venv && .venv/bin/pip install pillow numpy
+python3 -m venv .venv && .venv/bin/pip install pillow numpy skia-pathops
 PY=.venv/bin/python tools/run_all.sh
 ```
 
