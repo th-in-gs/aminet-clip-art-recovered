@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="28" viewBox="0 0 36 28" shape-rendering="crispEdges">
-<title>Borders3/misc7, piece 44 (every pixel reproduced, from Aminet ILBM)</title>
-<path fill="#000000" d="M30 4h2v1h-2zM29 5h1v1h-1zM31 5h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM11 7h15v1h-15zM29 7h1v1h-1zM9 8h2v1h-2zM27 8h2v1h-2zM8 9h1v1h-1zM25 9h2v1h-2zM7 10h1v1h-1zM14 10h11v1h-11zM6 11h1v1h-1zM13 11h1v1h-1zM5 12h1v2h-1zM12 12h1v4h-1zM4 14h1v5h-1zM12 16h4v1h-4zM12 17h1v2h-1zM16 17h1v1h-1zM17 18h1v3h-1zM5 19h1v2h-1zM13 19h2v1h-2zM6 21h1v1h-1zM16 21h1v1h-1zM7 22h1v1h-1zM15 22h1v1h-1zM8 23h7v1h-7z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="28" viewBox="0 0 36 28">
+<title>Borders3/misc7, piece 44 (traced from Aminet ILBM)</title>
+<g fill="#000000" fill-rule="evenodd" transform="translate(0,28) scale(0.1,-0.1)">
+<path d="M280 224 c-15 -8 -55 -14 -98 -14 -71 0 -76 -2 -108 -34 -39 -39 -43
+-72 -13 -110 15 -19 30 -26 53 -26 59 0 88 63 35 77 -14 4 -19 12 -17 27 3 18
+11 22 65 26 60 5 111 29 121 58 5 15 -6 14 -38 -4z m30 1 c0 -18 -71 -45 -116
+-45 -33 0 -56 -5 -63 -14 -14 -17 -11 -79 4 -81 6 -1 7 0 3 2 -14 8 -8 23 7
+23 9 0 18 -7 21 -15 17 -44 -72 -64 -100 -23 -24 34 -19 66 13 99 27 27 35 29
+103 29 43 0 83 6 98 14 31 17 30 17 30 11z"/>
+</g>
 </svg>

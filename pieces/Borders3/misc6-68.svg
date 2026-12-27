@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="31" height="32" viewBox="0 0 31 32" shape-rendering="crispEdges">
-<title>Borders3/misc6, piece 68 (every pixel reproduced, from Aminet ILBM)</title>
-<path fill="#000000" d="M12 4h7v1h-7zM10 5h2v1h-2zM19 5h2v1h-2zM8 6h2v1h-2zM21 6h2v1h-2zM7 7h1v1h-1zM23 7h1v1h-1zM6 8h1v2h-1zM24 8h1v2h-1zM5 10h1v2h-1zM25 10h1v2h-1zM9 11h4v1h-4zM19 11h4v1h-4zM4 12h1v8h-1zM8 12h1v1h-1zM13 12h1v1h-1zM18 12h1v1h-1zM23 12h1v1h-1zM26 12h1v8h-1zM10 13h3v1h-3zM14 13h1v1h-1zM17 13h1v4h-1zM19 13h4v1h-4zM10 14h2v1h-2zM19 14h2v1h-2zM14 15h1v1h-1zM13 17h1v1h-1zM18 17h1v2h-1zM12 19h1v1h-1zM14 19h2v1h-2zM17 19h1v3h-1zM19 19h1v1h-1zM5 20h1v2h-1zM20 20h1v2h-1zM25 20h1v2h-1zM12 21h1v1h-1zM15 21h1v1h-1zM6 22h1v2h-1zM14 22h5v1h-5zM24 22h1v2h-1zM11 23h1v1h-1zM15 23h3v1h-3zM20 23h1v1h-1zM7 24h1v1h-1zM23 24h1v1h-1zM8 25h2v1h-2zM21 25h2v1h-2zM10 26h2v1h-2zM19 26h2v1h-2zM12 27h7v1h-7z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="31" height="32" viewBox="0 0 31 32">
+<title>Borders3/misc6, piece 68 (traced from Aminet ILBM)</title>
+<g fill="#000000" fill-rule="evenodd" transform="translate(0,32) scale(0.1,-0.1)">
+<path d="M98 264 c-77 -41 -75 -169 2 -209 80 -41 170 14 170 105 0 91 -93
+147 -172 104z m111 -8 c68 -36 68 -156 0 -192 -78 -40 -160 10 -159 98 1 85
+82 133 159 94z M86 201 c-3 -4 7 -7 22 -5 15 2 19 1 10 -2 -10 -3 -18 -10 -18
+-15 0 -12 17 -12 25 1 4 6 12 7 18 3 7 -4 6 0 -2 10 -14 18 -46 23 -55 8z
+M180 195 c-7 -8 -10 -25 -7 -37 5 -24 -6 -65 -17 -60 -3 1 -6 -1 -6 -5 0 -5 8
+-8 18 -8 12 0 16 7 14 25 -3 25 -2 25 14 5 17 -21 16 -16 -5 27 -17 34 -8 58
+21 57 l23 -2 -22 -4 c-20 -4 -34 -23 -17 -23 15 0 44 22 39 31 -9 14 -41 11
+-55 -6z M143 123 c4 -3 10 -3 14 0 3 4 0 7 -7 7 -7 0 -10 -3 -7 -7z"/>
+<path d="M139.4 165a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M129.4 145a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M119.4 125a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M119.4 105a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M109.4 85a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M199.4 85a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z"/>
+</g>
 </svg>

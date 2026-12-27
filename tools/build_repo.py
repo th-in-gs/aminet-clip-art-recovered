@@ -24,11 +24,12 @@ import numpy as np
 from PIL import Image
 
 import crop
+import dots
 from convert import svg_1bit
 from enlarged import redraw, undo
 from ilbm import decode_ilbm, resolve_aspect
 from normalize_odd import CROP, repair
-from pieces import SAME, SHEETS, dot_share, split, svg_exact
+from pieces import PIXEL_ART, SAME, SHEETS, dot_share, split, svg_exact
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.environ.get('CLIPART_WORK') or os.path.join(REPO, 'build')
@@ -50,6 +51,9 @@ OMIT = {
 REPAIRS = {'strip': 'edge line removed', 'inverted': 'black and white swapped back', 'palette': 'wrong colours fixed', 'rle': 'scrambled data repaired'}
 ENLARGED = {2: 'every column doubled', 1.5: 'widened 1.5 times'}
 METHODS = {'measured': 'measured', 'header': 'from the file header', 'judged': 'by eye', 'pen-width': 'from line thickness', 'small-circles': 'from small round details'}
+
+
+DOTTED = .003  # share of single-pixel dots above which a black-and-white picture is traced with its dots kept
 
 
 def save_exact(rgb, path):
@@ -76,17 +80,22 @@ def cut_pieces(name, png):
         h, w = m.shape
         stem = os.path.join(REPO, 'pieces', f'{name}-{i:02d}')
         save_exact(np.repeat(np.where(m, 0, 255).astype(np.uint8)[..., None], 3, 2), stem + '.png')
-        exact = dot_share(m) > (.02 if max(w, h) < 150 else .08)
+        exact = f'{name}-{i:02d}' in PIXEL_ART
+        dotted = dot_share(m) > DOTTED
         if not exact:
-            with tempfile.TemporaryDirectory() as td:
-                svg_1bit(m, w, h, stem + '.svg', f'{name}, piece {i} (traced from Aminet ILBM)', td, 'img')
+            title = f'{name}, piece {i} (traced from Aminet ILBM)'
+            if dotted:
+                dots.save(m, stem + '.svg', title, name)
+            else:
+                with tempfile.TemporaryDirectory() as td:
+                    svg_1bit(m, w, h, stem + '.svg', title, td, 'img')
             drawn = subprocess.run(['rsvg-convert', '-b', 'white', stem + '.svg'], check=True, capture_output=True).stdout
             darkness = (255 - np.asarray(Image.open(io.BytesIO(drawn)).convert('L')).astype(float)).sum() / 255
             exact = not .8 < darkness / m.sum() < 1.25  # thin lines lost
         if exact:
             svg_exact(m, stem + '.svg', f'{name}, piece {i} (every pixel reproduced, from Aminet ILBM)')
         s, n = name.split('/')
-        out.append(dict(set=s, sheet=n, piece=f'{n}-{i:02d}', width=w, height=h, left_on_sheet=box[0] - edge, top_on_sheet=box[1] - edge, svg='exact pixels' if exact else 'traced'))
+        out.append(dict(set=s, sheet=n, piece=f'{n}-{i:02d}', width=w, height=h, left_on_sheet=box[0] - edge, top_on_sheet=box[1] - edge, svg='exact pixels' if exact else 'traced, dots kept' if dotted else 'traced'))
     return out
 
 
@@ -122,8 +131,14 @@ def bitmap(row):
         check = (round(big['mismatch'] * 100, 3), round(float(np.abs(drawn.astype(int) - old).mean()), 2))
         rgb = big['rgb']
     png = os.path.join(REPO, 'corrected-size', stem + '.png')
-    pieces = cut_pieces(f'{pkg}/{name}', png) if f'{pkg}/{name}' in SHEETS else []
     im = Image.open(png)
+    svg_kind = 'exact pixels' if pkg == 'Borders2' and name in ('border59', 'border60', 'border61') else 'traced'
+    if im.mode == '1' and not big:
+        ink = ~np.asarray(im)
+        if dot_share(ink) > DOTTED:
+            dots.save(ink, os.path.join(REPO, 'vector', stem + '.svg'), f'{pkg}/{name} (traced from Aminet ILBM)', f'{pkg}/{name}')
+            svg_kind = 'traced, dots kept'
+    pieces = cut_pieces(f'{pkg}/{name}', png) if f'{pkg}/{name}' in SHEETS else []
     fw, fh = im.size
     box = crop.find(im, f'{pkg}/{name}') or (0, 0, fw, fh)
     if box != (0, 0, fw, fh):
@@ -132,7 +147,7 @@ def bitmap(row):
     raw = open(src, 'rb').read()
     i = raw.find(b'DPI ')
     return dict(set=pkg, name=name, stored_width=stored_w, stored_height=stored_h, original_width=rgb.shape[1], original_height=rgb.shape[0], corrected_width=cw, corrected_height=ch,
-                margins_cropped='yes' if (cw, ch) != (fw, fh) else '', uncropped_width=fw, uncropped_height=fh, crop_left=box[0], crop_top=box[1], pieces=pieces,
+                margins_cropped='yes' if (cw, ch) != (fw, fh) else '', uncropped_width=fw, uncropped_height=fh, crop_left=box[0], crop_top=box[1], svg=svg_kind, pieces=pieces,
                 repeated_pixels=ENLARGED[big['factor']] if big else '', check=check,
                 proportions='unchanged' if row['aspect_mode'] == 'native' else METHODS[row['aspect_mode']],
                 proportions_note=row['aspect_decision'], repair='; '.join(REPAIRS[f] for f in fix[1]) if fix else '',
@@ -419,6 +434,7 @@ def main():
     pieces_page(pieces)
     page('sheets/view.xhtml', 'Picture', VIEWER, '', 1, ' class="viewer"', '<script src="details.js"></script>\n<script src="view.js"></script>\n')
     shutil.copyfile(os.path.join(REPO, 'tools', 'view.js'), os.path.join(REPO, 'sheets', 'view.js'))
+    print('svg', {k: sum(r['svg'] == k for r in rows) for k in ('traced', 'traced, dots kept', 'exact pixels')})
     print('cropped', sum(bool(r['margins_cropped']) for r in rows), 'sheets', len(pieces), 'pieces', sum(map(len, pieces.values())), 'corrected or cropped', sum(bool(changes(r)) for r in rows))
     print('bitmaps', len(rows), 'eps', len(eps), 'proportions corrected', len(shape), 'repaired', len(fixed), 'both', len([r for r in shape if r in fixed]))
 

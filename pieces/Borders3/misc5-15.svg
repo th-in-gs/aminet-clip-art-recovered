@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
 <title>Borders3/misc5, piece 15 (traced from Aminet ILBM)</title>
-<g fill="#000000" transform="translate(0,44) scale(0.1,-0.1)">
+<g fill="#000000" fill-rule="evenodd" transform="translate(0,44) scale(0.1,-0.1)">
 <path d="M69 371 c-34 -34 -35 -45 -10 -87 18 -30 18 -31 0 -42 -40 -25 -12
 -102 36 -102 15 0 16 -3 7 -12 -19 -19 -14 -42 13 -68 21 -19 31 -22 69 -17
 25 4 71 17 102 30 53 22 59 28 81 81 13 31 26 77 30 102 5 38 2 48 -17 69 -26

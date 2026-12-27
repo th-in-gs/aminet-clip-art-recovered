@@ -59,6 +59,8 @@ SHEETS = {
     'Holiday2/valentines0': dict(reach=6, drop=_m((745, 0, 880, 40))),
     'Xmas1/decor': dict(reach=3),
 }
+# Tiny geometric tiles and houses, chosen by eye: every pixel is part of the design, so their SVGs reproduce each one.
+PIXEL_ART = {f'Borders3/misc6-{n:02d}' for n in (3, 4, 5, 6, *range(8, 21), 24, 26, 27, 30, 35, 36, 42)} | {f'Borders3/misc7-{n:02d}' for n in (*range(2, 17), *range(27, 34))}
 # Files holding exactly the same picture as a sheet above.
 SAME = {'Borders1/border34': 'Borders1/border04', 'Borders2/box1': 'Borders1/border11', 'Borders3/misc4': 'Borders3/misc2'}
 

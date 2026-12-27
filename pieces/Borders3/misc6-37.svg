@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="25" height="40" viewBox="0 0 25 40" shape-rendering="crispEdges">
-<title>Borders3/misc6, piece 37 (every pixel reproduced, from Aminet ILBM)</title>
-<path fill="#000000" d="M4 4h17v1h-17zM6 5h8v1h-8zM15 5h1v1h-1zM17 5h2v1h-2zM20 5h1v1h-1zM12 6h6v1h-6zM19 6h2v1h-2zM14 7h3v1h-3zM18 7h3v1h-3zM15 8h1v1h-1zM17 8h4v1h-4zM16 9h3v1h-3zM20 9h1v1h-1zM16 10h5v1h-5zM17 11h2v1h-2zM20 11h1v1h-1zM17 12h4v1h-4zM17 13h2v1h-2zM20 13h1v1h-1zM17 14h4v1h-4zM17 15h2v1h-2zM20 15h1v1h-1zM17 16h4v1h-4zM17 17h2v1h-2zM20 17h1v1h-1zM17 18h4v1h-4zM17 19h2v1h-2zM20 19h1v1h-1zM17 20h4v1h-4zM17 21h2v1h-2zM20 21h1v1h-1zM17 22h4v1h-4zM17 23h2v1h-2zM20 23h1v1h-1zM17 24h4v1h-4zM17 25h2v1h-2zM20 25h1v1h-1zM17 26h4v1h-4zM17 27h2v1h-2zM20 27h1v1h-1zM17 28h4v1h-4zM16 29h3v1h-3zM20 29h1v1h-1zM16 30h5v1h-5zM15 31h1v1h-1zM17 31h2v1h-2zM20 31h1v1h-1zM14 32h3v1h-3zM18 32h3v1h-3zM12 33h6v1h-6zM19 33h2v1h-2zM6 34h8v1h-8zM15 34h1v1h-1zM17 34h2v1h-2zM20 34h1v1h-1zM4 35h17v1h-17z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="25" height="40" viewBox="0 0 25 40">
+<title>Borders3/misc6, piece 37 (traced from Aminet ILBM)</title>
+<g fill="#000000" fill-rule="evenodd" transform="translate(0,40) scale(0.1,-0.1)">
+<path d="M50 350 c8 -5 27 -10 41 -10 14 0 34 -6 45 -14 17 -13 22 -12 44 7
+l25 22 -19 -22 c-27 -33 -27 -233 0 -266 l19 -22 -25 22 c-22 19 -27 20 -44 7
+-11 -8 -31 -14 -45 -14 -14 0 -33 -5 -41 -10 -10 -7 12 -10 73 -10 l87 0 0
+160 0 160 -87 0 c-61 0 -83 -3 -73 -10z M139.4 345a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M159.4 345a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 305a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 285a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 265a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 245a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 225a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 205a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 185a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 165a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 145a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 125a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 105a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M189.4 85a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M139.4 55a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z M159.4 55a5.64 5.64 0 1 0 11.28 0a5.64 5.64 0 1 0 -11.28 0z"/>
+</g>
 </svg>

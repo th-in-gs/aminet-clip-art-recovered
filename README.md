@@ -145,7 +145,7 @@ Many pictures sit in a corner of a mostly empty page. Where trimming the blank m
 
 Some files are sheets of unrelated pictures. `Borders3/misc6` holds 86, `Borders3/misc2` has 34 inside a large scrolled frame, and `Borders2/fairy_tale` is one complete border inside another. `pieces/` has each picture on its own, numbered roughly in reading order. The splitting groups marks that are close together, corrected by hand in [`tools/pieces.py`](tools/pieces.py) where that joined or divided the wrong things. File-name labels such as "ART042.PCX" are left out of the pieces but remain on the sheets. Three sheets are in the archives twice, and are split only once.
 
-Outline tracing destroys shading made of single dots, so the SVGs of finely dotted or hairline pieces reproduce every pixel instead. `data/pieces.csv` says which is which.
+The tiniest geometric pieces, and a few with very thin lines, have SVGs that reproduce every pixel, because smoothing would spoil the design. `data/pieces.csv` says which.
 
 ### What was repaired
 
@@ -174,6 +174,7 @@ Each file also has a "For" field with the registered user of the software. These
 
 - **Bitmaps:** decoded with a small ILBM reader, resized with a Lanczos filter where the proportions changed, and saved as 1-bit or colour PNG.
 - **Tracing:** [potrace](https://potrace.sourceforge.net/), from the true pixels where columns had been repeated. Colour pictures are traced as one stacked layer per colour. `Borders2/border59`, `border60` and `border61` are made of single-pixel checkerboards that tracing would destroy, so their SVGs reproduce each pixel exactly.
+- **Dotted shading:** an outline tracer has nothing to follow in a patch of single dots, so it drops them or fuses them into worms. Black-and-white pictures with dotted shading are taken apart first ([`tools/dots.py`](tools/dots.py)): isolated dots become small circles, densely dotted areas are traced without joining neighbours, and only the rest is traced as ordinary outlines. Pictures shaded like photographs, such as Liberty's face, have irregular dots that would still come out as swirls, so in 23 of them, chosen by eye, any busy area is treated as dotted too. The same rule spoils fine line art, so it isn't used elsewhere. The result looks rather like a newspaper's stippled portraits. Turning the dots back into greys was tried and rejected, because it looked blurry and wrong. The `svg` column in the data files says how each picture was traced.
 - **EPS:** converted with pstoedit, then framed using the bounding box in each file.
 - **Checks:** every traced SVG was rendered and compared with its PNG, and every EPS conversion with Ghostscript's rendering of the original. EPS colours are plain RGB conversions, so they look brighter than a simulation of printing inks would.
 

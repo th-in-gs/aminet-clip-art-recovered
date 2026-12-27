@@ -1,25 +1,25 @@
 set,sheet,piece,width,height,left_on_sheet,top_on_sheet,svg
-Borders1,antique,antique-01,557,269,13,9,traced
-Borders1,antique,antique-02,457,276,57,307,traced
+Borders1,antique,antique-01,557,269,13,9,"traced, dots kept"
+Borders1,antique,antique-02,457,276,57,307,"traced, dots kept"
 Borders1,border04,border04-01,247,179,43,4,traced
 Borders1,border04,border04-02,236,271,50,209,traced
 Borders1,border11,border11-01,205,107,36,2,traced
-Borders1,border11,border11-02,215,204,25,119,traced
+Borders1,border11,border11-02,215,204,25,119,"traced, dots kept"
 Borders2,curve,curve-01,131,217,33,287,traced
 Borders2,curve,curve-02,252,514,114,25,traced
-Borders2,fable,fable-01,244,620,5,18,traced
-Borders2,fable,fable-02,321,475,241,126,traced
-Borders2,fairy_tale,fairy_tale-01,496,667,30,23,traced
-Borders2,fairy_tale,fairy_tale-02,243,365,162,133,traced
-Borders2,flower01,flower01-01,267,409,311,-3,traced
-Borders2,flower01,flower01-02,276,422,-1,289,traced
+Borders2,fable,fable-01,244,620,5,18,"traced, dots kept"
+Borders2,fable,fable-02,321,475,241,126,"traced, dots kept"
+Borders2,fairy_tale,fairy_tale-01,496,667,30,23,"traced, dots kept"
+Borders2,fairy_tale,fairy_tale-02,243,365,162,133,"traced, dots kept"
+Borders2,flower01,flower01-01,267,409,311,-3,"traced, dots kept"
+Borders2,flower01,flower01-02,276,422,-1,289,"traced, dots kept"
 Borders2,flower05,flower05-01,122,618,28,51,traced
 Borders2,flower05,flower05-02,1202,634,124,43,traced
 Borders2,flower05,flower05-03,1098,530,176,95,traced
 Borders2,flower05,flower05-04,991,197,229,257,traced
 Borders2,flower05,flower05-05,122,619,1300,50,traced
-Borders3,flower09,flower09-01,336,497,88,116,traced
-Borders3,flower09,flower09-02,126,171,248,272,traced
+Borders3,flower09,flower09-01,336,497,88,116,"traced, dots kept"
+Borders3,flower09,flower09-02,126,171,248,272,"traced, dots kept"
 Borders3,misc0,misc0-01,427,29,73,140,traced
 Borders3,misc0,misc0-02,420,30,73,173,traced
 Borders3,misc0,misc0-03,430,31,73,193,traced
@@ -35,37 +35,37 @@ Borders3,misc1,misc1-05,196,148,53,415,traced
 Borders3,misc1,misc1-06,215,158,323,393,exact pixels
 Borders3,misc1,misc1-07,198,150,53,567,traced
 Borders3,misc1,misc1-08,210,158,291,554,traced
-Borders3,misc2,misc2-01,600,743,-12,-12,traced
+Borders3,misc2,misc2-01,600,743,-12,-12,"traced, dots kept"
 Borders3,misc2,misc2-02,207,207,76,73,traced
-Borders3,misc2,misc2-03,168,170,78,285,traced
-Borders3,misc2,misc2-04,77,192,81,451,exact pixels
-Borders3,misc2,misc2-05,134,95,109,104,exact pixels
+Borders3,misc2,misc2-03,168,170,78,285,"traced, dots kept"
+Borders3,misc2,misc2-04,77,192,81,451,"traced, dots kept"
+Borders3,misc2,misc2-05,134,95,109,104,"traced, dots kept"
 Borders3,misc2,misc2-06,176,176,121,196,traced
-Borders3,misc2,misc2-07,37,195,143,218,exact pixels
-Borders3,misc2,misc2-08,121,111,163,532,exact pixels
-Borders3,misc2,misc2-09,74,64,167,457,exact pixels
-Borders3,misc2,misc2-10,177,41,183,218,exact pixels
-Borders3,misc2,misc2-11,37,41,183,256,exact pixels
-Borders3,misc2,misc2-12,70,151,184,272,exact pixels
-Borders3,misc2,misc2-13,47,33,217,148,traced
-Borders3,misc2,misc2-14,45,36,234,127,traced
-Borders3,misc2,misc2-15,45,43,240,156,traced
+Borders3,misc2,misc2-07,37,195,143,218,"traced, dots kept"
+Borders3,misc2,misc2-08,121,111,163,532,"traced, dots kept"
+Borders3,misc2,misc2-09,74,64,167,457,"traced, dots kept"
+Borders3,misc2,misc2-10,177,41,183,218,"traced, dots kept"
+Borders3,misc2,misc2-11,37,41,183,256,"traced, dots kept"
+Borders3,misc2,misc2-12,70,151,184,272,"traced, dots kept"
+Borders3,misc2,misc2-13,47,33,217,148,"traced, dots kept"
+Borders3,misc2,misc2-14,45,36,234,127,"traced, dots kept"
+Borders3,misc2,misc2-15,45,43,240,156,"traced, dots kept"
 Borders3,misc2,misc2-16,111,116,258,269,traced
 Borders3,misc2,misc2-17,112,117,258,408,traced
-Borders3,misc2,misc2-18,43,39,262,141,exact pixels
+Borders3,misc2,misc2-18,43,39,262,141,"traced, dots kept"
 Borders3,misc2,misc2-19,168,43,277,92,traced
-Borders3,misc2,misc2-20,77,111,294,532,exact pixels
-Borders3,misc2,misc2-21,71,17,304,135,traced
-Borders3,misc2,misc2-22,17,60,304,157,exact pixels
+Borders3,misc2,misc2-20,77,111,294,532,"traced, dots kept"
+Borders3,misc2,misc2-21,71,17,304,135,"traced, dots kept"
+Borders3,misc2,misc2-22,17,60,304,157,"traced, dots kept"
 Borders3,misc2,misc2-23,40,135,308,309,traced
 Borders3,misc2,misc2-24,133,40,308,444,traced
 Borders3,misc2,misc2-25,190,191,318,70,exact pixels
-Borders3,misc2,misc2-26,71,17,326,188,traced
-Borders3,misc2,misc2-27,117,134,348,308,exact pixels
-Borders3,misc2,misc2-28,72,67,364,205,traced
-Borders3,misc2,misc2-29,17,61,376,131,exact pixels
-Borders3,misc2,misc2-30,83,62,376,581,exact pixels
-Borders3,misc2,misc2-31,96,73,395,524,exact pixels
+Borders3,misc2,misc2-26,71,17,326,188,"traced, dots kept"
+Borders3,misc2,misc2-27,117,134,348,308,"traced, dots kept"
+Borders3,misc2,misc2-28,72,67,364,205,"traced, dots kept"
+Borders3,misc2,misc2-29,17,61,376,131,"traced, dots kept"
+Borders3,misc2,misc2-30,83,62,376,581,"traced, dots kept"
+Borders3,misc2,misc2-31,96,73,395,524,"traced, dots kept"
 Borders3,misc2,misc2-32,108,117,399,408,traced
 Borders3,misc2,misc2-33,38,43,400,131,traced
 Borders3,misc2,misc2-34,107,118,400,269,traced
@@ -74,121 +74,121 @@ Borders3,misc3,misc3-01,350,206,-4,-5,traced
 Borders3,misc3,misc3-02,400,208,8,204,traced
 Borders3,misc3,misc3-03,332,204,47,405,traced
 Borders3,misc5,misc5-01,99,53,4,-4,traced
-Borders3,misc5,misc5-02,62,40,158,-4,exact pixels
-Borders3,misc5,misc5-03,37,33,528,1,exact pixels
-Borders3,misc5,misc5-04,92,52,323,23,exact pixels
-Borders3,misc5,misc5-05,60,52,498,38,exact pixels
-Borders3,misc5,misc5-06,99,58,6,49,traced
-Borders3,misc5,misc5-07,128,68,124,41,exact pixels
-Borders3,misc5,misc5-08,78,40,248,61,exact pixels
-Borders3,misc5,misc5-09,68,68,424,58,exact pixels
+Borders3,misc5,misc5-02,62,40,158,-4,"traced, dots kept"
+Borders3,misc5,misc5-03,37,33,528,1,"traced, dots kept"
+Borders3,misc5,misc5-04,92,52,323,23,"traced, dots kept"
+Borders3,misc5,misc5-05,60,52,498,38,"traced, dots kept"
+Borders3,misc5,misc5-06,99,58,6,49,"traced, dots kept"
+Borders3,misc5,misc5-07,128,68,124,41,"traced, dots kept"
+Borders3,misc5,misc5-08,78,40,248,61,"traced, dots kept"
+Borders3,misc5,misc5-09,68,68,424,58,"traced, dots kept"
 Borders3,misc5,misc5-10,18,21,504,92,traced
 Borders3,misc5,misc5-11,17,19,528,94,traced
-Borders3,misc5,misc5-12,120,50,286,89,exact pixels
-Borders3,misc5,misc5-13,101,57,8,111,exact pixels
-Borders3,misc5,misc5-14,143,89,117,112,exact pixels
-Borders3,misc5,misc5-15,44,44,406,124,traced
-Borders3,misc5,misc5-16,68,27,453,126,exact pixels
-Borders3,misc5,misc5-17,39,39,521,127,traced
-Borders3,misc5,misc5-18,77,76,6,177,exact pixels
-Borders3,misc5,misc5-19,137,76,255,144,exact pixels
+Borders3,misc5,misc5-12,120,50,286,89,"traced, dots kept"
+Borders3,misc5,misc5-13,101,57,8,111,"traced, dots kept"
+Borders3,misc5,misc5-14,143,89,117,112,"traced, dots kept"
+Borders3,misc5,misc5-15,44,44,406,124,"traced, dots kept"
+Borders3,misc5,misc5-16,68,27,453,126,"traced, dots kept"
+Borders3,misc5,misc5-17,39,39,521,127,"traced, dots kept"
+Borders3,misc5,misc5-18,77,76,6,177,"traced, dots kept"
+Borders3,misc5,misc5-19,137,76,255,144,"traced, dots kept"
 Borders3,misc5,misc5-20,143,54,417,170,traced
-Borders3,misc5,misc5-21,111,48,81,211,exact pixels
-Borders3,misc6,misc6-01,70,70,20,31,exact pixels
-Borders3,misc6,misc6-02,81,81,119,17,exact pixels
-Borders3,misc6,misc6-03,29,29,161,70,traced
+Borders3,misc5,misc5-21,111,48,81,211,"traced, dots kept"
+Borders3,misc6,misc6-01,70,70,20,31,"traced, dots kept"
+Borders3,misc6,misc6-02,81,81,119,17,"traced, dots kept"
+Borders3,misc6,misc6-03,29,29,161,70,exact pixels
 Borders3,misc6,misc6-04,29,35,192,68,exact pixels
 Borders3,misc6,misc6-05,31,32,224,69,exact pixels
-Borders3,misc6,misc6-06,31,32,263,68,traced
-Borders3,misc6,misc6-07,25,32,297,69,exact pixels
-Borders3,misc6,misc6-08,37,38,326,66,traced
+Borders3,misc6,misc6-06,31,32,263,68,exact pixels
+Borders3,misc6,misc6-07,25,32,297,69,"traced, dots kept"
+Borders3,misc6,misc6-08,37,38,326,66,exact pixels
 Borders3,misc6,misc6-09,22,31,368,70,exact pixels
 Borders3,misc6,misc6-10,24,33,393,70,exact pixels
-Borders3,misc6,misc6-11,33,33,420,69,traced
+Borders3,misc6,misc6-11,33,33,420,69,exact pixels
 Borders3,misc6,misc6-12,39,40,459,68,exact pixels
-Borders3,misc6,misc6-13,43,22,509,56,traced
+Borders3,misc6,misc6-13,43,22,509,56,exact pixels
 Borders3,misc6,misc6-14,43,26,510,86,exact pixels
 Borders3,misc6,misc6-15,32,32,111,111,exact pixels
-Borders3,misc6,misc6-16,29,30,161,111,traced
-Borders3,misc6,misc6-17,31,31,202,109,traced
+Borders3,misc6,misc6-16,29,30,161,111,exact pixels
+Borders3,misc6,misc6-17,31,31,202,109,exact pixels
 Borders3,misc6,misc6-18,33,27,246,114,exact pixels
 Borders3,misc6,misc6-19,37,38,285,104,exact pixels
-Borders3,misc6,misc6-20,31,32,329,109,traced
+Borders3,misc6,misc6-20,31,32,329,109,exact pixels
 Borders3,misc6,misc6-21,17,18,479,118,traced
-Borders3,misc6,misc6-22,81,81,3,108,exact pixels
-Borders3,misc6,misc6-23,35,32,308,169,exact pixels
+Borders3,misc6,misc6-22,81,81,3,108,"traced, dots kept"
+Borders3,misc6,misc6-23,35,32,308,169,"traced, dots kept"
 Borders3,misc6,misc6-24,23,28,371,128,exact pixels
-Borders3,misc6,misc6-25,29,32,400,124,exact pixels
+Borders3,misc6,misc6-25,29,32,400,124,"traced, dots kept"
 Borders3,misc6,misc6-26,23,30,439,127,exact pixels
 Borders3,misc6,misc6-27,45,14,468,143,exact pixels
-Borders3,misc6,misc6-28,29,33,474,168,exact pixels
+Borders3,misc6,misc6-28,29,33,474,168,"traced, dots kept"
 Borders3,misc6,misc6-29,22,27,513,170,traced
 Borders3,misc6,misc6-30,21,33,518,124,exact pixels
-Borders3,misc6,misc6-31,29,32,540,167,exact pixels
+Borders3,misc6,misc6-31,29,32,540,167,"traced, dots kept"
 Borders3,misc6,misc6-32,24,31,544,126,traced
 Borders3,misc6,misc6-33,18,32,52,177,traced
-Borders3,misc6,misc6-34,18,32,75,177,exact pixels
-Borders3,misc6,misc6-35,63,32,103,179,traced
+Borders3,misc6,misc6-34,18,32,75,177,"traced, dots kept"
+Borders3,misc6,misc6-35,63,32,103,179,exact pixels
 Borders3,misc6,misc6-36,49,40,178,174,exact pixels
-Borders3,misc6,misc6-37,25,40,242,175,exact pixels
+Borders3,misc6,misc6-37,25,40,242,175,"traced, dots kept"
 Borders3,misc6,misc6-38,25,40,280,175,traced
-Borders3,misc6,misc6-39,27,30,357,173,exact pixels
-Borders3,misc6,misc6-40,24,28,392,175,exact pixels
+Borders3,misc6,misc6-39,27,30,357,173,"traced, dots kept"
+Borders3,misc6,misc6-40,24,28,392,175,"traced, dots kept"
 Borders3,misc6,misc6-41,56,13,421,188,traced
 Borders3,misc6,misc6-42,30,30,22,230,exact pixels
-Borders3,misc6,misc6-43,79,52,60,228,exact pixels
-Borders3,misc6,misc6-44,59,45,158,237,exact pixels
-Borders3,misc6,misc6-45,42,38,224,243,exact pixels
-Borders3,misc6,misc6-46,68,47,278,235,exact pixels
-Borders3,misc6,misc6-47,39,46,365,235,exact pixels
-Borders3,misc6,misc6-48,61,37,427,240,exact pixels
-Borders3,misc6,misc6-49,31,32,506,244,traced
-Borders3,misc6,misc6-50,129,59,-3,281,exact pixels
-Borders3,misc6,misc6-51,66,33,145,304,exact pixels
-Borders3,misc6,misc6-52,51,32,223,304,exact pixels
-Borders3,misc6,misc6-53,42,31,290,302,traced
-Borders3,misc6,misc6-54,33,32,349,299,traced
+Borders3,misc6,misc6-43,79,52,60,228,"traced, dots kept"
+Borders3,misc6,misc6-44,59,45,158,237,"traced, dots kept"
+Borders3,misc6,misc6-45,42,38,224,243,"traced, dots kept"
+Borders3,misc6,misc6-46,68,47,278,235,"traced, dots kept"
+Borders3,misc6,misc6-47,39,46,365,235,"traced, dots kept"
+Borders3,misc6,misc6-48,61,37,427,240,"traced, dots kept"
+Borders3,misc6,misc6-49,31,32,506,244,"traced, dots kept"
+Borders3,misc6,misc6-50,129,59,-3,281,"traced, dots kept"
+Borders3,misc6,misc6-51,66,33,145,304,"traced, dots kept"
+Borders3,misc6,misc6-52,51,32,223,304,"traced, dots kept"
+Borders3,misc6,misc6-53,42,31,290,302,"traced, dots kept"
+Borders3,misc6,misc6-54,33,32,349,299,"traced, dots kept"
 Borders3,misc6,misc6-55,39,32,396,298,traced
 Borders3,misc6,misc6-56,43,32,458,296,traced
-Borders3,misc6,misc6-57,37,31,513,297,exact pixels
-Borders3,misc6,misc6-58,231,62,252,345,exact pixels
-Borders3,misc6,misc6-59,96,98,14,370,exact pixels
-Borders3,misc6,misc6-60,96,98,142,369,exact pixels
-Borders3,misc6,misc6-61,52,31,218,428,traced
-Borders3,misc6,misc6-62,54,33,281,424,traced
-Borders3,misc6,misc6-63,54,38,358,425,traced
-Borders3,misc6,misc6-64,32,32,429,425,exact pixels
-Borders3,misc6,misc6-65,32,32,482,426,exact pixels
-Borders3,misc6,misc6-66,83,72,494,373,exact pixels
-Borders3,misc6,misc6-67,45,46,190,476,traced
-Borders3,misc6,misc6-68,31,32,248,484,exact pixels
-Borders3,misc6,misc6-69,31,32,298,483,exact pixels
-Borders3,misc6,misc6-70,45,46,340,476,exact pixels
-Borders3,misc6,misc6-71,45,46,397,476,exact pixels
-Borders3,misc6,misc6-72,43,43,456,478,exact pixels
-Borders3,misc6,misc6-73,35,36,515,483,exact pixels
-Borders3,misc6,misc6-74,82,132,18,491,exact pixels
-Borders3,misc6,misc6-75,82,132,124,488,exact pixels
-Borders3,misc6,misc6-76,29,29,193,528,exact pixels
-Borders3,misc6,misc6-77,21,61,226,560,exact pixels
+Borders3,misc6,misc6-57,37,31,513,297,"traced, dots kept"
+Borders3,misc6,misc6-58,231,62,252,345,"traced, dots kept"
+Borders3,misc6,misc6-59,96,98,14,370,"traced, dots kept"
+Borders3,misc6,misc6-60,96,98,142,369,"traced, dots kept"
+Borders3,misc6,misc6-61,52,31,218,428,"traced, dots kept"
+Borders3,misc6,misc6-62,54,33,281,424,"traced, dots kept"
+Borders3,misc6,misc6-63,54,38,358,425,"traced, dots kept"
+Borders3,misc6,misc6-64,32,32,429,425,"traced, dots kept"
+Borders3,misc6,misc6-65,32,32,482,426,"traced, dots kept"
+Borders3,misc6,misc6-66,83,72,494,373,"traced, dots kept"
+Borders3,misc6,misc6-67,45,46,190,476,"traced, dots kept"
+Borders3,misc6,misc6-68,31,32,248,484,"traced, dots kept"
+Borders3,misc6,misc6-69,31,32,298,483,"traced, dots kept"
+Borders3,misc6,misc6-70,45,46,340,476,"traced, dots kept"
+Borders3,misc6,misc6-71,45,46,397,476,"traced, dots kept"
+Borders3,misc6,misc6-72,43,43,456,478,"traced, dots kept"
+Borders3,misc6,misc6-73,35,36,515,483,"traced, dots kept"
+Borders3,misc6,misc6-74,82,132,18,491,"traced, dots kept"
+Borders3,misc6,misc6-75,82,132,124,488,"traced, dots kept"
+Borders3,misc6,misc6-76,29,29,193,528,"traced, dots kept"
+Borders3,misc6,misc6-77,21,61,226,560,"traced, dots kept"
 Borders3,misc6,misc6-78,17,18,229,529,traced
-Borders3,misc6,misc6-79,37,35,250,527,exact pixels
-Borders3,misc6,misc6-80,22,42,263,574,exact pixels
-Borders3,misc6,misc6-81,23,52,301,565,exact pixels
-Borders3,misc6,misc6-82,29,29,305,532,exact pixels
-Borders3,misc6,misc6-83,94,93,343,533,exact pixels
-Borders3,misc6,misc6-84,37,35,354,528,exact pixels
-Borders3,misc6,misc6-85,55,30,451,533,exact pixels
-Borders3,misc6,misc6-86,94,93,458,529,exact pixels
-Borders3,misc7,misc7-01,132,131,18,11,exact pixels
+Borders3,misc6,misc6-79,37,35,250,527,"traced, dots kept"
+Borders3,misc6,misc6-80,22,42,263,574,"traced, dots kept"
+Borders3,misc6,misc6-81,23,52,301,565,"traced, dots kept"
+Borders3,misc6,misc6-82,29,29,305,532,"traced, dots kept"
+Borders3,misc6,misc6-83,94,93,343,533,"traced, dots kept"
+Borders3,misc6,misc6-84,37,35,354,528,"traced, dots kept"
+Borders3,misc6,misc6-85,55,30,451,533,"traced, dots kept"
+Borders3,misc6,misc6-86,94,93,458,529,"traced, dots kept"
+Borders3,misc7,misc7-01,132,131,18,11,"traced, dots kept"
 Borders3,misc7,misc7-02,24,38,146,16,exact pixels
 Borders3,misc7,misc7-03,78,44,165,71,exact pixels
-Borders3,misc7,misc7-04,26,40,178,15,traced
+Borders3,misc7,misc7-04,26,40,178,15,exact pixels
 Borders3,misc7,misc7-05,25,25,216,25,exact pixels
-Borders3,misc7,misc7-06,21,27,247,23,traced
+Borders3,misc7,misc7-06,21,27,247,23,exact pixels
 Borders3,misc7,misc7-07,80,46,252,71,exact pixels
 Borders3,misc7,misc7-08,21,27,283,23,exact pixels
-Borders3,misc7,misc7-09,21,27,310,23,traced
+Borders3,misc7,misc7-09,21,27,310,23,exact pixels
 Borders3,misc7,misc7-10,27,27,333,23,exact pixels
 Borders3,misc7,misc7-11,56,35,345,78,exact pixels
 Borders3,misc7,misc7-12,27,27,369,24,exact pixels
@@ -197,9 +197,9 @@ Borders3,misc7,misc7-14,56,37,423,76,exact pixels
 Borders3,misc7,misc7-15,30,30,454,23,exact pixels
 Borders3,misc7,misc7-16,42,42,498,18,exact pixels
 Borders3,misc7,misc7-17,23,25,130,147,traced
-Borders3,misc7,misc7-18,109,109,10,178,exact pixels
-Borders3,misc7,misc7-19,67,47,140,182,exact pixels
-Borders3,misc7,misc7-20,45,43,225,188,exact pixels
+Borders3,misc7,misc7-18,109,109,10,178,"traced, dots kept"
+Borders3,misc7,misc7-19,67,47,140,182,"traced, dots kept"
+Borders3,misc7,misc7-20,45,43,225,188,"traced, dots kept"
 Borders3,misc7,misc7-21,39,12,227,233,traced
 Borders3,misc7,misc7-22,28,43,282,191,traced
 Borders3,misc7,misc7-23,24,41,326,189,traced
@@ -208,139 +208,139 @@ Borders3,misc7,misc7-25,28,43,413,192,traced
 Borders3,misc7,misc7-26,28,43,454,192,traced
 Borders3,misc7,misc7-27,21,41,99,270,exact pixels
 Borders3,misc7,misc7-28,23,43,134,269,exact pixels
-Borders3,misc7,misc7-29,23,43,171,270,traced
+Borders3,misc7,misc7-29,23,43,171,270,exact pixels
 Borders3,misc7,misc7-30,23,43,212,268,exact pixels
-Borders3,misc7,misc7-31,52,40,255,270,traced
-Borders3,misc7,misc7-32,50,38,325,272,traced
-Borders3,misc7,misc7-33,54,42,398,272,traced
-Borders3,misc7,misc7-34,70,43,6,310,exact pixels
-Borders3,misc7,misc7-35,47,34,88,322,exact pixels
+Borders3,misc7,misc7-31,52,40,255,270,exact pixels
+Borders3,misc7,misc7-32,50,38,325,272,exact pixels
+Borders3,misc7,misc7-33,54,42,398,272,exact pixels
+Borders3,misc7,misc7-34,70,43,6,310,"traced, dots kept"
+Borders3,misc7,misc7-35,47,34,88,322,"traced, dots kept"
 Borders3,misc7,misc7-36,45,32,144,328,traced
-Borders3,misc7,misc7-37,43,33,202,324,exact pixels
-Borders3,misc7,misc7-38,33,27,276,328,exact pixels
-Borders3,misc7,misc7-39,33,32,337,325,exact pixels
-Borders3,misc7,misc7-40,49,41,2,406,exact pixels
-Borders3,misc7,misc7-41,42,38,7,362,traced
+Borders3,misc7,misc7-37,43,33,202,324,"traced, dots kept"
+Borders3,misc7,misc7-38,33,27,276,328,"traced, dots kept"
+Borders3,misc7,misc7-39,33,32,337,325,"traced, dots kept"
+Borders3,misc7,misc7-40,49,41,2,406,"traced, dots kept"
+Borders3,misc7,misc7-41,42,38,7,362,"traced, dots kept"
 Borders3,misc7,misc7-42,34,26,49,359,traced
-Borders3,misc7,misc7-43,45,32,66,387,exact pixels
-Borders3,misc7,misc7-44,36,28,80,361,exact pixels
-Borders3,misc7,misc7-45,40,88,115,355,exact pixels
-Borders3,misc7,misc7-46,45,32,196,382,exact pixels
-Borders3,misc7,misc7-47,31,25,256,384,exact pixels
-Borders3,misc7,misc7-48,45,38,300,376,exact pixels
-Borders3,misc7,misc7-49,66,67,376,358,exact pixels
-Borders3,misc7,misc7-50,47,32,171,428,exact pixels
-Borders3,misc7,misc7-51,52,37,232,421,exact pixels
-Borders3,misc7,misc7-52,50,35,296,428,exact pixels
-Borders3,misc7,misc7-53,45,32,2,450,exact pixels
-Borders3,misc7,misc7-54,47,31,349,455,exact pixels
-Borders3,misc7,misc7-55,42,43,425,439,exact pixels
+Borders3,misc7,misc7-43,45,32,66,387,"traced, dots kept"
+Borders3,misc7,misc7-44,36,28,80,361,"traced, dots kept"
+Borders3,misc7,misc7-45,40,88,115,355,"traced, dots kept"
+Borders3,misc7,misc7-46,45,32,196,382,"traced, dots kept"
+Borders3,misc7,misc7-47,31,25,256,384,"traced, dots kept"
+Borders3,misc7,misc7-48,45,38,300,376,"traced, dots kept"
+Borders3,misc7,misc7-49,66,67,376,358,"traced, dots kept"
+Borders3,misc7,misc7-50,47,32,171,428,"traced, dots kept"
+Borders3,misc7,misc7-51,52,37,232,421,"traced, dots kept"
+Borders3,misc7,misc7-52,50,35,296,428,"traced, dots kept"
+Borders3,misc7,misc7-53,45,32,2,450,"traced, dots kept"
+Borders3,misc7,misc7-54,47,31,349,455,"traced, dots kept"
+Borders3,misc7,misc7-55,42,43,425,439,"traced, dots kept"
 Borders3,misc7,misc7-56,41,31,233,475,traced
-Borders3,misc7,misc7-57,50,43,7,489,exact pixels
-Borders3,misc7,misc7-58,83,39,110,493,exact pixels
-Borders3,misc7,misc7-59,43,36,420,488,exact pixels
-Borders3,misc7,misc7-60,83,42,210,530,exact pixels
-Borders3,misc7,misc7-61,44,30,439,533,exact pixels
-Borders3,misc7,misc7-62,64,49,1,545,exact pixels
-Borders3,misc7,misc7-63,65,65,52,579,exact pixels
-Borders3,misc7,misc7-64,63,63,140,587,exact pixels
-Borders3,misc7,misc7-65,87,41,252,578,exact pixels
-Borders3,misc7,misc7-66,74,89,364,562,exact pixels
-Borders3,misc7,misc7-67,75,46,436,593,exact pixels
-Borders3,misc7,misc7-68,49,28,41,652,exact pixels
-Borders3,misc7,misc7-69,61,43,198,630,exact pixels
-Borders3,misc7,misc7-70,65,58,102,653,exact pixels
-Borders3,misc7,misc7-71,64,40,199,676,exact pixels
-Borders3,misc7,misc7-72,78,48,285,664,exact pixels
-Borders3,misc7,misc7-73,42,46,384,663,exact pixels
-Borders3,misc7,misc7-74,40,47,437,660,exact pixels
-Borders3,misc7,misc7-75,40,47,495,658,exact pixels
-Holiday1,children,children-01,529,362,32,12,traced
-Holiday1,children,children-02,468,337,55,372,traced
-Holiday1,easter12,easter12-01,140,60,43,71,exact pixels
-Holiday1,easter12,easter12-02,49,37,189,103,exact pixels
-Holiday1,easter12,easter12-03,38,50,245,91,exact pixels
-Holiday1,easter12,easter12-04,49,38,289,97,exact pixels
-Holiday1,easter12,easter12-05,37,49,345,88,exact pixels
-Holiday1,easter12,easter12-06,49,37,390,101,exact pixels
-Holiday1,easter12,easter12-07,37,49,48,124,exact pixels
-Holiday1,easter12,easter12-08,49,38,47,190,exact pixels
-Holiday1,easter12,easter12-09,50,38,50,242,exact pixels
-Holiday1,easter12,easter12-10,42,45,54,293,exact pixels
-Holiday1,easter12,easter12-11,156,193,96,141,exact pixels
-Holiday1,easter12,easter12-12,185,124,259,166,exact pixels
-Holiday1,easter12,easter12-13,42,45,50,400,exact pixels
-Holiday1,easter12,easter12-14,49,37,52,351,exact pixels
-Holiday1,easter12,easter12-15,117,70,92,406,traced
-Holiday1,easter12,easter12-16,198,202,200,318,exact pixels
-Holiday1,easter12,easter12-17,195,227,366,292,exact pixels
-Holiday1,easter12,easter12-18,137,193,30,462,exact pixels
-Holiday1,easter12,easter12-19,114,65,186,595,exact pixels
-Holiday1,easter12,easter12-20,127,73,195,517,exact pixels
-Holiday1,easter12,easter12-21,112,66,309,607,exact pixels
-Holiday1,easter12,easter12-22,144,70,332,515,exact pixels
-Holiday1,easter12,easter12-23,147,74,407,572,exact pixels
+Borders3,misc7,misc7-57,50,43,7,489,"traced, dots kept"
+Borders3,misc7,misc7-58,83,39,110,493,"traced, dots kept"
+Borders3,misc7,misc7-59,43,36,420,488,"traced, dots kept"
+Borders3,misc7,misc7-60,83,42,210,530,"traced, dots kept"
+Borders3,misc7,misc7-61,44,30,439,533,"traced, dots kept"
+Borders3,misc7,misc7-62,64,49,1,545,"traced, dots kept"
+Borders3,misc7,misc7-63,65,65,52,579,"traced, dots kept"
+Borders3,misc7,misc7-64,63,63,140,587,"traced, dots kept"
+Borders3,misc7,misc7-65,87,41,252,578,"traced, dots kept"
+Borders3,misc7,misc7-66,74,89,364,562,"traced, dots kept"
+Borders3,misc7,misc7-67,75,46,436,593,"traced, dots kept"
+Borders3,misc7,misc7-68,49,28,41,652,"traced, dots kept"
+Borders3,misc7,misc7-69,61,43,198,630,"traced, dots kept"
+Borders3,misc7,misc7-70,65,58,102,653,"traced, dots kept"
+Borders3,misc7,misc7-71,64,40,199,676,"traced, dots kept"
+Borders3,misc7,misc7-72,78,48,285,664,"traced, dots kept"
+Borders3,misc7,misc7-73,42,46,384,663,"traced, dots kept"
+Borders3,misc7,misc7-74,40,47,437,660,"traced, dots kept"
+Borders3,misc7,misc7-75,40,47,495,658,"traced, dots kept"
+Holiday1,children,children-01,529,362,32,12,"traced, dots kept"
+Holiday1,children,children-02,468,337,55,372,"traced, dots kept"
+Holiday1,easter12,easter12-01,140,60,43,71,"traced, dots kept"
+Holiday1,easter12,easter12-02,49,37,189,103,"traced, dots kept"
+Holiday1,easter12,easter12-03,38,50,245,91,"traced, dots kept"
+Holiday1,easter12,easter12-04,49,38,289,97,"traced, dots kept"
+Holiday1,easter12,easter12-05,37,49,345,88,"traced, dots kept"
+Holiday1,easter12,easter12-06,49,37,390,101,"traced, dots kept"
+Holiday1,easter12,easter12-07,37,49,48,124,"traced, dots kept"
+Holiday1,easter12,easter12-08,49,38,47,190,"traced, dots kept"
+Holiday1,easter12,easter12-09,50,38,50,242,"traced, dots kept"
+Holiday1,easter12,easter12-10,42,45,54,293,"traced, dots kept"
+Holiday1,easter12,easter12-11,156,193,96,141,"traced, dots kept"
+Holiday1,easter12,easter12-12,185,124,259,166,"traced, dots kept"
+Holiday1,easter12,easter12-13,42,45,50,400,"traced, dots kept"
+Holiday1,easter12,easter12-14,49,37,52,351,"traced, dots kept"
+Holiday1,easter12,easter12-15,117,70,92,406,"traced, dots kept"
+Holiday1,easter12,easter12-16,198,202,200,318,"traced, dots kept"
+Holiday1,easter12,easter12-17,195,227,366,292,"traced, dots kept"
+Holiday1,easter12,easter12-18,137,193,30,462,"traced, dots kept"
+Holiday1,easter12,easter12-19,114,65,186,595,"traced, dots kept"
+Holiday1,easter12,easter12-20,127,73,195,517,"traced, dots kept"
+Holiday1,easter12,easter12-21,112,66,309,607,"traced, dots kept"
+Holiday1,easter12,easter12-22,144,70,332,515,"traced, dots kept"
+Holiday1,easter12,easter12-23,147,74,407,572,"traced, dots kept"
 Holiday1,easter12,easter12-24,43,40,508,633,traced
 Holiday1,halloween03,halloween03-01,136,111,46,67,traced
-Holiday1,halloween03,halloween03-02,415,91,151,63,traced
+Holiday1,halloween03,halloween03-02,415,91,151,63,"traced, dots kept"
 Holiday1,halloween03,halloween03-03,91,70,191,141,traced
 Holiday1,halloween03,halloween03-04,232,155,296,160,traced
-Holiday1,halloween03,halloween03-05,251,232,13,276,traced
-Holiday1,halloween03,halloween03-06,571,262,-4,388,traced
-Holiday1,halloween04,halloween04-01,565,208,1,-2,exact pixels
-Holiday1,halloween04,halloween04-02,312,353,1,215,traced
-Holiday1,halloween04,halloween04-03,359,342,216,322,traced
-Holiday1,halloween04,halloween04-04,103,177,240,393,exact pixels
-Holiday1,halloween11,halloween11-01,528,160,6,15,traced
-Holiday1,halloween11,halloween11-02,146,145,266,166,traced
+Holiday1,halloween03,halloween03-05,251,232,13,276,"traced, dots kept"
+Holiday1,halloween03,halloween03-06,571,262,-4,388,"traced, dots kept"
+Holiday1,halloween04,halloween04-01,565,208,1,-2,"traced, dots kept"
+Holiday1,halloween04,halloween04-02,312,353,1,215,"traced, dots kept"
+Holiday1,halloween04,halloween04-03,359,342,216,322,"traced, dots kept"
+Holiday1,halloween04,halloween04-04,103,177,240,393,"traced, dots kept"
+Holiday1,halloween11,halloween11-01,528,160,6,15,"traced, dots kept"
+Holiday1,halloween11,halloween11-02,146,145,266,166,"traced, dots kept"
 Holiday1,halloween11,halloween11-03,130,96,433,161,traced
-Holiday1,halloween11,halloween11-04,111,104,34,379,traced
+Holiday1,halloween11,halloween11-04,111,104,34,379,"traced, dots kept"
 Holiday1,halloween11,halloween11-05,75,89,41,281,traced
-Holiday1,halloween11,halloween11-06,186,324,100,163,traced
+Holiday1,halloween11,halloween11-06,186,324,100,163,"traced, dots kept"
 Holiday1,halloween11,halloween11-07,263,233,285,250,traced
 Holiday1,halloween11,halloween11-08,134,191,36,490,traced
 Holiday1,halloween11,halloween11-09,187,164,180,520,traced
-Holiday1,halloween11,halloween11-10,148,169,374,504,traced
-Holiday2,holiday0,holiday0-01,100,108,13,-1,traced
+Holiday1,halloween11,halloween11-10,148,169,374,504,"traced, dots kept"
+Holiday2,holiday0,holiday0-01,100,108,13,-1,"traced, dots kept"
 Holiday2,holiday0,holiday0-02,172,151,126,-4,traced
-Holiday2,holiday0,holiday0-03,137,165,318,53,traced
+Holiday2,holiday0,holiday0-03,137,165,318,53,"traced, dots kept"
 Holiday2,holiday0,holiday0-04,225,45,346,9,traced
-Holiday2,holiday0,holiday0-05,97,77,463,73,exact pixels
-Holiday2,holiday0,holiday0-06,71,91,22,107,traced
+Holiday2,holiday0,holiday0-05,97,77,463,73,"traced, dots kept"
+Holiday2,holiday0,holiday0-06,71,91,22,107,"traced, dots kept"
 Holiday2,holiday0,holiday0-07,221,56,103,151,traced
 Holiday2,holiday0,holiday0-08,125,99,447,177,traced
 Holiday2,holiday0,holiday0-09,273,137,5,230,traced
-Holiday2,holiday0,holiday0-10,135,121,305,220,traced
+Holiday2,holiday0,holiday0-10,135,121,305,220,"traced, dots kept"
 Holiday2,holiday0,holiday0-11,82,135,18,369,traced
-Holiday2,holiday0,holiday0-12,59,59,94,496,exact pixels
+Holiday2,holiday0,holiday0-12,59,59,94,496,"traced, dots kept"
 Holiday2,holiday0,holiday0-13,87,121,138,373,traced
-Holiday2,holiday0,holiday0-14,59,59,156,496,exact pixels
-Holiday2,holiday0,holiday0-15,164,185,229,380,traced
-Holiday2,holiday0,holiday0-16,189,223,378,318,exact pixels
+Holiday2,holiday0,holiday0-14,59,59,156,496,"traced, dots kept"
+Holiday2,holiday0,holiday0-15,164,185,229,380,"traced, dots kept"
+Holiday2,holiday0,holiday0-16,189,223,378,318,"traced, dots kept"
 Holiday2,holiday0,holiday0-17,289,184,8,540,traced
-Holiday2,holiday0,holiday0-18,201,108,328,580,traced
+Holiday2,holiday0,holiday0-18,201,108,328,580,"traced, dots kept"
 Holiday2,holiday1,holiday1-01,174,130,254,41,traced
-Holiday2,holiday1,holiday1-02,71,80,422,79,traced
-Holiday2,holiday1,holiday1-03,183,240,98,61,traced
+Holiday2,holiday1,holiday1-02,71,80,422,79,"traced, dots kept"
+Holiday2,holiday1,holiday1-03,183,240,98,61,"traced, dots kept"
 Holiday2,holiday1,holiday1-04,93,93,271,169,traced
 Holiday2,holiday1,holiday1-05,133,165,356,157,traced
-Holiday2,holiday1,holiday1-06,207,148,79,298,traced
+Holiday2,holiday1,holiday1-06,207,148,79,298,"traced, dots kept"
 Holiday2,holiday1,holiday1-07,219,349,278,255,traced
-Holiday2,liberty0,liberty0-01,376,349,108,-5,traced
-Holiday2,liberty0,liberty0-02,102,113,112,339,exact pixels
-Holiday2,liberty0,liberty0-03,98,107,222,344,exact pixels
-Holiday2,liberty0,liberty0-04,102,110,325,341,exact pixels
-Holiday2,liberty0,liberty0-05,107,120,114,465,exact pixels
-Holiday2,liberty0,liberty0-06,101,106,223,468,exact pixels
-Holiday2,liberty0,liberty0-07,103,97,322,467,exact pixels
-Holiday2,liberty0,liberty0-08,100,106,113,589,exact pixels
-Holiday2,liberty0,liberty0-09,103,110,318,587,exact pixels
-Holiday2,mothers_day1,mothers_day1-01,425,414,78,36,traced
-Holiday2,mothers_day1,mothers_day1-02,194,268,58,382,traced
-Holiday2,mothers_day1,mothers_day1-03,76,134,263,453,exact pixels
+Holiday2,liberty0,liberty0-01,376,349,108,-5,"traced, dots kept"
+Holiday2,liberty0,liberty0-02,102,113,112,339,"traced, dots kept"
+Holiday2,liberty0,liberty0-03,98,107,222,344,"traced, dots kept"
+Holiday2,liberty0,liberty0-04,102,110,325,341,"traced, dots kept"
+Holiday2,liberty0,liberty0-05,107,120,114,465,"traced, dots kept"
+Holiday2,liberty0,liberty0-06,101,106,223,468,"traced, dots kept"
+Holiday2,liberty0,liberty0-07,103,97,322,467,"traced, dots kept"
+Holiday2,liberty0,liberty0-08,100,106,113,589,"traced, dots kept"
+Holiday2,liberty0,liberty0-09,103,110,318,587,"traced, dots kept"
+Holiday2,mothers_day1,mothers_day1-01,425,414,78,36,"traced, dots kept"
+Holiday2,mothers_day1,mothers_day1-02,194,268,58,382,"traced, dots kept"
+Holiday2,mothers_day1,mothers_day1-03,76,134,263,453,"traced, dots kept"
 Holiday2,mothers_day1,mothers_day1-04,103,129,356,490,traced
-Holiday2,valentines0,valentines0-01,454,177,69,27,traced
-Holiday2,valentines0,valentines0-02,580,174,2,216,exact pixels
+Holiday2,valentines0,valentines0-01,454,177,69,27,"traced, dots kept"
+Holiday2,valentines0,valentines0-02,580,174,2,216,"traced, dots kept"
 Holiday2,valentines0,valentines0-03,281,263,154,383,traced
 Xmas1,decor,decor-01,64,90,69,-3,traced
 Xmas1,decor,decor-02,116,220,66,92,traced

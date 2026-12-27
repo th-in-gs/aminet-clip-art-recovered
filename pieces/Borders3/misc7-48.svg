@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="45" height="38" viewBox="0 0 45 38" shape-rendering="crispEdges">
-<title>Borders3/misc7, piece 48 (every pixel reproduced, from Aminet ILBM)</title>
-<path fill="#000000" d="M13 4h4v1h-4zM8 5h3v1h-3zM12 5h1v1h-1zM17 5h1v1h-1zM20 5h3v1h-3zM7 6h1v3h-1zM11 6h1v1h-1zM18 6h2v1h-2zM23 6h1v1h-1zM12 7h1v1h-1zM18 7h1v1h-1zM24 7h1v3h-1zM13 8h1v1h-1zM19 8h1v4h-1zM8 9h1v1h-1zM14 9h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM15 10h1v1h-1zM24 10h5v1h-5zM6 11h1v4h-1zM10 11h1v1h-1zM16 11h1v1h-1zM24 11h1v1h-1zM29 11h1v1h-1zM11 12h1v1h-1zM17 12h1v1h-1zM20 12h1v2h-1zM23 12h1v1h-1zM30 12h1v1h-1zM12 13h1v1h-1zM18 13h1v1h-1zM22 13h1v2h-1zM31 13h1v4h-1zM13 14h1v1h-1zM19 14h2v1h-2zM7 15h1v1h-1zM14 15h1v1h-1zM20 15h2v1h-2zM25 15h1v2h-1zM6 16h4v1h-4zM15 16h1v1h-1zM20 16h1v4h-1zM5 17h1v3h-1zM10 17h2v1h-2zM16 17h1v1h-1zM25 17h2v1h-2zM30 17h1v1h-1zM12 18h1v1h-1zM17 18h1v1h-1zM24 18h1v3h-1zM27 18h3v1h-3zM8 19h11v1h-11zM6 20h2v1h-2zM18 20h3v1h-3zM5 21h1v2h-1zM11 21h3v1h-3zM20 21h1v1h-1zM25 21h1v2h-1zM10 22h1v1h-1zM14 22h2v1h-2zM21 22h1v1h-1zM4 23h1v5h-1zM9 23h3v1h-3zM16 23h2v1h-2zM22 23h1v1h-1zM26 23h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM18 24h1v1h-1zM23 24h3v1h-3zM27 24h9v1h-9zM13 25h1v4h-1zM19 25h2v1h-2zM36 25h2v1h-2zM21 26h15v1h-15zM38 26h1v1h-1zM36 27h2v1h-2zM39 27h1v1h-1zM5 28h1v1h-1zM38 28h1v5h-1zM40 28h1v5h-1zM6 29h2v1h-2zM12 29h1v1h-1zM8 30h4v1h-4zM37 33h3v1h-3z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="45" height="38" viewBox="0 0 45 38">
+<title>Borders3/misc7, piece 48 (traced from Aminet ILBM)</title>
+<g fill="#000000" fill-rule="evenodd" transform="translate(0,38) scale(0.1,-0.1)">
+<path d="M126 333 c-4 -4 -17 -8 -29 -8 -15 0 -22 -6 -23 -20 -1 -11 -5 -28
+-9 -37 -4 -10 -5 -25 -2 -33 4 -8 2 -17 -3 -20 -5 -3 -10 -16 -10 -28 0 -12
+-1 -38 -3 -56 -2 -29 3 -38 25 -50 48 -28 89 19 52 60 -25 28 1 25 51 -6 32
+-20 54 -24 110 -25 83 0 100 -8 93 -44 -4 -21 -2 -26 11 -24 9 2 17 15 19 29
+4 38 -38 69 -94 69 -33 0 -46 5 -54 19 -16 31 -12 43 10 36 25 -8 50 10 50 35
+0 20 -30 50 -51 50 -8 0 -19 10 -24 23 -7 15 -19 22 -37 22 -14 0 -30 3 -34 8
+-9 9 -38 9 -48 0z m52 -20 c5 -10 12 -31 16 -48 l7 -30 -40 39 c-22 22 -38 43
+-35 48 9 14 43 9 52 -9z m-26 -40 c32 -32 48 -56 48 -72 0 -23 -5 -20 -60 34
+-58 57 -73 85 -48 85 7 0 34 -21 60 -47z m86 20 c2 -13 -3 -32 -11 -43 -14
+-20 -15 -19 -25 19 -5 22 -7 43 -4 46 13 12 37 -1 40 -22z m-81 -101 c-22 -5
+-87 38 -87 57 0 34 14 31 57 -11 29 -28 39 -44 30 -46z m141 66 c7 -7 12 -20
+12 -30 0 -26 -30 -35 -45 -14 -11 15 -13 14 -19 -10 -11 -44 16 -74 67 -74 54
+0 87 -22 86 -58 -2 -27 -2 -27 -6 -2 -7 39 -30 50 -105 50 -55 0 -77 5 -118
+28 l-49 27 -21 -21 -21 -21 23 1 c17 1 24 -5 26 -22 4 -28 -20 -39 -54 -24
+-28 13 -33 52 -8 76 26 26 106 21 142 -9 17 -14 36 -25 43 -25 8 0 3 6 -11 13
+-33 17 -38 58 -10 97 22 31 48 38 68 18z m-188 -58 c13 -8 13 -10 -2 -10 -9 0
+-23 -3 -32 -6 -11 -4 -16 -1 -16 10 0 18 27 21 50 6z"/>
+</g>
 </svg>
