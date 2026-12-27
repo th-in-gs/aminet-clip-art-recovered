@@ -325,7 +325,7 @@ def page(path, title, body, current, depth, body_class='', script=''):
     nav = '\n'.join([link('index.html', 'Overview'), link('sheets/readme.xhtml', 'Readme')]
                     + [f'<span class="set" role="group" aria-label="{g}"><span class="dim">{g}</span> ' + ' '.join(link(f'sheets/{s}.xhtml', t, SETS[s]) for s, t in sets.items()) + '</span>'
                        for g, sets in NAV.items()]
-                    + [link('sheets/pieces.xhtml', 'Pieces'), link('sheets/repairs.xhtml', 'Before and after')])
+                    + [link('sheets/pieces.xhtml', 'Pieces'), link('sheets/repairs.xhtml', 'Before and after'), f'<a href="{SITE}">GitHub</a>'])
     text = f'''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">

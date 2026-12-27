@@ -25,7 +25,7 @@ p { max-width: 46rem; }
 a { color: var(--fg); text-underline-offset: .15em; }
 a:hover { background: var(--fg); color: var(--paper); }
 :focus-visible { outline: 3px dashed var(--fg); outline-offset: 2px; }
-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.6rem; padding: .5rem 1rem; border: 6px double var(--line); font-size: .95rem; font-weight: 700; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.15rem; padding: .5rem .6rem; border: 6px double var(--line); font-size: .95rem; font-weight: 700; }
 .set { display: flex; flex-wrap: wrap; gap: 0 .6rem; }
 nav [aria-current], #forms [aria-current] { box-shadow: 0 0 0 .22em var(--fg); background: var(--fg); color: var(--paper); text-decoration: none; }
 .masthead { display: flex; align-items: center; justify-content: center; gap: 1.5rem; min-height: 9rem; margin: 1rem 0; }
