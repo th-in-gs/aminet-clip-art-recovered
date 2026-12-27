@@ -194,6 +194,8 @@ The analysis, repairs and code were done with Claude, Anthropic's AI model, in C
 
 The artwork is not mine, and I can't grant you a licence to it. These packages have been freely downloadable from Aminet for about thirty years, but their readmes state no licence, and for nearly all of the pictures the artist is unknown. Please keep that in mind before using them commercially.
 
+The scripts in `tools/`, and the web pages they generate, are released into the public domain under the [Unlicense](tools/LICENSE). That covers the code only, not the pictures.
+
 Eight EPS pictures from `pix/eps/holiday` are deliberately left out:
 
 | File | Why |
